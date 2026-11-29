@@ -49,4 +49,6 @@ Read this first in a new chat about Quick Quote. It replaces re-reading old conv
 - Picks + Cash: paid (Cash only) prices use the Picks menu values; the Cash only list in Nik's photo may continue past Hulu Premium.
 - Add-ons: T-Satellite is 1 Pick per Nik's Picks menu (T-Mobile's satellite page once said 2). PlusUP on T-Mix/Essentials and the business hotspot boosts (ProMobile 300GB +$10, CoreMobile 200GB +$15, plan mapping inferred) are flagged "confirm in the store system".
 - Hotspots: "up to $40 more per line without a qualifying voice line" is quoted as the full $40 (flagged); the LINKPORT page lists 2 promotions but describes only the Experience Beyond one; business hotspot price is the tablet Mobile Internet line price.
+- Adjusted monthly cost: whether to drop the "standard $X/line" sub-note under the Adjusted monthly cost row, or reword it to "regular $X", was never answered.
+- Black Friday "add a data line, the next one is half off" (Mix & Match): skipped for now at Nik's request.
 - Quote email subject: offer to drop "T-Mobile" from the default subject (spam filtering) was never answered.
