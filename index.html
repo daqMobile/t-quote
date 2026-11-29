@@ -211,6 +211,19 @@ button:disabled{cursor:not-allowed}
 .cost .h{font-weight:600;font-size:14.5px;margin-bottom:2px}
 .cost .r{display:flex;justify-content:space-between;gap:10px}
 .cost .r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cost .hbtn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:14.5px;color:var(--ink);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.cost .hbtn .ico{width:14px;height:14px;color:var(--accent)}
+.cost .ovtag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.cost .r.was span{text-decoration:line-through;color:var(--muted)}
+.cost .r.custom span:last-child{color:var(--accent);font-weight:700}
+.ovr{display:grid;gap:6px;margin:4px 0 6px;padding:10px;border:1px solid var(--accent);border-radius:8px;background:var(--surface)}
+.ovr label{font-size:13px;font-weight:600}
+.ovrrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ovrrow .cur{font-weight:600}
+.ovrrow input{width:96px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.ovr small{font-size:12px}
+.obtn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.obtn.on{background:var(--accent);color:var(--accent-ink)}
 .cost small{color:var(--muted);font-size:12.5px}
 .cost .cr span:last-child{color:var(--good)}
 .cost .tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;font-weight:700}
@@ -1332,6 +1345,7 @@ var I = {
   down:'<svg class="ico" viewBox="0 0 24 24" style="width:16px;height:12px"><path d="m4 8 8 7 8-7"/></svg>',
   grid:'<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
   list:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>',
+  edit:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>',
   info:'<svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
 };
 
@@ -2057,7 +2071,17 @@ function compute(s){
     if (g.credit.oneOn && num(g.credit.oneAmt)) ONE.push({l:label + " · one-time credit", a:-num(g.credit.oneAmt) * q, c:"credit"});
     if (g.lineType === "upgrade") upg += q; else if (!T0.voice) cNew += q;
     if (g.pay.connect && segOf(s) !== "employee") out.connect = true;
-    out.unit = sum(out.lines.map(function(x){ return x.a; }));
+    /* Custom monthly cost (Nik, Nov 29, 2026): tapping Monthly cost on a card can override this card's plan cost per
+       line. It's only ever set by hand on this card: new cards, added lines and other quotes stay on T-Mobile's rates. */
+    if (typeof g.planOverride === "number" && g.planOverride >= 0) {
+      var pRows = out.lines.filter(function(x){ return x.l === "Plan" || x.plan || (!T0.voice && cplanOf(g).name === x.l); });
+      var std = round2(sum(pRows.map(function(x){ return x.a; }))), dOv = round2(g.planOverride - std);
+      pRows.forEach(function(x){ x.was = true; });
+      out.lines.push({l:"Custom monthly cost", a:g.planOverride, plan:true, custom:true, sub:"standard " + fmt(std) + "/line"});
+      out.std = std;
+      if (dOv) W.push({l:label + " · custom monthly cost", a:round2(dOv * q), sub:fmt(g.planOverride) + "/line instead of " + fmt(std)});
+    }
+    out.unit = sum(out.lines.filter(function(x){ return !x.was; }).map(function(x){ return x.a; }));
     groupsOut[g.id] = out;
   });
 
@@ -2315,11 +2339,13 @@ function card(g, i, q){
   var planLines = o.lines.filter(function(x){ return x.l === "Plan" || x.plan || (!T0.voice && cplanOf(g).name === x.l); });
   var devLines = o.lines.filter(function(x){ return planLines.indexOf(x) < 0; });
   var lt = g.lineType === "upgrade" ? (isEarly(g) ? "Early upgrade · " + earlyCalc(g, c).name : "Upgrade") : (g.lineType === "port" ? "Port" : "New");
+  var ovOn = typeof g.planOverride === "number", ovOpen = ui.ovr === g.id;
   return '<article class="card' + (ui.popIn === g.id ? ' popin' : '') + '" data-gid="' + g.id + '"><div class="chead"><div class="ctitle"><span>' + esc(g.name || T0.label) + '</span><button class="x" data-act="remove" data-v="' + g.id + '" aria-label="Remove this group">' + I.x + '</button></div>' +
     '<div class="cdev"><div class="devico">' + svgIcon(g.type) + '<span class="badge">' + (i+1) + '</span></div>' +
     '<div class="stepper"><button data-act="qty" data-g="' + g.id + '" data-v="-1" aria-label="Fewer"' + (g.qty <= 1 ? " disabled" : "") + '>' + I.minus + '</button><output>' + g.qty + '</output><button data-act="qty" data-g="' + g.id + '" data-v="1" aria-label="More"' + (q.devices >= 20 || (T0.voice && g.lineType !== "upgrade" && q.c.newVoice >= q.c.max - q.c.E) ? " disabled" : "") + '>' + I.plus + '</button></div></div></div>' +
     '<div class="cbody"><button class="editbtn" data-act="edit" data-v="' + g.id + '">Edit options</button>' + planSel +
-    '<div class="cost"><span class="h">Monthly cost</span>' +
+    '<div class="cost"><button class="h hbtn' + (ovOn ? ' on' : '') + '" data-act="ovr" data-v="' + g.id + '" aria-expanded="' + ovOpen + '">Monthly cost' + (ovOn ? ' <span class="ovtag">custom</span>' : '') + I.edit + '</button>' +
+      (ovOpen ? ovrEditor(g, o) : '') +
       (planLines.some(function(x){ return !x.addon; }) ? "" : '<div class="r"><span>' + (g.lineType === "upgrade" ? "Plan · no change" + planRefTxt(c) : "Plan") + '</span><span>' + (g.lineType === "upgrade" ? fmt(0) : "—") + '</span></div>') +
       planLines.map(costRow).join("") +
       '<small>' + lt + '</small>' + passNote(g) + '</div>' +
@@ -2338,7 +2364,16 @@ function planRefTxt(c){
   var r = currentPlanRef(c);
   return r ? ' <small>· ' + esc(planName(c.fam, c.pid)) + ' stays ' + (r.est ? "≈" : "") + fmt(r.per) + '/line at ' + c.E + ' line' + (c.E > 1 ? "s" : "") + (isLegacy(c) ? " (published price)" : "") + '</small>' : '';
 }
-function costRow(x){ return '<div class="r' + (x.c === "cr" ? " cr" : "") + '"><span>' + esc(x.l) + (x.sub ? ' <small>· ' + esc(x.sub) + '</small>' : '') + '</span><span>' + fmt(x.a) + '</span></div>'; }
+/* The small editor under a card's Monthly cost: a custom per-line monthly cost for this card only. */
+function ovrEditor(g, o){
+  var std = o.std != null ? o.std : round2(sum(o.lines.filter(function(x){ return !x.addon && (x.l === "Plan" || x.plan) && !x.custom; }).map(function(x){ return x.a; })));
+  return '<div class="ovr"><label for="ovr-' + g.id + '">Custom monthly cost per line <small class="muted">· this card only</small></label>' +
+    '<div class="ovrrow"><span class="cur">$</span><input id="ovr-' + g.id + '" type="number" inputmode="decimal" step="0.01" min="0" value="' + (typeof g.planOverride === "number" ? g.planOverride.toFixed(2) : std.toFixed(2)) + '">' +
+    '<button class="obtn on" data-act="ovrsave" data-v="' + g.id + '">Apply</button>' +
+    (typeof g.planOverride === "number" ? '<button class="obtn" data-act="ovrclear" data-v="' + g.id + '">Standard rate</button>' : '<button class="obtn" data-act="ovr" data-v="' + g.id + '">Cancel</button>') + '</div>' +
+    '<small class="muted">Standard T-Mobile rate: ' + fmt(std) + '/line. New lines and other cards stay on standard rates.</small></div>';
+}
+function costRow(x){ return '<div class="r' + (x.c === "cr" ? " cr" : "") + (x.was ? " was" : "") + (x.custom ? " custom" : "") + '"><span>' + esc(x.l) + (x.sub ? ' <small>· ' + esc(x.sub) + '</small>' : '') + '</span><span>' + fmt(x.a) + '</span></div>'; }
 function listRow(g, i, q){
   var T0 = TYPES[g.type], o = q.groups[g.id], d = devMath(g, q.c);
   return '<div class="lrow' + (ui.popIn === g.id ? ' popin' : '') + '" data-gid="' + g.id + '"><div class="devico">' + svgIcon(g.type) + '<span class="badge">' + (i+1) + '</span></div>' +
@@ -4330,7 +4365,14 @@ document.addEventListener("click", function(e){
       }
       dropGroup(); break;
     }
-    case "qty": if (g) g.qty = Math.max(1, Math.min(20, g.qty + (+v))); break;
+    case "qty": if (g) { var nq = Math.max(1, Math.min(20, g.qty + (+v)));
+      /* Added or removed lines go back to standard rates: a custom monthly cost never carries over. */
+      if (nq !== g.qty && typeof g.planOverride === "number") { delete g.planOverride; toast("Custom monthly cost cleared: the line count changed"); }
+      g.qty = nq; } break;
+    case "ovr": ui.ovr = ui.ovr === v ? null : v; break;
+    case "ovrsave": { var og = grp(v), oi = document.getElementById("ovr-" + v), ov = oi ? parseFloat(oi.value) : NaN;
+      if (og && isFinite(ov) && ov >= 0) og.planOverride = round2(ov); ui.ovr = null; break; }
+    case "ovrclear": { var cg = grp(v); if (cg) delete cg.planOverride; ui.ovr = null; break; }
     case "edit": ui.sheet = "edit"; ui.edit = v; ui.tagFilter = null; ui.modelOpen = {}; ui.offersHidden = {}; ui.planTab = ctxOf(state).fam === "exp" ? "legacy" : "current"; { var eg = grp(v), em = eg && model(eg.dev.model); if (em) ui.mfr = em.mfr; } break;
     case "kind": if (g) { if (g.dev.kind !== v && ui.offersHidden) ui.offersHidden[g.id] = false; g.dev.kind = v; if (v !== "new" && g.dev.offer !== "full") g.dev.offer = v === "custom" ? g.dev.offer : ""; } break;
     case "tagf": {
