@@ -40,7 +40,7 @@ Read this first in a new chat about Quick Quote. It replaces re-reading old conv
 
 ## Testing
 - Syntax: extract the largest `<script>` from index.html to a scratch `app.js`, then `node --check`.
-- Behavior: Playwright Chromium against a tiny local `http` server on a free port serving the repo folder (serve a modified promos.json to test data changes). Check for `pageerror`s. Use iPad sizes above; phone 390×844.
+- Behavior: Playwright Chromium against a tiny local `http` server on a free port serving the repo folder (serve a modified promos.json to test data changes). Check for `pageerror`s. The app runs inside an IIFE: to reach `state`, `compute()` etc. from a test, have the test server inject `window.T={…}` before the script's closing `})();`. Use iPad sizes above; phone 390×844.
 - Known: at phone width the header and plan tier buttons scroll sideways (pre-existing).
 
 ## Open questions (ask Nik before changing)
