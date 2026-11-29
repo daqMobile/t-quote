@@ -928,6 +928,29 @@
    "verified": "2026-11-29"
   },
   {
+   "dated": false,
+   "detail": "New hotspot line with a TCL LINKPORT IK511 when the customer has or adds a line on Experience Beyond. $96 over 36 monthly bill credits ($2.67/mo). The device page lists 2 promotions but describes only this one.",
+   "ends": null,
+   "fam": "exp",
+   "id": "linkportonus",
+   "label": "TCL LINKPORT IK511 On Us",
+   "models": [
+    "linkport"
+   ],
+   "months": "term",
+   "need": "newline",
+   "picks": 0,
+   "plans": [
+    "beyond"
+   ],
+   "source": "https://www.t-mobile.com/hotspot-iot-connected-devices/tcl-linkport-ik511",
+   "starts": null,
+   "status": "active",
+   "tag": "onus",
+   "upTo": 96,
+   "verified": "2026-11-29"
+  },
+  {
    "dated": true,
    "detail": "On most Experience plans. September 2026 offer.",
    "ends": "2026-11-09",
@@ -2853,6 +2876,18 @@
   },
   {
    "dated": false,
+   "fam": "franklint10",
+   "id": "franklint10",
+   "mfr": "Franklin",
+   "name": "Franklin T10 Mobile Hotspot",
+   "price": 90,
+   "source": "https://www.t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots",
+   "status": "active",
+   "type": "hotspot",
+   "verified": "2026-11-29"
+  },
+  {
+   "dated": false,
    "fam": "gw9",
    "id": "gw9",
    "mfr": "Samsung",
@@ -2886,6 +2921,30 @@
    "status": "active",
    "type": "tablet",
    "verified": "2026-11-23"
+  },
+  {
+   "dated": false,
+   "fam": "linkport",
+   "id": "linkport",
+   "mfr": "TCL",
+   "name": "TCL LINKPORT IK511",
+   "price": 96,
+   "source": "https://www.t-mobile.com/hotspot-iot-connected-devices/tcl-linkport-ik511",
+   "status": "active",
+   "type": "hotspot",
+   "verified": "2026-11-29"
+  },
+  {
+   "dated": false,
+   "fam": "mifim4",
+   "id": "mifim4",
+   "mfr": "Inseego",
+   "name": "Inseego MiFi PRO M4",
+   "price": 229.99,
+   "source": "https://www.t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots",
+   "status": "active",
+   "type": "hotspot",
+   "verified": "2026-11-29"
   },
   {
    "dated": false,
@@ -3056,6 +3115,30 @@
    "status": "active",
    "type": "phone",
    "verified": "2026-11-23"
+  },
+  {
+   "dated": false,
+   "fam": "rg2100",
+   "id": "rg2100",
+   "mfr": "Franklin",
+   "name": "Franklin JEXtream RG2100 5G",
+   "price": 198,
+   "source": "https://www.t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots",
+   "status": "active",
+   "type": "hotspot",
+   "verified": "2026-11-29"
+  },
+  {
+   "dated": false,
+   "fam": "rg3100",
+   "id": "rg3100",
+   "mfr": "Franklin",
+   "name": "Franklin JEXtream RG3100 5G",
+   "price": 199.99,
+   "source": "https://www.t-mobile.com/hotspot-iot-connected-devices/franklin-jextream-rg3100-5g-mobile-hotspot",
+   "status": "active",
+   "type": "hotspot",
+   "verified": "2026-11-29"
   },
   {
    "dated": false,

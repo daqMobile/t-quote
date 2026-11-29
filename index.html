@@ -741,7 +741,9 @@ function bizFreeCredit(id, n){ var b = BIZ[id]; if (!b || n < 3) return 0; retur
    business tablet offer terms. The wearable line price isn't published for these plans, so it's flagged on the quote. */
 var CPLANS_BIZ = {
   tablet: [{id:"bizTab", name:"Mobile Internet line", ap:20}],
-  watch:  [{id:"bizWatch", name:"Wearable line", ap:10, unconfirmed:true}]
+  watch:  [{id:"bizWatch", name:"Wearable line", ap:10, unconfirmed:true}],
+  /* Hotspots on a business account: the Mobile Internet line price, inferred from the tablet terms (flagged). */
+  hotspot:[{id:"bizHot", name:"Mobile Internet line", ap:20, noVoice:40, unconfirmed:true}]
 };
 function cplansFor(t){ return (typeof state !== "undefined" && state && state.biz ? CPLANS_BIZ : CPLANS)[t]; }
 /* 5G Business Internet: $70/mo, $35/mo with a business voice line ($35 monthly bill credit). */
@@ -974,7 +976,7 @@ var P360_TIER = {
   px10:"5", px10p:"5", px11:"5", px11p:"5", px11xl:"5", px11fold:"6",
   motog26:"2", motogstylus26:"2", razr26:"4", razrp26:"5", razrultra25:"5", razrfold:"6",
   s26:"5", s26p:"5", s26u:"5", s26fe:"4", flip8:"5", fold8:"6", fold8u:"6",
-  revvl8pro:"2", ipada16:"4", awse3:"2", pxw5:"3", gw9:"3", gwu2:"4"
+  revvl8pro:"2", ipada16:"4", awse3:"2", linkport:"1", rg3100:"2", pxw5:"3", gw9:"3", gwu2:"4"
 };
 var P360_LIKELY = {};   // iPhone 18 Pro / Pro Max (Tier 5) and moto g 2026 (Tier 2) confirmed by Nik, Nov 13, 2026
 function p360Info(g){
@@ -1064,6 +1066,14 @@ var CPLANS = {
     {id:"tabPlus",name:"Tablet Unlimited Plus",ap:25},
     {id:"tabByod",name:"BYOD tablet line",ap:5,byod:true,plans:["loaded","beyond"]}
   ],
+  /* Hotspot lines (t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots, Nov 29, 2026). AutoPay prices, +$5
+     without. "Up to $40 more per line/mo. without qualifying voice line": quoted as the full $40 and flagged.
+     The 5GB LinkPort plan is only for the TCL LINKPORT IK511 (only: device families). */
+  hotspot: [
+    {id:"hot25",name:"25GB Data Plan",ap:25,noVoice:40,data:"25GB high-speed data"},
+    {id:"hot100",name:"100GB Data Plan",ap:50,noVoice:40,data:"100GB high-speed data"},
+    {id:"hot5",name:"5GB LinkPort Data Plan",ap:5,noVoice:40,only:["linkport"],onlyName:"TCL LINKPORT IK511",data:"5GB high-speed, then unlimited at 2G speeds"}
+  ],
   /* SyncUP lines (t-mobile.com/devices/family-devices and the SyncUP pages, Nov 13, 2026). AutoPay prices, +$5 without. */
   syncKids:    [{id:"syncKids", name:"SyncUP KIDS watch line", ap:10, noVoice:10}],
   syncTracker: [{id:"syncTracker", name:"SyncUP TRACKER line", ap:5}],
@@ -1097,6 +1107,11 @@ var MODELS = [
   {id:"razr26",fam:"razr26",mfr:"Motorola",type:"phone",name:"razr (2026) 256GB",price:769.99},
   {id:"ipada16",fam:"ipada16",mfr:"Apple",type:"tablet",name:"iPad (A16) 128GB",price:599.99},
   {id:"awse3",fam:"awse3",mfr:"Apple",type:"watch",name:"Apple Watch SE 3 40mm",price:299.99},
+  {id:"linkport",fam:"linkport",mfr:"TCL",type:"hotspot",name:"TCL LINKPORT IK511",price:96},
+  {id:"franklint10",fam:"franklint10",mfr:"Franklin",type:"hotspot",name:"Franklin T10 Mobile Hotspot",price:90},
+  {id:"rg2100",fam:"rg2100",mfr:"Franklin",type:"hotspot",name:"Franklin JEXtream RG2100 5G",price:198},
+  {id:"rg3100",fam:"rg3100",mfr:"Franklin",type:"hotspot",name:"Franklin JEXtream RG3100 5G",price:199.99},
+  {id:"mifim4",fam:"mifim4",mfr:"Inseego",type:"hotspot",name:"Inseego MiFi PRO M4",price:229.99},
   {id:"synctracker2",fam:"synctracker2",mfr:"TCL",type:"syncTracker",name:"SyncUP TRACKER 2",price:54},
   {id:"syncdrive",fam:"syncdrive",mfr:"T-Mobile",type:"syncDrive",name:"SyncUP DRIVE",price:96},
   {id:"synckids2",fam:"synckids2",mfr:"T-Mobile",type:"syncKids",name:"SyncUP KIDS Watch 2 32GB",price:174}
@@ -1149,6 +1164,8 @@ var OFFERS = [
    detail:"New tablet line on a $25+/mo tablet plan with AutoPay."},
   {id:"ipada16onus",fam:"any",label:"iPad (A16) 128GB On Us",upTo:600,picks:0,plans:"any",need:"tab25",models:["ipada16"],tag:"newline",months:"term",manual:true,askNik:true,
    detail:"Buy on EIP and activate a new tablet line on Tablet Unlimited Plus. Up to $600 in monthly device credits over the finance term. Postpaid and employees; no redemption limit. From Nik's store promo sheet (Nov 25, 2026; end date TBA)."},
+  {id:"linkportonus",fam:"exp",label:"TCL LINKPORT IK511 On Us",upTo:96,picks:0,plans:["beyond"],need:"newline",models:["linkport"],tag:"onus",months:"term",
+   detail:"New hotspot line when the customer has or adds a line on Experience Beyond. $96 over 36 monthly bill credits."},
   /* Account promotion (acct): a monthly plan credit for the whole account, turned on under Plan discounts, not per line. */
   {id:"saver540",fam:"tmix",pay:"plan",acct:true,askNik:true,label:"Keep your number · T-Mix Saver",upTo:540,planMo:15,picks:0,plans:["saver"],need:"port",newAcct:true,maxPerAcct:1,models:[],tag:"plan",
    detail:"New account switching to T-Mix Saver with a Port: $15/mo off the plan for 36 months ($540). 1 discounted line per account; on a 2-line account, the first line only. Credits stop if they cancel or change plans."},
@@ -1264,6 +1281,12 @@ var PLAN_CMP = {
     {l:"Video", v:["SD","SD"]},
     {l:"Without a phone line", v:["Up to $50/mo more","Up to $50/mo more"]}
   ], fine:"A watch line is $5/mo with T-Mix Loaded or Experience Beyond. AutoPay discount: $5 per watch line. $35 device connection charge."},
+  hotspot:{cols:["hot25","hot100","hot5"], rows:[
+    {sec:"Data"},
+    {l:"High-speed data", v:["25GB","100GB","5GB, then unlimited at 2G speeds"]},
+    {l:"Devices", v:["Any T-Mobile hotspot","Any T-Mobile hotspot","TCL LINKPORT IK511 only"]},
+    {l:"Without a phone line", v:["Up to $40/mo more","Up to $40/mo more","Up to $40/mo more"]}
+  ], fine:"Prices include AutoPay ($5 more without). $35 device connection charge. LinkPort plan: postpaid only, limited time."},
   sync:{cols:["syncKids","syncTracker","syncDrive"], rows:[
     {sec:"Service"},
     {l:"What it does", v:["Kids' watch: calls and video chat with approved contacts, real-time location","Real-time location for bags, keys, pets and other valuables","Car location, vehicle health and in-car Wi-Fi"]},
@@ -1320,17 +1343,19 @@ var TYPES = {
   basic:{label:"Basic Phone",voice:true},
   tablet:{label:"Tablet",voice:false},
   watch:{label:"Wearable",voice:false},
+  hotspot:{label:"Hotspot",voice:false},
   syncKids:{label:"SyncUP KIDS Watch",short:"KIDS Watch",voice:false,sync:true},
   syncTracker:{label:"SyncUP TRACKER",short:"TRACKER",voice:false,sync:true},
   syncDrive:{label:"SyncUP DRIVE",short:"DRIVE",voice:false,sync:true}
 };
 /* Basic Phone is off the Devices tray (Nik, Nov 23, 2026: T-Mobile doesn't offer landlines); TYPES.basic stays so older saved quotes still open. */
-var TRAY_TABS = {devices:["phone","tablet","watch"], sync:["syncTracker","syncDrive","syncKids"]};
+var TRAY_TABS = {devices:["phone","tablet","watch","hotspot"], sync:["syncTracker","syncDrive","syncKids"]};
 var ICONS = {
   phone:'<rect x="12" y="4" width="16" height="32" rx="3"/><path d="M18 31h4"/>',
   basic:'<rect x="13" y="4" width="14" height="32" rx="3"/><rect x="16" y="8" width="8" height="7" rx="1"/><path d="M16.5 20h1M22.5 20h1M16.5 24h1M22.5 24h1M16.5 28h1M22.5 28h1"/>',
   tablet:'<rect x="5" y="7" width="30" height="26" rx="3"/><path d="M19 29h2"/>',
   watch:'<rect x="12" y="12" width="16" height="16" rx="4"/><path d="M15 12V5h10v7M15 28v7h10v-7"/>',
+  hotspot:'<rect x="7" y="16" width="26" height="17" rx="4"/><circle cx="12.5" cy="28" r="1.2"/><path d="M18 28h9"/><path d="M13 9.5a10 10 0 0 1 14 0M16.3 12.7a5.3 5.3 0 0 1 7.4 0"/>',
   syncKids:'<rect x="11" y="11" width="18" height="18" rx="6"/><path d="M15 11V5h10v6M15 29v6h10v-6"/><path d="M16.8 21.8a4.4 4.4 0 0 0 6.4 0"/><path d="M17 17h.01M23 17h.01"/>',
   syncTracker:'<rect x="7" y="7" width="26" height="26" rx="8"/><circle cx="27" cy="13" r="1.6"/><path d="M20 28.5s-5.5-5.6-5.5-9.6a5.5 5.5 0 0 1 11 0c0 4-5.5 9.6-5.5 9.6z"/><circle cx="20" cy="18.8" r="1.8"/>',
   syncDrive:'<path d="M5 26v-6.5l4.5-7.5h21l4.5 7.5V26z"/><path d="M9 19.5h22"/><circle cx="12" cy="27.5" r="3"/><circle cx="28" cy="27.5" r="3"/>',
@@ -1510,7 +1535,18 @@ function tabletAlone(type, c){ return type === "tablet" && c.n === 0; }
 /* Lines that cost more with no phone line on the account: tablets, and SyncUP KIDS watches ($10 more without the voice line discount). */
 function noVoiceAdd(p, type, c){ return c.n > 0 || p.byod ? 0 : (type === "tablet" ? TAB_NO_VOICE : (p.noVoice || 0)); }
 function cplanPrice(p, type, c, autopay){ return p.ap + (autopay ? 0 : 5) + noVoiceAdd(p, type, c); }
-function cplanOf(g){ var list = cplansFor(g.type); return list ? (list.filter(function(c){ return c.id === g.cplan; })[0] || list[0]) : null; }
+/* A plan limited to certain devices (only: device families) fits a new device of that family, or the customer's own device. */
+function cplanFits(p, g){
+  if (!p.only) return true;
+  if (g.dev.kind === "existing") return true;
+  var m = g.dev.kind === "new" && g.dev.model ? model(g.dev.model) : null;
+  return !!(m && p.only.indexOf(m.fam) > -1);
+}
+function cplanOf(g){
+  var list = cplansFor(g.type); if (!list) return null;
+  var p = list.filter(function(c){ return c.id === g.cplan; })[0];
+  return p && cplanFits(p, g) ? p : (list.filter(function(c){ return cplanFits(c, g); })[0] || list[0]);
+}
 
 /* An existing account is on Experience, an older plan, or T-Mix (accounts opened since Nov 5, 2026).
    Upgrade lines are lines already on the account, so the account has at least as many phone lines as upgrades. */
@@ -1987,6 +2023,7 @@ function compute(s){
         if (cp.unconfirmed) notes.push({t:"warn", m:label + ": the business " + cp.name.toLowerCase() + " price isn't published for SuperMobile, ProMobile and CoreMobile. Confirm it in the store system."});
         W.push({l:label + " · " + cp.name, a:price * q, sub: (q > 1 ? q + " × " + fmt(price) : "") + (nva ? (q > 1 ? " · " : "") + "standalone price, no phone line" : "")});
         if (g.type === "syncKids" && nva) notes.push({t:"warn", m:"SyncUP KIDS watch lines cost $" + nva + " more without a phone line on the account, and most watch features need a separate voice line and a compatible smartphone."});
+        if (g.type === "hotspot" && nva) notes.push({t:"warn", m:label + ": T-Mobile lists hotspot lines at up to $" + nva + " more per line without a qualifying phone line. The quote adds the full $" + nva + "; confirm it in the store system."});
         if (g.type === "syncDrive") notes.push({t:"warn", m:label + ": T-Mobile lists SyncUP DRIVE service from $10/mo with AutoPay. The free-device offer needs the SyncUP DRIVE Unlimited plan (6GB+ high-speed data), so confirm that plan's price in the store system."});
       }
       if (!okByod) notes.push({t:"warn", m:out.warn});
@@ -2302,7 +2339,7 @@ function renderStage(q){
     '<div class="tbtns"><button class="obtn" data-act="sheet" data-v="compare">Compare plans</button>' +
       '<div class="vtog" role="group" aria-label="View"><button data-act="view" data-v="grid" aria-pressed="' + (s.view === "grid") + '" aria-label="Card view">' + I.grid + '</button><button data-act="view" data-v="list" aria-pressed="' + (s.view === "list") + '" aria-label="List view">' + I.list + '</button></div></div></div>';
 
-  if (!s.groups.length) h += '<div class="empty">Nothing on this quote yet. Add a smartphone, tablet or wearable from the tray below.</div>';
+  if (!s.groups.length) h += '<div class="empty">Nothing on this quote yet. Add a smartphone, tablet, wearable or hotspot from the tray below.</div>';
   else h += '<div class="cards' + (s.view === "list" ? " list" : "") + '">' + s.groups.map(function(g, i){ return s.view === "list" ? listRow(g, i, q) : card(g, i, q); }).join("") + '</div>';
 
   var counts = {};
@@ -2334,7 +2371,7 @@ function card(g, i, q){
   if (T0.voice) {
     planSel = '<select class="tin" id="cp-' + g.id + '" data-k="__plan" data-t="str" aria-label="' + (c.ex ? "Their current plan" : "Plan for all phone lines") + '">' + planOptions(c) + '</select>';
   } else {
-    planSel = '<select class="tin" id="cp-' + g.id + '" data-k="g.' + g.id + '.cplan" data-t="str" aria-label="' + T0.label + ' plan">' + cplansFor(g.type).map(function(p){ return '<option value="' + p.id + '"' + (p.id === g.cplan ? " selected" : (p.byod && tabletAlone(g.type, c) ? " disabled" : "")) + '>' + p.name + ' · $' + cplanPrice(p, g.type, c, state.autopay) + '</option>'; }).join("") + '</select>';
+    planSel = '<select class="tin" id="cp-' + g.id + '" data-k="g.' + g.id + '.cplan" data-t="str" aria-label="' + T0.label + ' plan">' + cplansFor(g.type).map(function(p){ return '<option value="' + p.id + '"' + (p.id === cplanOf(g).id ? " selected" : ((p.byod && tabletAlone(g.type, c)) || !cplanFits(p, g) ? " disabled" : "")) + '>' + p.name + ' · $' + cplanPrice(p, g.type, c, state.autopay) + '</option>'; }).join("") + '</select>';
   }
   var planLines = o.lines.filter(function(x){ return x.l === "Plan" || x.plan || (!T0.voice && cplanOf(g).name === x.l); });
   var devLines = o.lines.filter(function(x){ return planLines.indexOf(x) < 0; });
@@ -2867,7 +2904,7 @@ function planMaxN(fam, id, seg){
   return St && St.max[id] ? St.max[id] : (((fam === "tmix" ? TMIX : EXP)[id] || {}).max || 0);
 }
 function vsCur(d){ return d === 0 ? "same as current" : (d > 0 ? "+" : "−") + fmt0(Math.abs(d)) + " vs current"; }
-var CMP_TABS = [["voice","T-Mix"],["retired","Retired"],["tablet","Tablet"],["watch","Watch"],["sync","SyncUP"]];
+var CMP_TABS = [["voice","T-Mix"],["retired","Retired"],["tablet","Tablet"],["watch","Watch"],["hotspot","Hotspot"],["sync","SyncUP"]];
 function featTable(cols, rows, diffOnly, corner){
   function same(v){ return v.every(function(x){ return String(x) === String(v[0]); }); }
   function cell(x){ return x === true ? '<span class="yes">✓ Included</span>' : x === false ? '<span class="no">—</span>' : (x === "Not listed" ? '<span class="no">Not listed</span>' : esc(x)); }
@@ -3150,8 +3187,9 @@ function editBody(g, q){
     if (c.ex) b1 += '<div><h4>Account</h4>' + acctFields(c, "b1") + '</div>';
   } else {
     b1 += '<div><h4>Choose ' + T0.label.toLowerCase() + ' plan</h4><div class="radios">' + cplansFor(g.type).map(function(p){
-      var dis = p.byod && (tabletAlone(g.type, c) || p.plans.indexOf(c.pid) < 0);
-      return radio("cp-" + g.id, "cpr-" + g.id + "-" + p.id, p.id, g.cplan, '<b>$' + cplanPrice(p, g.type, c, state.autopay) + '/mo</b> - ' + p.name + (tabletAlone(g.type, c) && !p.byod ? ' <span class="why">· no phone line on the account</span>' : ''), p.byod ? "Customer's own device on " + p.plans.map(function(x){ return TMIX[x] ? TMIX[x].full : EXP[x].full; }).join(" or ") : "", dis, "g." + g.id + ".cplan");
+      var dis = (p.byod && (tabletAlone(g.type, c) || p.plans.indexOf(c.pid) < 0)) || !cplanFits(p, g);
+      var nv = !p.byod && noVoiceAdd(p, g.type, c);
+      return radio("cp-" + g.id, "cpr-" + g.id + "-" + p.id, p.id, cplanOf(g).id, '<b>$' + cplanPrice(p, g.type, c, state.autopay) + '/mo</b> - ' + p.name + (nv ? ' <span class="why">· no phone line on the account</span>' : ''), p.byod ? "Customer's own device on " + p.plans.map(function(x){ return TMIX[x] ? TMIX[x].full : EXP[x].full; }).join(" or ") : ((p.data || "") + (p.only ? (p.data ? " · " : "") + p.onlyName + " only" : "")), dis, "g." + g.id + ".cplan");
     }).join("") + '</div></div>';
     b1 += '<div><h4>Line type</h4><div class="radios">' +
       radio("lt-" + g.id, "lt-" + g.id + "-new", "new", g.lineType, "New line", "Adds a " + T0.label.toLowerCase() + " line and its plan", false, "g." + g.id + ".lineType") +
@@ -3769,7 +3807,7 @@ function trackPrices(devices){
     rec.snap = cur;
   }
   try { localStorage.setItem(PRICE_KEY, JSON.stringify(rec)); } catch (e) {}
-  if (ch.length) toast(ch.length === 1 ? ch[0].n + (ch[0].from != null ? " is now " + fmt(ch[0].to) + " (was " + fmt(ch[0].from) + ")." : " added at " + fmt(ch[0].to) + ".") : ch.length + " device prices changed. See Settings → Device prices.");
+  if (ch.length) toast(ch.length > 1 && ch.every(function(x){ return x.from == null; }) ? ch.length + " devices added. See Settings → Device prices." : ch.length === 1 ? ch[0].n + (ch[0].from != null ? " is now " + fmt(ch[0].to) + " (was " + fmt(ch[0].from) + ")." : " added at " + fmt(ch[0].to) + ".") : ch.length + " device prices changed. See Settings → Device prices.");
 }
 function localDay(iso){ var d = new Date(iso); return isNaN(d) ? "" : d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 /* promos.json sits next to this page. The daily promo check updates it. */
