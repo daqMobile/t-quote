@@ -213,7 +213,7 @@ button:disabled{cursor:not-allowed}
 .cost .r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cost .hbtn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:14.5px;color:var(--ink);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .cost .hbtn .ico{width:14px;height:14px;color:var(--accent)}
-.cost .ovtag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.cost .ovtag{display:inline-block;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 5px;line-height:1.35;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 .cost .r.was span{text-decoration:line-through;color:var(--muted)}
 .cost .r.custom span:last-child{color:var(--accent);font-weight:700}
 .ovr{display:grid;gap:6px;margin:4px 0 6px;padding:10px;border:1px solid var(--accent);border-radius:8px;background:var(--surface)}
@@ -2344,7 +2344,7 @@ function card(g, i, q){
     '<div class="cdev"><div class="devico">' + svgIcon(g.type) + '<span class="badge">' + (i+1) + '</span></div>' +
     '<div class="stepper"><button data-act="qty" data-g="' + g.id + '" data-v="-1" aria-label="Fewer"' + (g.qty <= 1 ? " disabled" : "") + '>' + I.minus + '</button><output>' + g.qty + '</output><button data-act="qty" data-g="' + g.id + '" data-v="1" aria-label="More"' + (q.devices >= 20 || (T0.voice && g.lineType !== "upgrade" && q.c.newVoice >= q.c.max - q.c.E) ? " disabled" : "") + '>' + I.plus + '</button></div></div></div>' +
     '<div class="cbody"><button class="editbtn" data-act="edit" data-v="' + g.id + '">Edit options</button>' + planSel +
-    '<div class="cost"><button class="h hbtn' + (ovOn ? ' on' : '') + '" data-act="ovr" data-v="' + g.id + '" aria-expanded="' + ovOpen + '">Monthly cost' + (ovOn ? ' <span class="ovtag">custom</span>' : '') + I.edit + '</button>' +
+    '<div class="cost"><button class="h hbtn' + (ovOn ? ' on' : '') + '" data-act="ovr" data-v="' + g.id + '" aria-expanded="' + ovOpen + '">Monthly cost' + (ovOn ? ' <span class="ovtag">adjusted</span>' : '') + I.edit + '</button>' +
       (ovOpen ? ovrEditor(g, o) : '') +
       (planLines.some(function(x){ return !x.addon; }) ? "" : '<div class="r"><span>' + (g.lineType === "upgrade" ? "Plan · no change" + planRefTxt(c) : "Plan") + '</span><span>' + (g.lineType === "upgrade" ? fmt(0) : "—") + '</span></div>') +
       planLines.map(costRow).join("") +
