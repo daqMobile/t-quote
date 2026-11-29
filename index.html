@@ -2077,9 +2077,9 @@ function compute(s){
       var pRows = out.lines.filter(function(x){ return x.l === "Plan" || x.plan || (!T0.voice && cplanOf(g).name === x.l); });
       var std = round2(sum(pRows.map(function(x){ return x.a; }))), dOv = round2(g.planOverride - std);
       pRows.forEach(function(x){ x.was = true; });
-      out.lines.push({l:"Custom monthly cost", a:g.planOverride, plan:true, custom:true, sub:"standard " + fmt(std) + "/line"});
+      out.lines.push({l:"Adjusted monthly cost", a:g.planOverride, plan:true, custom:true, sub:"standard " + fmt(std) + "/line"});
       out.std = std;
-      if (dOv) W.push({l:label + " · custom monthly cost", a:round2(dOv * q), sub:fmt(g.planOverride) + "/line instead of " + fmt(std)});
+      if (dOv) W.push({l:label + " · adjusted monthly cost", a:round2(dOv * q), sub:fmt(g.planOverride) + "/line instead of " + fmt(std)});
     }
     out.unit = sum(out.lines.filter(function(x){ return !x.was; }).map(function(x){ return x.a; }));
     groupsOut[g.id] = out;
@@ -2367,7 +2367,7 @@ function planRefTxt(c){
 /* The small editor under a card's Monthly cost: a custom per-line monthly cost for this card only. */
 function ovrEditor(g, o){
   var std = o.std != null ? o.std : round2(sum(o.lines.filter(function(x){ return !x.addon && (x.l === "Plan" || x.plan) && !x.custom; }).map(function(x){ return x.a; })));
-  return '<div class="ovr"><label for="ovr-' + g.id + '">Custom monthly cost per line <small class="muted">· this card only</small></label>' +
+  return '<div class="ovr"><label for="ovr-' + g.id + '">Adjusted monthly cost per line <small class="muted">· this card only</small></label>' +
     '<div class="ovrrow"><span class="cur">$</span><input id="ovr-' + g.id + '" type="number" inputmode="decimal" step="0.01" min="0" value="' + (typeof g.planOverride === "number" ? g.planOverride.toFixed(2) : std.toFixed(2)) + '">' +
     '<button class="obtn on" data-act="ovrsave" data-v="' + g.id + '">Apply</button>' +
     (typeof g.planOverride === "number" ? '<button class="obtn" data-act="ovrclear" data-v="' + g.id + '">Standard rate</button>' : '<button class="obtn" data-act="ovr" data-v="' + g.id + '">Cancel</button>') + '</div>' +
@@ -4367,7 +4367,7 @@ document.addEventListener("click", function(e){
     }
     case "qty": if (g) { var nq = Math.max(1, Math.min(20, g.qty + (+v)));
       /* Added or removed lines go back to standard rates: a custom monthly cost never carries over. */
-      if (nq !== g.qty && typeof g.planOverride === "number") { delete g.planOverride; toast("Custom monthly cost cleared: the line count changed"); }
+      if (nq !== g.qty && typeof g.planOverride === "number") { delete g.planOverride; toast("Adjusted monthly cost cleared: the line count changed"); }
       g.qty = nq; } break;
     case "ovr": ui.ovr = ui.ovr === v ? null : v; break;
     case "ovrsave": { var og = grp(v), oi = document.getElementById("ovr-" + v), ov = oi ? parseFloat(oi.value) : NaN;
