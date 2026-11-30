@@ -370,8 +370,10 @@ html.locked,html.locked body{overflow:hidden}
 .radio small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .radio .why{color:var(--warn);font-weight:600}
 .radio.dis{opacity:.7}
-.abrow{display:flex;align-items:center;gap:10px}.abrow .radio{flex:1;min-width:0}
-.abrow .seg{flex:none}.abrow .seg button{padding:6px 14px;min-width:44px}
+.abmini{display:inline-flex;vertical-align:1px;margin-left:8px;border:1.5px solid var(--accent);border-radius:5px;overflow:hidden}
+.abmini button{border:0;background:var(--surface);color:var(--accent);font-weight:700;font-size:12px;line-height:1.3;padding:2px 9px}
+.abmini button + button{border-left:1.5px solid var(--accent)}
+.abmini button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--accent);border-radius:4px;background:var(--surface);color:var(--accent);padding:7px 12px;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--accent-soft);font-weight:700}
@@ -3251,10 +3253,12 @@ function editBody(g, q){
         var pk = fam === "tmix" ? picksFor(id, n) : null;
         var tag = "";
         if (P.legacy) { var ln = Math.max(n, P.minLines || 0), dv = legacySegFor(id, ln), lr = legacyRef(id, ln, state.autopay, dv), nm = P.full + (dv && P.needSeg ? " w/ " + SEG[dv].label + " Savings" : "");
+          /* Magenta plans: a small A | B toggle right after the plan name (Nik, Nov 30, 2026). */
+          if (P.abPick) nm += '<span class="abmini" role="group" aria-label="' + esc(P.full) + ' price version">' + ["A","B"].map(function(x){
+              return '<button data-act="planab" data-v="' + v + "~" + x + '" aria-pressed="' + (c.pid === id && abOf() === x) + '">' + x + '</button>'; }).join("") + '</span>';
           var rr = radio("plan-" + g.id, rid, v, curPlanVal(c), lr ? '<b>' + (lr.est ? "≈" : "") + fmt(lr.per) + ' per phone line</b> - ' + nm : nm,
             "Upgrades only · no added plan charge" + (!lr ? " · not offered at " + ln + " lines" : "") + (lr ? " · published " + pubWord(lr) + (lr.emp ? " less " + lr.emp + "% employee" : lr.before ? ", before " + lr.before + " Savings" : "") + " at " + ln + " line" + (ln > 1 ? "s" : "") + "; confirm in the account" : ""), false, "__plan");
-          return P.abPick ? '<div class="abrow">' + rr + '<div class="seg" role="group" aria-label="' + esc(P.full) + ' price version">' + ["A","B"].map(function(x){
-              return '<button data-act="planab" data-v="' + v + "~" + x + '" aria-pressed="' + (c.pid === id && abOf() === x) + '">' + x + '</button>'; }).join("") + '</div></div>' : rr; }
+          return rr; }
         return radio("plan-" + g.id, rid, v, curPlanVal(c), pc ? '<b>' + (pc.est ? "≈" : "") + fmt(pc.total / n) + ' per phone line</b> - ' + P.full + tag : P.full + ' <span class="why">· ' + planNA(id, segOf(state), false, fam) + '</span>',
           P.specs + (pk ? " · " + pk + " Pick" + (pk > 1 ? "s" : "") : (pk === 0 && P.specs.indexOf("no Picks") < 0 ? " · no Picks" : "")), !pc, "__plan");
       }).join("") + '</div></div>';
