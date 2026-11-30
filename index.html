@@ -370,6 +370,8 @@ html.locked,html.locked body{overflow:hidden}
 .radio small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .radio .why{color:var(--warn);font-weight:600}
 .radio.dis{opacity:.7}
+.abrow{display:flex;align-items:center;gap:10px}.abrow .radio{flex:1;min-width:0}
+.abrow .seg{flex:none}.abrow .seg button{padding:6px 14px;min-width:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--accent);border-radius:4px;background:var(--surface);color:var(--accent);padding:7px 12px;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--accent-soft);font-weight:700}
@@ -883,12 +885,12 @@ var LEGACY = {
   /* Magenta family: regular (no discount) Magenta and Magenta MAX moved to Experience, so only their discounted versions
      are priced (needSeg: pick the account's discount). Magenta Unlimited 55 and Magenta Plus Unlimited 55 (2-line plan,
      3-line version) are 55 plans on their own (incSeg). Taxes and fees included on all four (TAX_INC). */
-  magentamax: {name:"Magenta MAX", full:"Magenta MAX", max:12, legacy:true, ref:null, needSeg:true, segs:["military","responder","senior"],
+  magentamax: {name:"Magenta MAX", full:"Magenta MAX", max:12, legacy:true, abPick:true, ref:null, needSeg:true, segs:["military","responder","senior"],
                segRef:{military:MAX_MIL, responder:MAX_MIL, senior:{A:[65,90,135,180], B:[70,100,150,200]}}, segMax:{senior:4}},
-  magenta:    {name:"Magenta", full:"Magenta", max:12, legacy:true, ref:null, needSeg:true, segs:["military","responder","senior"],
+  magenta:    {name:"Magenta", full:"Magenta", max:12, legacy:true, abPick:true, ref:null, needSeg:true, segs:["military","responder","senior"],
                segRef:{military:MAG_MIL, responder:MAG_MIL, senior:{A:[50,70,105,140], B:[55,80,120,160]}}, segMax:{senior:4}},
-  magplus55:  {name:"Plus 55", full:"Magenta Plus Unlimited 55", max:3, legacy:true, ref:{A:[null,90,120], B:[null,100,135]}, incSeg:"senior", segs:[]},
-  magunl55:   {name:"Unlimited 55", full:"Magenta Unlimited 55", max:2, legacy:true, ref:{A:[50,70], B:[55,80]}, incSeg:"senior", segs:[]}
+  magplus55:  {name:"Plus 55", full:"Magenta Plus Unlimited 55", max:3, minLines:2, legacy:true, abPick:true, ref:{A:[null,90,120], B:[null,100,135]}, incSeg:"senior", segs:[]},
+  magunl55:   {name:"Unlimited 55", full:"Magenta Unlimited 55", max:2, legacy:true, abPick:true, ref:{A:[50,70], B:[55,80]}, incSeg:"senior", segs:[]}
 };
 /* Plan discounts on retired plans (Nik, Nov 30, 2026): segs = the discounts each plan came with. Go5G, Go5G Plus and
    Go5G Next had Military, First Responder and 55+ versions (55+ up to 4 lines); Essentials a 55+ version (2 lines).
@@ -901,6 +903,13 @@ var LEGACY = {
 function legacySegOk(id, v){ return !!(LEGACY[id] && SEG[v] && (LEGACY[id].segs || []).indexOf(v) >= 0); }
 function abOf(){ return state.priceAB === "A" ? "A" : "B"; }
 function abTbl(t){ return t && !Array.isArray(t) ? t[abOf()] : t; }
+/* Magenta plans are picked with their price version (Nik, Nov 30, 2026): "Magenta MAX · Price A" in the plan dropdowns
+   (value "<id>~A"), and A | B buttons beside each Magenta plan in Edit options. setPlan() sets the plan and state.priceAB.
+   The discount stays under Plan discounts; Magenta and Magenta MAX always have one (setPlan starts them on 55+). */
+function legacyCur(c){ return curPlanVal(c) + (LEGACY[c.pid] && LEGACY[c.pid].abPick && c.fam === "exp" ? "~" + abOf() : ""); }
+function legacyVersions(id){ var P = LEGACY[id]; return P && P.abPick ? ["A","B"].map(function(v){ return {v:id + "~" + v, ab:v, name:P.full + " · Price " + v}; }) : null; }
+/* The discount a retired plan is priced with: the account's, or for Magenta / Magenta MAX the one setPlan() would start on. */
+function legacySegFor(id, n){ var d = state.planDiscount; if (legacySegOk(id, d)) return d; return LEGACY[id] && LEGACY[id].needSeg ? (n > legacySegMax(id, "senior") ? "military" : "senior") : null; }
 function legacySegMax(id, v){ return LEGACY[id] && LEGACY[id].segMax ? LEGACY[id].segMax[v] || 0 : 0; }
 function legacyRef(id, n, autopay, seg){
   if (BIZ[id] && BIZ[id].legacy) return bizLegacyRef(id, n, autopay);
@@ -1604,9 +1613,11 @@ function ctxOf(s){
   var portVoice = sum(voice.filter(function(g){ return g.lineType === "port"; }).map(function(g){ return g.qty; }));
   var upVoice = sum(voice.filter(function(g){ return g.lineType === "upgrade"; }).map(function(g){ return g.qty; }));
   var E = ex ? Math.max(s.existingLines, upVoice) : 0;
+  if (ex && fam === "exp" && LEGACY[pid] && LEGACY[pid].minLines) E = Math.max(E, LEGACY[pid].minLines);
   var sg = segOf(s), S = sg ? SEG[sg] : null, mx = (fam === "biz" ? BIZ[pid] : (fam === "tmix" ? TMIX[pid] : EXP[pid])).max;
   var Sm = S && !S.pct ? segTable(S, fam).max : null;
   if (Sm && Sm[pid]) mx = Math.min(mx, Sm[pid]);
+  if (fam === "exp" && LEGACY[pid] && sg && legacySegMax(pid, sg)) mx = Math.min(mx, legacySegMax(pid, sg));
   return {fam:fam, pid:pid, ex:ex, autopay:s.autopay, newVoice:newVoice, portVoice:portVoice, upVoice:upVoice, E:E, n:E + newVoice, max:mx};
 }
 /* Plan value for pickers. A bare id means the quote's own kind of plan (T-Mix for new customers, Experience or older for existing).
@@ -1625,7 +1636,11 @@ function planOptions(c){
   if (!c.ex) return TMIX_ORDER.map(function(id){ return opt(id, "tmix"); }).join("");
   return '<optgroup label="T-Mix">' + TMIX_ORDER.map(function(id){ return opt(id, "tmix"); }).join("") + '</optgroup>' +
     '<optgroup label="Retired · Experience">' + EXP_ORDER.map(function(id){ return opt(id, "exp"); }).join("") + '</optgroup>' +
-    '<optgroup label="Retired · upgrades only">' + LEGACY_ORDER.map(function(id){ return opt(id, "exp"); }).join("") + '</optgroup>';
+    '<optgroup label="Retired · upgrades only">' + LEGACY_ORDER.map(function(id){
+      var vs = legacyVersions(id); if (!vs) return opt(id, "exp");
+      return vs.map(function(x){ return '<option value="' + x.v + '"' + (x.v === legacyCur(c) ? " selected" : "") + '>' + esc(x.name) + '</option>'; }).join("") +
+        '';
+    }).join("") + '</optgroup>';
 }
 /* Upgrades are only for existing accounts, so choosing Upgrade on a new-customer quote turns it into one.
    The account keeps the T-Mix plan that was on screen; the rep changes Their current plan if it differs. */
@@ -2017,7 +2032,8 @@ function compute(s){
     }
   } else if (isLegacy(c)) {
     if (c.newVoice > 0) notes.push({t:"bad", m:P.full + " is an older plan: quote upgrades only. Set each phone line's Line type to Upgrade (Box 1)."});
-    if (c.fam === "exp" && LEGACY[c.pid].needSeg && !seg) notes.push({t:"bad", m:P.full + " is priced by its 55+, Military or First Responder version. Pick the account's discount under Plan discounts."});
+    if (c.fam === "exp" && c.E > LEGACY[c.pid].max) notes.push({t:"bad", m:P.full + " allows up to " + LEGACY[c.pid].max + " phone lines. Check the line count or the plan."});
+    else if (c.fam === "exp" && LEGACY[c.pid].needSeg && !seg) notes.push({t:"bad", m:P.full + " is priced by its 55+, Military or First Responder version. Pick the account's discount under Plan discounts."});
     else if (c.fam === "exp" && c.upVoice > 0 && !currentPlanRef(c)) notes.push({t:"info", m:P.full + " has no published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + ". Enter the account's price under Monthly cost on the card."});
     if (c.fam === "exp" && seg && SEG[seg].ap) {
       var lmx = legacySegMax(c.pid, seg), unpriced = s.groups.some(function(g){ return TYPES[g.type].voice && g.lineType === "upgrade" && typeof g.planOverride !== "number"; });
@@ -2291,7 +2307,7 @@ function banner(q){
 }
 /* The existing account's line count and current plan. Shown under Plan discounts and in Box 1 of Edit options. */
 function acctFields(c, pfx){
-  var lo = Math.max(1, c.upVoice), abR = isLegacy(c) && c.fam === "exp" ? currentPlanRef(c) : null;
+  var lo = Math.max(1, c.upVoice, c.fam === "exp" && LEGACY[c.pid] && LEGACY[c.pid].minLines || 0), abR = isLegacy(c) && c.fam === "exp" ? currentPlanRef(c) : null;
   var hint = c.fam === "biz" && !isLegacy(c) ? "The quote shows what the added lines and devices add to their current bill." : isLegacy(c) ? "Older plans are for upgrade quotes: device offers that name this plan, with no added plan charge. Lines can't be added on them here."
     : (c.fam === "tmix" ? "T-Mix accounts opened since Nov 5, 2026. The quote shows what the added lines and devices add to their current bill, and T-Mix offers use the account's Picks."
     : "The quote shows what the added lines and devices add to their current bill.");
@@ -2300,7 +2316,7 @@ function acctFields(c, pfx){
       '<button data-act="exlines" data-v="1" aria-label="More existing lines"' + ((isLegacy(c) ? c.E >= c.max : c.E + c.newVoice >= c.max || c.E >= c.max - 1) ? " disabled" : "") + '>' + I.plus + '</button></div></div>' +
     (c.upVoice ? '<p class="fhint" style="margin-top:4px">Includes the ' + c.upVoice + ' line' + (c.upVoice === 1 ? "" : "s") + ' being upgraded.</p>' : '') +
     '<div style="margin-top:12px"><label class="flabel" for="' + pfx + 'CurPlan">Their current plan</label><div class="selwrap"><select id="' + pfx + 'CurPlan" data-k="__plan" data-t="str">' + planOptions(c) + '</select></div></div>' +
-    (abR && abR.ab ? '<div style="margin-top:12px"><span class="flabel">Price version</span><div class="seg" role="group" aria-label="Price version">' +
+    (abR && abR.ab && !LEGACY[c.pid].abPick ? '<div style="margin-top:12px"><span class="flabel">Price version</span><div class="seg" role="group" aria-label="Price version">' +
       ["A","B"].map(function(v){ return '<button data-act="priceab" data-v="' + v + '" aria-pressed="' + (abOf() === v) + '">Price ' + v + (v === "A" ? " · older" : " · newer") + '</button>'; }).join("") +
       '</div><p class="fhint">Depends on the account\'s memo date. Check the memo and billed SOC in Atlas.</p></div>' : '') +
     '<p class="fhint">' + hint + '</p>';
@@ -2375,7 +2391,7 @@ function renderStage(q){
         (c.ex ? acctFields(c, "pd") : '<p class="fhint">T-Mix replaced Experience for new customers on Nov 5, 2026. Choosing Upgrade as a line type makes the quote an existing account.</p>') +
       '</div>' +
       '<div><label class="flabel" for="pdSel">Apply a plan discount</label><div class="selwrap"><select id="pdSel" data-k="planDiscount" data-t="str">' +
-        '<option value="none"' + (s.planDiscount === "none" ? " selected" : "") + '>No plan discount</option>' +
+        '<option value="none"' + (s.planDiscount === "none" ? " selected" : "") + (LEGACY[c.pid] && LEGACY[c.pid].needSeg && c.fam === "exp" ? " disabled" : "") + '>No plan discount' + (LEGACY[c.pid] && LEGACY[c.pid].needSeg && c.fam === "exp" ? " (pick the account's version)" : "") + '</option>' +
         segOpt("military", "Military Savings") + segOpt("responder", "First Responder Savings") + segOpt("senior", "55+ Savings") + segOpt("workperks", "Work Perks") + segOpt("employee", "Employee pricing") +
       '</select></div>' + acctPromoHtml(c) +
       '<p class="fhint">' + (isLegacy(c) && !segOf(s) ? (LEGACY[c.pid] && LEGACY[c.pid].needSeg ? planName(c.fam, c.pid) + " is priced by its 55+, Military or First Responder version. Pick the account's discount." : "If the account has a plan discount, pick it so the quote shows the account's plan.")
@@ -3234,9 +3250,11 @@ function editBody(g, q){
         var P = (fam === "tmix" ? TMIX : EXP)[id];
         var pk = fam === "tmix" ? picksFor(id, n) : null;
         var tag = "";
-        if (P.legacy) { var dv = state.planDiscount, lr = legacyRef(id, n, state.autopay, dv);
-          return radio("plan-" + g.id, rid, v, curPlanVal(c), lr ? '<b>' + (lr.est ? "≈" : "") + fmt(lr.per) + ' per phone line</b> - ' + P.full : P.full,
-            "Upgrades only · no added plan charge" + (!lr && P.needSeg ? " · priced with the account's 55+, Military or First Responder discount" : "") + (lr ? " · published " + pubWord(lr) + (lr.emp ? " less " + lr.emp + "% employee" : lr.before ? ", before " + lr.before + " Savings" : "") + " at " + n + " line" + (n > 1 ? "s" : "") + "; confirm in the account" : ""), false, "__plan"); }
+        if (P.legacy) { var ln = Math.max(n, P.minLines || 0), dv = legacySegFor(id, ln), lr = legacyRef(id, ln, state.autopay, dv), nm = P.full + (dv && P.needSeg ? " w/ " + SEG[dv].label + " Savings" : "");
+          var rr = radio("plan-" + g.id, rid, v, curPlanVal(c), lr ? '<b>' + (lr.est ? "≈" : "") + fmt(lr.per) + ' per phone line</b> - ' + nm : nm,
+            "Upgrades only · no added plan charge" + (!lr ? " · not offered at " + ln + " lines" : "") + (lr ? " · published " + pubWord(lr) + (lr.emp ? " less " + lr.emp + "% employee" : lr.before ? ", before " + lr.before + " Savings" : "") + " at " + ln + " line" + (ln > 1 ? "s" : "") + "; confirm in the account" : ""), false, "__plan");
+          return P.abPick ? '<div class="abrow">' + rr + '<div class="seg" role="group" aria-label="' + esc(P.full) + ' price version">' + ["A","B"].map(function(x){
+              return '<button data-act="planab" data-v="' + v + "~" + x + '" aria-pressed="' + (c.pid === id && abOf() === x) + '">' + x + '</button>'; }).join("") + '</div></div>' : rr; }
         return radio("plan-" + g.id, rid, v, curPlanVal(c), pc ? '<b>' + (pc.est ? "≈" : "") + fmt(pc.total / n) + ' per phone line</b> - ' + P.full + tag : P.full + ' <span class="why">· ' + planNA(id, segOf(state), false, fam) + '</span>',
           P.specs + (pk ? " · " + pk + " Pick" + (pk > 1 ? "s" : "") : (pk === 0 && P.specs.indexOf("no Picks") < 0 ? " · no Picks" : "")), !pc, "__plan");
       }).join("") + '</div></div>';
@@ -4288,12 +4306,19 @@ function setPath(path, val){
    or Experience / an older plan for an existing account. */
 function setPlan(val){
   val = String(val);
+  var vsg = val.indexOf("~") > 0 ? val.split("~")[1] : null; val = val.split("~")[0];
   if (state.biz) { if (BIZ[val]) state.planBiz = val; afterPlanChange(); return; }
   if (val.indexOf("tmix:") === 0) { state.planNew = val.slice(5); if (state.cust === "existing") state.exFam = "tmix"; }
   else if (val.indexOf("exp:") === 0 || state.cust === "existing") {   // retired plans (Experience, Go5G, Essentials) are only for existing accounts
     var wasNew = state.cust !== "existing";
     if (wasNew) { state.cust = "existing"; if (state.planDiscount === "port") state.planDiscount = "none"; state.autoEx = false; state.existingLines = Math.max(1, ctxOf(state).upVoice); }
     state.planExp = val.replace(/^exp:/, ""); state.exFam = "exp";
+    var LP = LEGACY[state.planExp];
+    if (LP && (vsg === "A" || vsg === "B")) state.priceAB = vsg;
+    else if (LP && vsg && legacySegOk(state.planExp, vsg)) state.planDiscount = vsg;
+    if (LP && LP.needSeg && !legacySegOk(state.planExp, state.planDiscount)) state.planDiscount = ctxOf(state).E > legacySegMax(state.planExp, "senior") ? "military" : "senior";   // a version to start from; the rep changes it if it's wrong
+    if (LP && LP.minLines) state.existingLines = Math.max(state.existingLines, LP.minLines);
+    if (LP) state.existingLines = Math.min(state.existingLines, LP.max);   // e.g. Magenta Unlimited 55 is a 2-line plan
     if (wasNew) { var cw = ctxOf(state); toast("This quote is now an existing account on " + planName("exp", cw.pid) + " with " + cw.E + " phone line" + (cw.E > 1 ? "s" : "") + " already on it. Set their real line count under Account in Box 1."); }
   }
   else state.planNew = val;
@@ -4428,6 +4453,7 @@ document.addEventListener("click", function(e){
     case "discounts": state.discountsOpen = !state.discountsOpen; break;
     case "acctpromo": if (segOf(state) === "senior") break; state.acctPromos = state.acctPromos || {}; state.acctPromos[v] = !state.acctPromos[v]; break;
     case "priceab": state.priceAB = v === "A" ? "A" : "B"; break;
+    case "planab": setPlan(v); break;
     case "cust":
       if (state.cust === v) break;
       state.cust = v;
@@ -4437,7 +4463,8 @@ document.addEventListener("click", function(e){
       else if (state.biz && BIZ[state.planBiz] && BIZ[state.planBiz].legacy) { state.planBiz = "super"; state.cust = "new"; afterPlanChange(); }
       else if (v === "existing") { if (state.planDiscount === "port") state.planDiscount = "none"; state.exFam = "tmix"; state.existingLines = Math.max(1, ctxOf(state).upVoice); }   // keep the T-Mix plan on screen; start at the fewest lines the account can have
       break;
-    case "exlines": { var cx = ctxOf(state); state.existingLines = Math.max(Math.max(1, cx.upVoice), Math.min(cx.max - 1, cx.E + (+v))); break; }
+    case "exlines": { var cx = ctxOf(state), lgx = cx.fam === "exp" && LEGACY[cx.pid];   // retired plans add no lines, so the account can fill the plan
+      state.existingLines = Math.max(Math.max(1, cx.upVoice, lgx && lgx.minLines || 0), Math.min(lgx ? cx.max : cx.max - 1, cx.E + (+v))); break; }
     /* Plan tier buttons and Compare plans list plans of the quote's own family. */
     case "plan": { var cp0 = ctxOf(state); if (state.biz) { setPlan(v); break; } setPlan(/^(tmix|exp):/.test(v) ? v : (cp0.ex && cp0.fam === "tmix" ? "tmix:" + v : v)); break; }
     case "view": state.view = v; break;
