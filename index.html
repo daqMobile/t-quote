@@ -832,11 +832,11 @@ var SEG = {
 };
 /* Experience with savings (exp tables, AutoPay prices): the plans' published rate tables (usmilitary.org, upphone.com,
    Oct 2026), not T-Mobile's add-a-line page, so quotes on them carry a "confirm in the account" note. */
-/* The plan discount in effect. Existing accounts use it too (the discount they already have), except Go5G and Essentials:
-   those quote upgrades only, with no plan charge for a discount to change. */
+/* The plan discount in effect. Existing accounts use it too (the discount they already have). Go5G and Essentials
+   accounts only get the discounts those plans came with (LEGACY segs). */
 function segOf(s){
   if (s.biz || !SEG[s.planDiscount]) return null;
-  if (s.cust === "existing" && s.exFam !== "tmix" && EXP[s.planExp] && EXP[s.planExp].legacy) return null;
+  if (s.cust === "existing" && s.exFam !== "tmix" && EXP[s.planExp] && EXP[s.planExp].legacy) return legacySegOk(s.planExp, s.planDiscount) ? s.planDiscount : null;
   return s.planDiscount;
 }
 function segTable(S, fam){ return fam === "tmix" ? {ap:S.ap, addl:S.addl, max:S.max} : {ap:S.exp || {}, addl:S.expAddl || {}, max:S.expMax || {}}; }
@@ -869,22 +869,35 @@ var EXP_ORDER = ["beyond","more"];
    Lines past the table use refAdd per line, and Essentials at 4+ lines is an estimate (sources differ by $5),
    so those show as "≈". Customers who joined at other times or with discounts can pay differently. */
 var LEGACY = {
-  go5gnext:   {name:"Go5G Next", full:"Go5G Next", max:12, legacy:true, ref:[100,170,180,225], refAdd:45},
-  go5gplus:   {name:"Go5G Plus", full:"Go5G Plus", max:12, legacy:true, ref:[90,150,150,185,220], refAdd:35},
-  go5g:       {name:"Go5G", full:"Go5G", max:12, legacy:true, ref:[75,130,130,155,180], refAdd:25},
-  essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4}
+  go5gnext:   {name:"Go5G Next", full:"Go5G Next", max:12, legacy:true, ref:[100,170,180,225], refAdd:45, segs:["military","responder","senior","employee"]},
+  go5gplus:   {name:"Go5G Plus", full:"Go5G Plus", max:12, legacy:true, ref:[90,150,150,185,220], refAdd:35, segs:["military","responder","senior","employee"]},
+  go5g:       {name:"Go5G", full:"Go5G", max:12, legacy:true, ref:[75,130,130,155,180], refAdd:25, segs:["military","responder","senior","employee"]},
+  essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4, segs:["senior","employee"]}
 };
-function legacyRef(id, n, autopay){
+/* Plan discounts on retired plans (Nik, Nov 30, 2026): segs = the discounts each plan came with. Go5G, Go5G Plus and
+   Go5G Next had Military, First Responder and 55+ versions; Essentials a 55+ version; 55+ versions were 2 phone lines max.
+   Employee pricing works on any plan (its percentage off the published price). Work Perks is Experience only.
+   Military, First Responder and 55+ prices for these plans aren't on file: those quotes leave the plan cost off and the
+   rep enters the account's price under Monthly cost on the card. */
+var LEGACY_SEG_MAX = {senior:2};
+function legacySegOk(id, v){ return !!(LEGACY[id] && SEG[v] && (LEGACY[id].segs || []).indexOf(v) >= 0); }
+function legacyRef(id, n, autopay, seg){
   if (BIZ[id] && BIZ[id].legacy) return bizLegacyRef(id, n, autopay);
   var p = LEGACY[id]; if (!p || !p.ref || !(n >= 1)) return null;
+  var S = legacySegOk(id, seg) ? SEG[seg] : null;
+  if (S && !S.pct) return null;   // Military, First Responder or 55+ price not on file
   var t = p.ref, total = n <= t.length ? t[n-1] : t[t.length-1] + (n - t.length) * p.refAdd;
+  var emp = S ? empPct() : 0;
+  if (emp) total -= round2(total * emp / 100);
   if (!autopay) total += 5 * Math.min(n, 8);
-  return {total:total, per:total / n, est: n > t.length || (p.refEstFrom && n >= p.refEstFrom)};
+  return {total:total, per:total / n, est: n > t.length || (p.refEstFrom && n >= p.refEstFrom), emp:emp};
 }
+/* " (published price)" after a retired plan's price, with the employee discount when there is one. */
+function pubTag(r){ return " (published price" + (r && r.emp ? " less " + r.emp + "% employee pricing" : "") + ")"; }
 /* What the account's current plan costs per phone line now, for the "Plan · no change" row on upgrade lines. */
 function currentPlanRef(c){
   if (!c.ex || !(c.E >= 1)) return null;
-  if (isLegacy(c)) return legacyRef(c.pid, c.E, state.autopay);
+  if (isLegacy(c)) return legacyRef(c.pid, c.E, state.autopay, c.fam === "exp" ? segOf(state) : null);
   var pc = planCalc(c.fam, c.pid, c.E, state.autopay, false, segOf(state));
   return pc ? {total:pc.total, per:pc.total / c.E, est:!!pc.est} : null;
 }
@@ -1972,6 +1985,11 @@ function compute(s){
     }
   } else if (isLegacy(c)) {
     if (c.newVoice > 0) notes.push({t:"bad", m:P.full + " is an older plan: quote upgrades only. Set each phone line's Line type to Upgrade (Box 1)."});
+    if (c.fam === "exp" && seg && SEG[seg].ap) {
+      var lmx = LEGACY_SEG_MAX[seg], unpriced = s.groups.some(function(g){ return TYPES[g.type].voice && g.lineType === "upgrade" && typeof g.planOverride !== "number"; });
+      if (lmx && c.E > lmx) notes.push({t:"bad", m:P.full + " allows up to " + lmx + " phone lines. Check the line count or the plan discount."});
+      else if (unpriced) notes.push({t:"info", m:P.full + ": price not on file, so the plan isn't on this quote. Enter the account's price under Monthly cost on each upgrade card."});
+    }
     if (c.fam === "biz" && c.upVoice > 0 && !currentPlanRef(c)) notes.push({t:"info", m:P.full + ": T-Mobile doesn't publish a price for " + c.E + " line" + (c.E > 1 ? "s" : "") + ", so the plan isn't on this quote. Check the account's current price."});
   } else {
     var before = planCalc("exp", c.pid, c.E, s.autopay, false, seg), after = planCalc("exp", c.pid, c.n, s.autopay, false, seg);
@@ -1991,8 +2009,8 @@ function compute(s){
   var curRef = c.ex ? currentPlanRef(c) : null;
   if (curRef && c.upVoice > 0) {
     W.push({l:P.full + " · " + c.upVoice + " upgrade line" + (c.upVoice > 1 ? "s" : ""), a:curRef.per * c.upVoice,
-            sub:"current plan · " + (curRef.est ? "≈" : "") + fmt(curRef.per) + "/line at " + c.E + " line" + (c.E > 1 ? "s" : "") + (isLegacy(c) ? " (published price)" : "")});
-    if (isLegacy(c)) notes.push({t:"info", m:P.full + " is priced at T-Mobile's published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + ". Discounts and older sign-up prices can differ, so confirm the account's price."});
+            sub:"current plan · " + (curRef.est ? "≈" : "") + fmt(curRef.per) + "/line at " + c.E + " line" + (c.E > 1 ? "s" : "") + (isLegacy(c) ? pubTag(curRef) : "")});
+    if (isLegacy(c)) notes.push({t:"info", m:P.full + " is priced at T-Mobile's published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + (curRef.emp ? ", less " + curRef.emp + "% employee pricing" : "") + ". " + (curRef.emp ? "Older" : "Discounts and older") + " sign-up prices can differ, so confirm the account's price."});
   }
 
   var budget = c.fam === "tmix" && pc ? picksFor(c.pid, c.n) : 0;
@@ -2004,7 +2022,7 @@ function compute(s){
     if (T0.voice && g.lineType !== "upgrade" && share) out.lines.push({l:"Plan", a:share,
       sub: c.ex && addNote ? "adding " + (c.newVoice === 1 ? "1 line" : c.newVoice + " lines, split") + ": " + addNote : c.n + " phone line price tier"});
     else if (T0.voice && g.lineType === "upgrade" && curRef) out.lines.push({l:"Plan", a:curRef.per,
-      sub: planName(c.fam, c.pid) + " · " + c.E + " line" + (c.E > 1 ? "s" : "") + " on the account" + (isLegacy(c) ? " · published price" : "")});
+      sub: planName(c.fam, c.pid) + " · " + c.E + " line" + (c.E > 1 ? "s" : "") + " on the account" + (isLegacy(c) ? " · published price" + (curRef.emp ? " less " + curRef.emp + "% employee" : "") : "")});
     if (!T0.voice) {
       var cp = cplanOf(g), price = cplanPrice(cp, g.type, c, s.autopay), okByod = true, alone = tabletAlone(g.type, c);
       if (cp.byod && (alone || cp.plans.indexOf(c.pid) < 0)) { okByod = false; out.warn = cp.name + " needs " + cp.plans.map(function(p){ return TMIX[p] ? TMIX[p].full : EXP[p].full; }).join(" or ") + "."; }
@@ -2114,9 +2132,10 @@ function compute(s){
       var pRows = out.lines.filter(function(x){ return x.l === "Plan" || x.plan || (!T0.voice && cplanOf(g).name === x.l); });
       var std = round2(sum(pRows.map(function(x){ return x.a; }))), dOv = round2(g.planOverride - std);
       pRows.forEach(function(x){ x.was = true; });
-      out.lines.push({l:"Adjusted monthly cost", a:g.planOverride, plan:true, custom:true, sub:"standard " + fmt(std) + "/line"});
+      var noStd = !std && isLegacy(c);   // retired plan with no price on file: the rep entered the account's price
+      out.lines.push({l:"Adjusted monthly cost", a:g.planOverride, plan:true, custom:true, sub:noStd ? "account's price, entered by hand" : "standard " + fmt(std) + "/line"});
       out.std = std;
-      if (dOv) W.push({l:label + " · adjusted monthly cost", a:round2(dOv * q), sub:fmt(g.planOverride) + "/line instead of " + fmt(std)});
+      if (dOv) W.push({l:label + " · adjusted monthly cost", a:round2(dOv * q), sub:noStd ? fmt(g.planOverride) + "/line, entered by hand" : fmt(g.planOverride) + "/line instead of " + fmt(std)});
     }
     out.unit = sum(out.lines.filter(function(x){ return !x.was; }).map(function(x){ return x.a; }));
     groupsOut[g.id] = out;
@@ -2252,7 +2271,12 @@ function acctFields(c, pfx){
 /* One option under Apply a plan discount, greyed out when the current plan or line count doesn't qualify. */
 function segOpt(v, label){
   var s = state, c = ctxOf(s), S = SEG[v], why = "", ok = true, St = S.pct ? null : segTable(S, c.fam);
-  if (S.fixedPct) {
+  if (isLegacy(c)) {
+    if (!legacySegOk(c.pid, v)) { ok = false; why = S.fixedPct ? " (Experience More or Beyond only)" : " (not on " + planName(c.fam, c.pid) + ")"; }
+    else if (LEGACY_SEG_MAX[v] && c.n > LEGACY_SEG_MAX[v]) { ok = false; why = " (max " + LEGACY_SEG_MAX[v] + " phone lines)"; }
+    else if (S.pct) why = s.tab === "internet" ? " · " + fmt0(empHintOff()) + "/mo off Home Internet" : " · " + empPct() + "% off lines";
+  }
+  else if (S.fixedPct) {
     if (c.fam !== "exp") { ok = false; why = " (Experience More or Beyond only)"; }
     else if (!s.autopay) { ok = false; why = " (needs AutoPay)"; }
     else why = " · " + S.fixedPct + "% off up to " + S.maxLines + " lines";
@@ -2315,10 +2339,10 @@ function renderStage(q){
       '</div>' +
       '<div><label class="flabel" for="pdSel">Apply a plan discount</label><div class="selwrap"><select id="pdSel" data-k="planDiscount" data-t="str">' +
         '<option value="none"' + (s.planDiscount === "none" ? " selected" : "") + '>No plan discount</option>' +
-        (!isLegacy(c) ? segOpt("military", "Military Savings") + segOpt("responder", "First Responder Savings") + segOpt("senior", "55+ Savings") + segOpt("workperks", "Work Perks") + segOpt("employee", "Employee pricing") : '') +
+        segOpt("military", "Military Savings") + segOpt("responder", "First Responder Savings") + segOpt("senior", "55+ Savings") + segOpt("workperks", "Work Perks") + segOpt("employee", "Employee pricing") +
       '</select></div>' + acctPromoHtml(c) +
-      '<p class="fhint">' + (isLegacy(c) ? "Go5G and Essentials quotes are upgrades only and add no plan charge, so a plan discount doesn't change the quote."
-          : segOf(s) ? esc(s.tab === "internet" && s.planDiscount === "employee" ? "Employee pricing on Home Internet: " + fmt0(empHintOff()) + "/mo off the plan (AWAY too), on top of AutoPay, the voice line discount and other promotions. The connection charge is waived. Wireless lines get " + empPct() + "% off. Change these in Settings." : SEG[s.planDiscount].hint) + (c.ex ? " On an existing account, pick the discount it already has so added lines are priced on it." : "")
+      '<p class="fhint">' + (isLegacy(c) && !segOf(s) ? "If the account has a plan discount, pick it so the quote shows the account's plan."
+          : segOf(s) ? esc(s.tab === "internet" && s.planDiscount === "employee" ? "Employee pricing on Home Internet: " + fmt0(empHintOff()) + "/mo off the plan (AWAY too), on top of AutoPay, the voice line discount and other promotions. The connection charge is waived. Wireless lines get " + empPct() + "% off. Change these in Settings." : SEG[s.planDiscount].hint) + (c.ex && !isLegacy(c) ? " On an existing account, pick the discount it already has so added lines are priced on it." : "")
           : !c.ex ? "Account-wide discounts only. Number-transfer and other promotional credits are chosen per line under Apply a promotion in Edit Options."
           : "If the account already has Military, First Responder, 55+ or Employee pricing, pick it so added lines are priced on it. Use Line Credits in Edit Options for any other account credit.") + '</p></div>' +
     '</div>';
@@ -2332,8 +2356,9 @@ function renderStage(q){
     order.map(function(id){
       if (bizOld) { var lr = legacyRef(id, Math.max(c.E,1), s.autopay); return '<button data-act="plan" data-v="' + id + '" aria-pressed="' + (c.pid === id) + '">' + BIZ[id].name + ' | ' + (lr ? fmt(lr.per) : "Not listed") + '</button>'; }
       var pc = c.fam === "biz" ? bizCalcFree(id, Math.max(c.n,1), s.autopay, !c.ex && s.bizFree) : c.fam === "tmix" ? planCalc("tmix", id, Math.max(c.n,1), s.autopay, false, segOf(s))
-             : (LEGACY[id] ? legacyRef(id, Math.max(c.n,1), s.autopay) : planCalc("exp", id, Math.max(c.n,1), s.autopay, false, segOf(s)));
+             : (LEGACY[id] ? legacyRef(id, Math.max(c.n,1), s.autopay, s.planDiscount) : planCalc("exp", id, Math.max(c.n,1), s.autopay, false, segOf(s)));
       var nm = c.fam === "biz" ? BIZ[id].name : c.fam === "tmix" ? TMIX[id].name : EXP[id].name;
+      if (LEGACY[id] && !pc) return '<button data-act="plan" data-v="' + id + '" aria-pressed="' + (c.pid === id) + '">' + nm + ' | —</button>';   // discounted price not on file
       return '<button data-act="plan" data-v="' + id + '" aria-pressed="' + (c.pid === id) + '"' + (pc ? "" : " disabled") + '>' + nm + ' | ' + (pc ? (pc.est ? "≈" : "") + fmt(pc.total / Math.max(c.n,1)) : planNA(id, segOf(s), true, c.fam)) + '</button>';
     }).join("") + '</div>' +
     '<div class="tbtns"><button class="obtn" data-act="sheet" data-v="compare">Compare plans</button>' +
@@ -2398,8 +2423,9 @@ function passNote(g){
     ' · ' + fmt(sum(x.map(function(y){ return y.p.price * y.n; }))) + ' one-time per line</small>';
 }
 function planRefTxt(c){
-  var r = currentPlanRef(c);
-  return r ? ' <small>· ' + esc(planName(c.fam, c.pid)) + ' stays ' + (r.est ? "≈" : "") + fmt(r.per) + '/line at ' + c.E + ' line' + (c.E > 1 ? "s" : "") + (isLegacy(c) ? " (published price)" : "") + '</small>' : '';
+  var r = currentPlanRef(c), sg = c.fam === "exp" && isLegacy(c) ? segOf(state) : null;
+  if (!r && sg) return ' <small>· ' + esc(SEG[sg].label) + ' Savings price not on file: tap Monthly cost to enter it</small>';
+  return r ? ' <small>· ' + esc(planName(c.fam, c.pid)) + ' stays ' + (r.est ? "≈" : "") + fmt(r.per) + '/line at ' + c.E + ' line' + (c.E > 1 ? "s" : "") + (isLegacy(c) ? pubTag(r) : "") + '</small>' : '';
 }
 /* The small editor under a card's Monthly cost: a custom per-line monthly cost for this card only. */
 function ovrEditor(g, o){
@@ -2408,7 +2434,7 @@ function ovrEditor(g, o){
     '<div class="ovrrow"><span class="cur">$</span><input id="ovr-' + g.id + '" type="number" inputmode="decimal" step="0.01" min="0" value="' + (typeof g.planOverride === "number" ? g.planOverride.toFixed(2) : std.toFixed(2)) + '">' +
     '<button class="obtn on" data-act="ovrsave" data-v="' + g.id + '">Apply</button>' +
     (typeof g.planOverride === "number" ? '<button class="obtn" data-act="ovrclear" data-v="' + g.id + '">Standard rate</button>' : '<button class="obtn" data-act="ovr" data-v="' + g.id + '">Cancel</button>') + '</div>' +
-    '<small class="muted">Standard T-Mobile rate: ' + fmt(std) + '/line. New lines and other cards stay on standard rates.</small></div>';
+    '<small class="muted">' + (!std && isLegacy(ctxOf(state)) ? "No standard rate on file for this plan: enter the account's price." : 'Standard T-Mobile rate: ' + fmt(std) + '/line. New lines and other cards stay on standard rates.') + '</small></div>';
 }
 function costRow(x){ return '<div class="r' + (x.c === "cr" ? " cr" : "") + (x.was ? " was" : "") + (x.custom ? " custom" : "") + '"><span>' + esc(x.l) + (x.sub ? ' <small>· ' + esc(x.sub) + '</small>' : '') + '</span><span>' + fmt(x.a) + '</span></div>'; }
 function listRow(g, i, q){
@@ -3171,9 +3197,9 @@ function editBody(g, q){
         var P = (fam === "tmix" ? TMIX : EXP)[id];
         var pk = fam === "tmix" ? picksFor(id, n) : null;
         var tag = "";
-        if (P.legacy) { var lr = legacyRef(id, n, state.autopay);
+        if (P.legacy) { var dv = state.planDiscount, lr = legacyRef(id, n, state.autopay, dv);
           return radio("plan-" + g.id, rid, v, curPlanVal(c), lr ? '<b>' + (lr.est ? "≈" : "") + fmt(lr.per) + ' per phone line</b> - ' + P.full : P.full,
-            "Upgrades only · no added plan charge" + (lr ? " · published price at " + n + " line" + (n > 1 ? "s" : "") + "; confirm in the account" : ""), false, "__plan"); }
+            "Upgrades only · no added plan charge" + (lr ? " · published price" + (lr.emp ? " less " + lr.emp + "% employee" : "") + " at " + n + " line" + (n > 1 ? "s" : "") + "; confirm in the account" : legacySegOk(id, dv) ? " · " + SEG[dv].label + " Savings price not on file" : ""), false, "__plan"); }
         return radio("plan-" + g.id, rid, v, curPlanVal(c), pc ? '<b>' + (pc.est ? "≈" : "") + fmt(pc.total / n) + ' per phone line</b> - ' + P.full + tag : P.full + ' <span class="why">· ' + planNA(id, segOf(state), false, fam) + '</span>',
           P.specs + (pk ? " · " + pk + " Pick" + (pk > 1 ? "s" : "") : (pk === 0 && P.specs.indexOf("no Picks") < 0 ? " · no Picks" : "")), !pc, "__plan");
       }).join("") + '</div></div>';
