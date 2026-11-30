@@ -869,27 +869,37 @@ var EXP_ORDER = ["beyond","more"];
    Lines past the table use refAdd per line, and Essentials at 4+ lines is an estimate (sources differ by $5),
    so those show as "≈". Customers who joined at other times or with discounts can pay differently. */
 var LEGACY = {
-  go5gnext:   {name:"Go5G Next", full:"Go5G Next", max:12, legacy:true, ref:[100,170,180,225], refAdd:45, segs:["military","responder","senior","employee"]},
-  go5gplus:   {name:"Go5G Plus", full:"Go5G Plus", max:12, legacy:true, ref:[90,150,150,185,220], refAdd:35, segs:["military","responder","senior","employee"]},
-  go5g:       {name:"Go5G", full:"Go5G", max:12, legacy:true, ref:[75,130,130,155,180], refAdd:25, segs:["military","responder","senior","employee"]},
-  essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4, segs:["senior","employee"]}
+  go5gnext:   {name:"Go5G Next", full:"Go5G Next", max:12, legacy:true, ref:[100,170,180,225], refAdd:45, segs:["military","responder","senior","employee"],
+               segRef:{military:[85,130,165,200,235], responder:[85,130,165,200,235], senior:[85,130,195,260]}, segAdd:{military:35, responder:35}, segMax:{senior:4}},
+  go5gplus:   {name:"Go5G Plus", full:"Go5G Plus", max:12, legacy:true, ref:[90,150,150,185,220], refAdd:35, segs:["military","responder","senior","employee"],
+               segRef:{military:[75,110,135,160,185], responder:[75,110,135,160,185], senior:[75,110,165,220]}, segAdd:{military:25, responder:25}, segMax:{senior:4}},
+  go5g:       {name:"Go5G", full:"Go5G", max:12, legacy:true, ref:[75,130,130,155,180], refAdd:25, segs:["military","responder","senior","employee"],
+               segRef:{military:[60,90,105,120,135,150,175,200,230,260,290,320], responder:[60,90,105,120,135,150,175,200,230,260,290,320], senior:[60,90,135,180]}, segAdd:{military:30, responder:30}, segMax:{senior:4}},
+  essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4, segs:["senior","employee"], segMax:{senior:2}}
 };
 /* Plan discounts on retired plans (Nik, Nov 30, 2026): segs = the discounts each plan came with. Go5G, Go5G Plus and
-   Go5G Next had Military, First Responder and 55+ versions; Essentials a 55+ version; 55+ versions were 2 phone lines max.
+   Go5G Next had Military, First Responder and 55+ versions (55+ up to 4 lines); Essentials a 55+ version (2 lines).
    Employee pricing works on any plan (its percentage off the published price). Work Perks is Experience only.
-   Military, First Responder and 55+ prices for these plans aren't on file: those quotes use the published price (never $0,
-   Nik, Nov 30, 2026), marked "before ... Savings", and the rep adjusts it under Monthly cost on the card. */
-var LEGACY_SEG_MAX = {senior:2};
+   segRef = account totals with AutoPay for 1..N phone lines (+$5/line without AutoPay, lines 1-8), past the table segAdd
+   per line ("≈"). Checked Nov 30, 2026: Go5G Military, Go5G Next 55 and the Go5G Next table from T-Mobile's Magenta Pulse
+   retired-plan pages; Go5G Plus Military/First Responder and Go5G First Responder from upphone.com (Military and First
+   Responder tables match), Go5G Next Military from WhistleOut (First Responder assumed the same), Go5G and Go5G Plus 55
+   from The Mobile Report's June 2024 prices (the ones Magenta Pulse shows for Go5G Next 55; earlier sign-ups paid about
+   $5/line less). Essentials 55 has no price on file: the quote uses the published Essentials price, marked
+   "before 55+ Savings" (never $0, Nik), and the rep adjusts it under Monthly cost on the card. */
 function legacySegOk(id, v){ return !!(LEGACY[id] && SEG[v] && (LEGACY[id].segs || []).indexOf(v) >= 0); }
+function legacySegMax(id, v){ return LEGACY[id] && LEGACY[id].segMax ? LEGACY[id].segMax[v] || 0 : 0; }
 function legacyRef(id, n, autopay, seg){
   if (BIZ[id] && BIZ[id].legacy) return bizLegacyRef(id, n, autopay);
   var p = LEGACY[id]; if (!p || !p.ref || !(n >= 1)) return null;
   var S = legacySegOk(id, seg) ? SEG[seg] : null;
-  var t = p.ref, total = n <= t.length ? t[n-1] : t[t.length-1] + (n - t.length) * p.refAdd;
+  var st = S && !S.pct && p.segRef && p.segRef[seg] && !(legacySegMax(id, seg) && n > legacySegMax(id, seg)) ? p.segRef[seg] : null;
+  var t = st || p.ref, add = st ? (p.segAdd || {})[seg] || 0 : p.refAdd;
+  var total = n <= t.length ? t[n-1] : t[t.length-1] + (n - t.length) * add;
   var emp = S && S.pct ? empPct() : 0;
   if (emp) total -= round2(total * emp / 100);
   if (!autopay) total += 5 * Math.min(n, 8);
-  return {total:total, per:total / n, est: n > t.length || (p.refEstFrom && n >= p.refEstFrom), emp:emp, before: S && !S.pct ? S.label : ""};
+  return {total:total, per:total / n, est: n > t.length || (!st && p.refEstFrom && n >= p.refEstFrom), emp:emp, seg: st ? S.label : "", before: S && !S.pct && !st ? S.label : ""};
 }
 /* " (published price)" after a retired plan's price: less the employee discount, or "before Military Savings" when that
    discount's price isn't on file. */
@@ -1986,9 +1996,9 @@ function compute(s){
   } else if (isLegacy(c)) {
     if (c.newVoice > 0) notes.push({t:"bad", m:P.full + " is an older plan: quote upgrades only. Set each phone line's Line type to Upgrade (Box 1)."});
     if (c.fam === "exp" && seg && SEG[seg].ap) {
-      var lmx = LEGACY_SEG_MAX[seg], unpriced = s.groups.some(function(g){ return TYPES[g.type].voice && g.lineType === "upgrade" && typeof g.planOverride !== "number"; });
+      var lmx = legacySegMax(c.pid, seg), unpriced = s.groups.some(function(g){ return TYPES[g.type].voice && g.lineType === "upgrade" && typeof g.planOverride !== "number"; });
       if (lmx && c.E > lmx) notes.push({t:"bad", m:P.full + " allows up to " + lmx + " phone lines. Check the line count or the plan discount."});
-      else if (unpriced) notes.push({t:"warn", m:"The " + SEG[seg].label + " Savings price for " + planName(c.fam, c.pid) + " isn't on file, so the quote uses the published price. Confirm the account's price and adjust it under Monthly cost on the card if it's different."});
+      else if (unpriced && currentPlanRef(c) && currentPlanRef(c).before) notes.push({t:"warn", m:"The " + SEG[seg].label + " Savings price for " + planName(c.fam, c.pid) + " isn't on file, so the quote uses the published price. Confirm the account's price and adjust it under Monthly cost on the card if it's different."});
     }
     if (c.fam === "biz" && c.upVoice > 0 && !currentPlanRef(c)) notes.push({t:"info", m:P.full + ": T-Mobile doesn't publish a price for " + c.E + " line" + (c.E > 1 ? "s" : "") + ", so the plan isn't on this quote. Check the account's current price."});
   } else {
@@ -2010,7 +2020,7 @@ function compute(s){
   if (curRef && c.upVoice > 0) {
     W.push({l:P.full + " · " + c.upVoice + " upgrade line" + (c.upVoice > 1 ? "s" : ""), a:curRef.per * c.upVoice,
             sub:"current plan · " + (curRef.est ? "≈" : "") + fmt(curRef.per) + "/line at " + c.E + " line" + (c.E > 1 ? "s" : "") + (isLegacy(c) ? pubTag(curRef) : "")});
-    if (isLegacy(c) && !curRef.before) notes.push({t:"info", m:P.full + " is priced at T-Mobile's published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + (curRef.emp ? ", less " + curRef.emp + "% employee pricing" : "") + ". " + (curRef.emp ? "Older" : "Discounts and older") + " sign-up prices can differ, so confirm the account's price."});
+    if (isLegacy(c) && !curRef.before) notes.push({t:"info", m:P.full + " is priced at T-Mobile's published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + (curRef.emp ? ", less " + curRef.emp + "% employee pricing" : "") + ". " + (curRef.emp || curRef.seg ? "Older" : "Discounts and older") + " sign-up prices can differ" + (curRef.seg === "55+" ? " (about $5/line less before June 2024)" : "") + ", so confirm the account's price."});
   }
 
   var budget = c.fam === "tmix" && pc ? picksFor(c.pid, c.n) : 0;
@@ -2273,7 +2283,7 @@ function segOpt(v, label){
   var s = state, c = ctxOf(s), S = SEG[v], why = "", ok = true, St = S.pct ? null : segTable(S, c.fam);
   if (isLegacy(c)) {
     if (!legacySegOk(c.pid, v)) { ok = false; why = S.fixedPct ? " (Experience More or Beyond only)" : " (not on " + planName(c.fam, c.pid) + ")"; }
-    else if (LEGACY_SEG_MAX[v] && c.n > LEGACY_SEG_MAX[v]) { ok = false; why = " (max " + LEGACY_SEG_MAX[v] + " phone lines)"; }
+    else if (legacySegMax(c.pid, v) && c.n > legacySegMax(c.pid, v)) { ok = false; why = " (max " + legacySegMax(c.pid, v) + " phone lines)"; }
     else if (S.pct) why = s.tab === "internet" ? " · " + fmt0(empHintOff()) + "/mo off Home Internet" : " · " + empPct() + "% off lines";
   }
   else if (S.fixedPct) {
