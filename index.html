@@ -870,23 +870,22 @@ var EXP_ORDER = ["beyond","more"];
    so those show as "≈". Customers who joined at other times or with discounts can pay differently. */
 var LEGACY = {
   go5gnext:   {name:"Go5G Next", full:"Go5G Next", max:12, legacy:true, ref:[100,170,180,225], refAdd:45, segs:["military","responder","senior","employee"],
-               segRef:{military:[85,130,165,200,235], responder:[85,130,165,200,235], senior:[85,130,195,260]}, segAdd:{military:35, responder:35}, segMax:{senior:4}},
+               segRef:{military:[85,130,165,200,235,270,315,360,410,460,510,560], responder:[85,130,165,200,235,270,315,360,410,460,510,560], senior:[85,130,195,260]}, segMax:{senior:4}},
   go5gplus:   {name:"Go5G Plus", full:"Go5G Plus", max:12, legacy:true, ref:[90,150,150,185,220], refAdd:35, segs:["military","responder","senior","employee"],
-               segRef:{military:[75,110,135,160,185], responder:[75,110,135,160,185], senior:[75,110,165,220]}, segAdd:{military:25, responder:25}, segMax:{senior:4}},
+               segRef:{military:[75,110,135,160,185,210,245,280,320,360,400,440], responder:[75,110,135,160,185,210,245,280,320,360,400,440], senior:[75,110,165,220]}, segMax:{senior:4}},
   go5g:       {name:"Go5G", full:"Go5G", max:12, legacy:true, ref:[75,130,130,155,180], refAdd:25, segs:["military","responder","senior","employee"],
-               segRef:{military:[60,90,105,120,135,150,175,200,230,260,290,320], responder:[60,90,105,120,135,150,175,200,230,260,290,320], senior:[60,90,135,180]}, segAdd:{military:30, responder:30}, segMax:{senior:4}},
-  essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4, segs:["senior","employee"], segMax:{senior:2}}
+               segRef:{military:[60,90,105,120,135,150,175,200,230,260,290,320], responder:[60,90,105,120,135,150,175,200,230,260,290,320], senior:[60,90,135,180]}, segMax:{senior:4}},
+  essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4, segs:["senior","employee"],
+               segRef:{senior:[45,60]}, segMax:{senior:2}, segNote:{senior:"Essentials 55 is quoted at Price B; accounts on Price A pay $40 for 1 line or $55 for 2 (AutoPay)."}}
 };
 /* Plan discounts on retired plans (Nik, Nov 30, 2026): segs = the discounts each plan came with. Go5G, Go5G Plus and
    Go5G Next had Military, First Responder and 55+ versions (55+ up to 4 lines); Essentials a 55+ version (2 lines).
    Employee pricing works on any plan (its percentage off the published price). Work Perks is Experience only.
-   segRef = account totals with AutoPay for 1..N phone lines (+$5/line without AutoPay, lines 1-8), past the table segAdd
-   per line ("≈"). Checked Nov 30, 2026: Go5G Military, Go5G Next 55 and the Go5G Next table from T-Mobile's Magenta Pulse
-   retired-plan pages; Go5G Plus Military/First Responder and Go5G First Responder from upphone.com (Military and First
-   Responder tables match), Go5G Next Military from WhistleOut (First Responder assumed the same), Go5G and Go5G Plus 55
-   from The Mobile Report's June 2024 prices (the ones Magenta Pulse shows for Go5G Next 55; earlier sign-ups paid about
-   $5/line less). Essentials 55 has no price on file: the quote uses the published Essentials price, marked
-   "before 55+ Savings" (never $0, Nik), and the rep adjusts it under Monthly cost on the card. */
+   segRef = account totals with AutoPay for 1..N phone lines (+$5/line without AutoPay, lines 1-8; lines 9-12 have no
+   AutoPay discount). From Nik's store-system price sheet (Nov 30, 2026), which matches T-Mobile's Magenta Pulse pages:
+   Military and First Responder schedules are identical. Essentials 55 has a Price A and a Price B (by the account's memo
+   date); the quote uses Price B, the newer one (segNote). A 55+ account over its line limit falls back to the published
+   price, marked "before 55+ Savings" (never $0, Nik), and the rep adjusts it under Monthly cost on the card. */
 function legacySegOk(id, v){ return !!(LEGACY[id] && SEG[v] && (LEGACY[id].segs || []).indexOf(v) >= 0); }
 function legacySegMax(id, v){ return LEGACY[id] && LEGACY[id].segMax ? LEGACY[id].segMax[v] || 0 : 0; }
 function legacyRef(id, n, autopay, seg){
@@ -2020,7 +2019,7 @@ function compute(s){
   if (curRef && c.upVoice > 0) {
     W.push({l:P.full + " · " + c.upVoice + " upgrade line" + (c.upVoice > 1 ? "s" : ""), a:curRef.per * c.upVoice,
             sub:"current plan · " + (curRef.est ? "≈" : "") + fmt(curRef.per) + "/line at " + c.E + " line" + (c.E > 1 ? "s" : "") + (isLegacy(c) ? pubTag(curRef) : "")});
-    if (isLegacy(c) && !curRef.before) notes.push({t:"info", m:P.full + " is priced at T-Mobile's published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + (curRef.emp ? ", less " + curRef.emp + "% employee pricing" : "") + ". " + (curRef.emp || curRef.seg ? "Older" : "Discounts and older") + " sign-up prices can differ" + (curRef.seg === "55+" ? " (about $5/line less before June 2024)" : "") + ", so confirm the account's price."});
+    if (isLegacy(c) && !curRef.before) notes.push({t:"info", m:P.full + " is priced at T-Mobile's published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + (curRef.emp ? ", less " + curRef.emp + "% employee pricing" : "") + ". " + (curRef.emp || curRef.seg ? "Older" : "Discounts and older") + " sign-up prices can differ" + ", so confirm the account's price." + (curRef.seg && (LEGACY[c.pid].segNote || {})[seg] ? " " + LEGACY[c.pid].segNote[seg] : "")});
   }
 
   var budget = c.fam === "tmix" && pc ? picksFor(c.pid, c.n) : 0;
