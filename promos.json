@@ -1,54 +1,45 @@
 {
  "meta": {
   "changes": [
-   "All web-checked consumer offers matched the offer terms page and the Apple, Samsung, Google, Motorola, Black Friday, offers, family devices, SyncUP DRIVE, bring-your-own-phone and Keep & Switch pages; no terms changed.",
-   "Device prices: no price changes. iPhone 17 512GB confirmed again at $1,129.99. Sales still running: iPhone Air 512GB $1,099.99 (regular $1,299.99), Pixel 10 128GB $699.99 (regular $799.99), razr ultra (2025) 512GB $999.99 (regular $1,299.99).",
-   "Not confirmed (price kept, dated): iPhone 16 256GB (model page shows $829.99 for 128GB and placeholders for 256GB); iPhone Duo 512GB, 1TB and 2TB (model page shows only placeholders).",
-   "razr fold 512GB kept at $1,799.99 (model page and Motorola deals page); the Black Friday page's standalone razr fold terms cite $1,699.99 as the example price, so watch for a sale.",
-   "Not added (device isn't in devices): moto watch ultra (ID260890, up to $299.99), Galaxy Tab A11+ 5G ($339.99), REVVL Tab 2 (up to $169.99); Metro-only and 55+/Military/First Responder/Student-only offers left out.",
-   "AWAY: no promotion names AWAY 200GB or AWAY Unlimited (AWAY pages show only the $10 AutoPay discount; Home Internet deals name Rely, Amplified and All-In); nothing added.",
+   "Added tm17x2: iPhone 17 · Get 2 On Us plus 4 lines for $25/line/mo on T-Mix Standard (4 Picks, 4 new lines, 2 port-ins, $930 each for 256GB), from the offers page (read twice).",
+   "Added linkport20n: TCL LINKPORT IK511 On Us ($96) with a new $20+/mo mobile internet line (offer ID250375, shown on the offers page).",
+   "linkportonus: plans corrected to Experience Beyond and Go5G Next as offer ID250396's terms name them.",
+   "ex350n: start date corrected to 2026-11-19 (offer ID261225 / S141).",
+   "All other active consumer offers matched the offer terms page and the Apple, Samsung, Google, Motorola, Black Friday, offers, family devices, SyncUP DRIVE and bring-your-own-phone pages; no terms changed.",
    "saver540 (askNik) still shown on the offers and bring-your-own-phone pages ($540 over 36 months, $45/mo. plan, port-in, 1 discounted line per account); kept active.",
-   "Prepaid: home page still shows Galaxy A17 5G On Us (add $85 in store, Unlimited Plus Monthly); Monday plans-page check matched every plan price and the Unlimited Promo (2 lines for $75, 50% off 2nd line); no changes.",
-   "Business: all Apple and Samsung offers and the $600 switch credit matched the business pages; no changes. Still not added because the device isn't in devices: iPhone 15 ($730), Galaxy A17 5G ($250 CoreMobile), Galaxy Tab A11+ / Tab S10 FE / Tab A9+.",
-   "Business: Pixel offers (b-px10, b-px10p, b-px11p) not confirmed: the business Pixel 11 Pro page shows only 'ON US with new line and trade' without an amount or plan, and no business Pixel deals page was read; kept as is, dated.",
-   "Business plans: the plans page fine print still lists the $600-per-line switch credit at \"$85/mo. w/AutoPay\" while the Apple and Samsung business pages say $95+/mo.; kept at SuperMobile. Plan prices on the page match the tool."
+   "Not added (device isn't in devices): moto watch ultra (ID260890, up to $299.99), Galaxy Tab A11+ 5G ($339.99), REVVL Tab 2 (up to $169.99). Offer ID261108 / S064 (iPhone new line + trade, $800/$600/$400 by model on a 'qualifying data plan') not added: plan terms unclear. Metro-only and 55+/Military/First Responder/Student-only offers left out.",
+   "AWAY: no promotion names AWAY 200GB or AWAY Unlimited (AWAY pages show only the AutoPay discount; Home Internet deals name Rely, Amplified and All-In); nothing added.",
+   "Business: all 15 active offers confirmed on the Apple, Samsung, Google and business plans pages (Google Pixel offers confirmed again after yesterday's miss).",
+   "Business: not added (device isn't in devices): iPhone 15 On Us ($730, SuperMobile new line), Galaxy A17 5G ($250, CoreMobile new line), Pixel 10 Pro Fold ($1,000) and Pixel 10 Pro XL ($1,000) upgrades with trade.",
+   "Business: the $600 per-line switch credit reads '$85/mo. w/AutoPay' on the business plans page but '$95+/mo.' on the Apple, Samsung and Google business pages; kept as is (SuperMobile). The Samsung Fold8 headline says $1,300 but its fine print says $1,100; kept $1,100.",
+   "Prepaid: home page still shows Galaxy A17 5G On Us (add $85 in store, Unlimited Plus Monthly); no changes.",
+   "news/offers listing page failed to load (client error); not needed."
   ],
-  "checkedAt": "2026-11-30T06:49:00-06:00",
-  "reads": 41,
+  "checkedAt": "2026-12-01T07:05:00-06:00",
+  "reads": 27,
   "sources": [
    "https://www.t-mobile.com/offers/promotional-offer-details",
    "https://www.t-mobile.com/offers",
-   "https://www.t-mobile.com/offers/black-friday-deals",
    "https://www.t-mobile.com/offers/apple-iphone-deals",
    "https://www.t-mobile.com/offers/samsung-phone-deals",
    "https://www.t-mobile.com/offers/google-phone-deals",
    "https://www.t-mobile.com/offers/motorola-phone-deals",
+   "https://www.t-mobile.com/offers/black-friday-deals",
+   "https://www.t-mobile.com/resources/bring-your-own-phone",
    "https://www.t-mobile.com/devices/family-devices",
    "https://www.t-mobile.com/iot-devices/syncup-drive-connected-car",
-   "https://www.t-mobile.com/hotspots-iot-connected-devices",
-   "https://www.t-mobile.com/resources/bring-your-own-phone",
-   "https://www.t-mobile.com/switch/keep-phone-switch-from-verizon-or-att",
-   "https://www.t-mobile.com/home-internet/plans/rv-camper-internet-plans",
-   "https://www.t-mobile.com/home-internet/internet/away-plan",
-   "https://www.t-mobile.com/home-internet/deals",
+   "https://www.t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots",
+   "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix",
    "https://www.t-mobile.com/cell-phone/apple-iphone-17",
-   "https://www.t-mobile.com/cell-phone/apple-iphone-17e",
-   "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro",
-   "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro-max",
-   "https://www.t-mobile.com/cell-phone/apple-iphone-air",
-   "https://www.t-mobile.com/cell-phone/google-pixel-10",
-   "https://www.t-mobile.com/cell-phone/google-pixel-10-pro",
-   "https://www.t-mobile.com/cell-phone/motorola-razr-fold-2026",
-   "https://www.t-mobile.com/cell-phone/motorola-razr-plus-2026",
-   "https://www.t-mobile.com/cell-phone/motorola-razr-ultra-2025",
-   "https://www.t-mobile.com/cell-phone/t-mobile-revvl-8-pro",
+   "https://www.t-mobile.com/home-internet/plans/rv-camper-internet-plans",
+   "https://www.t-mobile.com/home-internet/deals",
    "https://www.t-mobile.com/business/apple-business-iphone-deals",
    "https://www.t-mobile.com/business/offers/samsung-galaxy-5g",
+   "https://www.t-mobile.com/business/offers/google-pixel-deals",
    "https://www.t-mobile.com/business/wireless-business-plans",
-   "https://prepaid.t-mobile.com/",
-   "https://prepaid.t-mobile.com/prepaid-plans"
+   "https://prepaid.t-mobile.com/"
   ],
-  "summary": "80 offers active, none ended; all web-checked offers confirmed. Device prices checked (Monday): 4 active devices could not be confirmed. Business: 15 offers active, 3 not confirmed. Prepaid: 1 deal active."
+  "summary": "82 offers active, none ended; 2 added (iPhone 17 · 2 On Us with 4 lines, TCL LINKPORT on a $20 plan); all web-checked offers confirmed. Device prices: last checked 2026-11-30. Business: 15 offers active, all confirmed. Prepaid: 1 deal active."
  },
  "offers": [
   {
@@ -69,7 +60,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 400.99,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -112,7 +103,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 250,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -134,7 +125,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 300,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -154,7 +145,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 300,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "byod": true,
@@ -201,7 +192,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -226,7 +217,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -254,11 +245,11 @@
     "beyond"
    ],
    "source": "https://www.t-mobile.com/offers/promotional-offer-details",
-   "starts": "2026-11-05",
+   "starts": "2026-11-19",
    "status": "active",
    "tag": "newline",
    "upTo": 350,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -290,7 +281,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 830,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -317,7 +308,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 930,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -344,7 +335,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 930,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -368,7 +359,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 300.99,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -392,7 +383,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -416,7 +407,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -440,7 +431,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -467,7 +458,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -494,7 +485,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -523,7 +514,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 300,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -552,7 +543,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 600,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -576,7 +567,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -602,7 +593,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -625,7 +616,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 900,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -650,7 +641,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -676,7 +667,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -699,7 +690,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1800,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -723,7 +714,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1800,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -747,7 +738,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -813,7 +804,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 430,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -833,7 +824,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 699.99,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -874,7 +865,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 400.99,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -895,7 +886,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 600,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "askNik": true,
@@ -940,11 +931,32 @@
    "status": "active",
    "tag": "byod",
    "upTo": 800,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
-   "detail": "New hotspot line with a TCL LINKPORT IK511 when the customer has or adds a line on Experience Beyond. $96 over 36 monthly bill credits ($2.67/mo). The device page lists 2 promotions but describes only this one.",
+   "detail": "Add a new mobile internet line on a $20+/mo plan with AutoPay. $96 via 24 or 36 monthly bill credits, matching the finance term.",
+   "ends": null,
+   "fam": "any",
+   "id": "linkport20n",
+   "label": "TCL LINKPORT IK511 On Us · $20 plan",
+   "models": [
+    "linkport"
+   ],
+   "months": "term",
+   "need": "newline",
+   "picks": 0,
+   "plans": "any",
+   "source": "https://www.t-mobile.com/offers",
+   "starts": null,
+   "status": "active",
+   "tag": "onus",
+   "upTo": 96,
+   "verified": "2026-12-01"
+  },
+  {
+   "dated": false,
+   "detail": "New hotspot line with a TCL LINKPORT IK511 when the customer has or adds a line on Experience Beyond or Go5G Next ($100+/mo with AutoPay) plus a $5+/mo mobile internet line. $96 via 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "exp",
    "id": "linkportonus",
@@ -956,14 +968,15 @@
    "need": "newline",
    "picks": 0,
    "plans": [
-    "beyond"
+    "beyond",
+    "go5gnext"
    ],
-   "source": "https://www.t-mobile.com/hotspot-iot-connected-devices/tcl-linkport-ik511",
+   "source": "https://www.t-mobile.com/offers/promotional-offer-details",
    "starts": null,
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -1011,7 +1024,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -1075,7 +1088,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 500,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -1120,7 +1133,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": true,
@@ -1215,7 +1228,7 @@
    "status": "active",
    "tag": "plan",
    "upTo": 540,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1236,7 +1249,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1258,7 +1271,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 174,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1280,7 +1293,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 54,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1303,7 +1316,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1336,7 +1349,31 @@
    "status": "active",
    "tag": "picks",
    "upTo": 350,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
+  },
+  {
+   "dated": false,
+   "detail": "Switch with 4 new lines on T-Mix Standard and 2 number transfers (4 Picks for the 2 phones). Two iPhone 17s on Us, and the plan drops to $25/line with AutoPay ($3.75/mo plan credit per line for 36 months).",
+   "ends": null,
+   "fam": "tmix",
+   "id": "tm17x2",
+   "label": "iPhone 17 · 2 On Us · 4 lines",
+   "maxPerAcct": 2,
+   "models": [
+    "17"
+   ],
+   "need": "port4",
+   "picks": 2,
+   "planMo": 3.75,
+   "plans": [
+    "standard"
+   ],
+   "source": "https://www.t-mobile.com/offers",
+   "starts": null,
+   "status": "active",
+   "tag": "onus",
+   "upTo": 930,
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1369,7 +1406,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 700,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1402,7 +1439,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1435,7 +1472,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 830,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1463,7 +1500,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 930,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1492,7 +1529,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 930,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1519,7 +1556,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1549,7 +1586,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1576,7 +1613,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300.99,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1630,7 +1667,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1661,7 +1698,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 600,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1686,7 +1723,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1717,7 +1754,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1742,7 +1779,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1767,7 +1804,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1796,7 +1833,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1825,7 +1862,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1856,7 +1893,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 270,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1886,7 +1923,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 500,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1939,7 +1976,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 310,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -1992,7 +2029,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 700,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2045,7 +2082,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2098,7 +2135,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1400,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2151,7 +2188,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1900,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2204,7 +2241,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 2100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2230,7 +2267,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 900,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2257,7 +2294,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 900,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2284,7 +2321,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2310,7 +2347,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2335,7 +2372,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 900,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2360,7 +2397,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 770,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2386,7 +2423,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2412,7 +2449,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2435,7 +2472,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2460,7 +2497,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1700,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2485,7 +2522,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1800,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2510,7 +2547,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1800,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2535,7 +2572,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   },
   {
    "dated": false,
@@ -2560,7 +2597,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-11-30"
+   "verified": "2026-12-01"
   }
  ],
  "devices": [
@@ -3393,7 +3430,7 @@
   ]
  },
  "business": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-01",
   "offers": [
    {
     "dated": false,
@@ -3414,7 +3451,7 @@
     "status": "active",
     "tag": "newline",
     "upTo": 730,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3436,7 +3473,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 830,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3457,7 +3494,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 830,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3478,7 +3515,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1300,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3499,7 +3536,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1200,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3520,7 +3557,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3541,7 +3578,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1200,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3563,7 +3600,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3582,10 +3619,10 @@
     "status": "active",
     "tag": "newline",
     "upTo": 300.99,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
-    "dated": true,
+    "dated": false,
     "detail": "Add a line on SuperMobile ($95/mo w/AutoPay). No trade-in needed. Up to $800 in 24 monthly bill credits.",
     "fam": "biz",
     "id": "b-px10",
@@ -3603,10 +3640,10 @@
     "status": "active",
     "tag": "newline",
     "upTo": 800,
-    "verified": "2026-11-29"
+    "verified": "2026-12-01"
    },
    {
-    "dated": true,
+    "dated": false,
     "detail": "Add a new line on a $95+/mo plan w/AutoPay (SuperMobile) and trade in an eligible phone. Up to $1,000 in 24 monthly bill credits.",
     "fam": "biz",
     "id": "b-px10p",
@@ -3624,10 +3661,10 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1000,
-    "verified": "2026-11-29"
+    "verified": "2026-12-01"
    },
    {
-    "dated": true,
+    "dated": false,
     "detail": "Add a new line on SuperMobile ($95+/mo w/AutoPay) and trade in an eligible phone. Up to $1,100 in 24 monthly bill credits.",
     "fam": "biz",
     "id": "b-px11p",
@@ -3645,7 +3682,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-11-29"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3667,7 +3704,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3689,7 +3726,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 800,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    },
    {
     "dated": false,
@@ -3710,7 +3747,7 @@
     "status": "active",
     "tag": "plan",
     "upTo": 600,
-    "verified": "2026-11-30"
+    "verified": "2026-12-01"
    }
   ]
  }
