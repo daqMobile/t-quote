@@ -1322,23 +1322,28 @@ var PLAN_CMP = {
     {l:"Scam Shield Basic", v:[true,true,true,true]},
     {l:"T-Mobile Tuesdays", v:[true,true,true,true]}
   ], fine:"T-Mix phone lines don't come with a price guarantee. Prices include AutoPay ($10 more per phone line without)."},
-  retired:{cols:["beyond","more","go5gnext","go5gplus","go5g","essentials"], rows:[
+  /* Experience Signature from Nik's company docs (Dec 2, 2026). Magenta, Magenta MAX and the Magenta 55 plans from T-Mobile's
+     Magenta MAX launch (Feb 2021), its 55+ update (Feb 2021) and Magenta plan pages; Magenta Unlimited 55 is Magenta's 55
+     version (same prices as Magenta 55+), Magenta Plus Unlimited 55 the Magenta Plus one. Checked Dec 2, 2026. */
+  retired:{cols:["beyond","more","signature","go5gnext","go5gplus","go5g","essentials","magentamax","magenta","magplus55","magunl55"], rows:[
     {sec:"Plan"},
-    {l:"Adding lines in Quick Quote", v:["Yes","Yes","Upgrades only","Upgrades only","Upgrades only","Upgrades only"]},
-    {l:"Device upgrades", v:["Every year","Every 2 years","Every year (after 6 months, 50% paid)","Every 2 years","Not listed","Not listed"]},
-    {l:"Price guarantee", v:["5 years","5 years","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"Adding lines in Quick Quote", v:["Yes","Yes","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only"]},
+    {l:"Device upgrades", v:["Every year","Every 2 years","Not listed","Every year (after 6 months, 50% paid)","Every 2 years","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"Price guarantee", v:["5 years","5 years","5 years","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"Taxes & fees", v:["Included","Included","Included (TE: extra)","Included","Included","Included","Extra","Included","Included","Included","Included"]},
     {sec:"Data & video"},
-    {l:"Premium data", v:["Unlimited","Unlimited","Unlimited","Unlimited","100GB","50GB"]},
-    {l:"Video", v:["Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Not listed","SD"]},
-    {l:"Hotspot", v:["250GB, then 600 kbps","60GB, then 3G","250GB high-speed","50GB high-speed","15GB, then 3G","Unlimited 3G"]},
+    {l:"Premium data", v:["Unlimited","Unlimited","Unlimited","Unlimited","Unlimited","100GB","50GB","Unlimited","100GB","Not listed","100GB"]},
+    {l:"Video", v:["Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Not listed","SD","Up to 4K UHD","480p (SD)","HD","480p (SD)"]},
+    {l:"Hotspot", v:["250GB, then 600 kbps","60GB, then 3G","60GB high-speed","250GB high-speed","50GB high-speed","15GB, then 3G","Unlimited 3G","40GB, then 3G","5GB, then 3G","20GB high-speed","5GB, then 3G"]},
     {sec:"Travel"},
-    {l:"Canada & Mexico high-speed data", v:["30GB","15GB","30GB","15GB","10GB","Not listed"]},
-    {l:"215+ countries high-speed data", v:["15GB","5GB","15GB","5GB","Not listed","Not listed"]},
+    {l:"Canada & Mexico high-speed data", v:["30GB","15GB","15GB","30GB","15GB","10GB","Not listed","5GB","5GB","Not listed","5GB"]},
+    {l:"215+ countries high-speed data", v:["15GB","5GB","5GB","15GB","5GB","Not listed","Not listed","None (256 kbps)","Not listed","Not listed","Not listed"]},
     {sec:"Extras"},
-    {l:"Streaming", v:["Netflix Standard w/ ads, Apple TV+, Hulu w/ ads","Netflix Standard w/ ads, Apple TV+","Netflix Standard w/ ads, Apple TV+","Netflix Standard w/ ads, Apple TV+","Not listed",false]},
-    {l:"T-Satellite", v:[true,"$10/mo add-on","Not listed","Not listed","Not listed","Not listed"]},
-    {l:"$5 watch & tablet lines", v:[true,false,true,false,false,false]}
-  ], fine:"Retired plans aren't sold to new customers; existing accounts keep them. Features are as T-Mobile last published them, and perks can differ by account, so check the account's plan. Go5G and Essentials prices are their last published rates."},
+    {l:"Streaming", v:["Netflix Standard w/ ads, Apple TV+, Hulu w/ ads","Netflix Standard w/ ads, Apple TV+","Netflix Standard w/ ads, Apple TV+ $3/mo","Netflix Standard w/ ads, Apple TV+","Netflix Standard w/ ads, Apple TV+","Not listed",false,
+       "Netflix Basic (1 line) or Standard (2+ lines)","Netflix Basic (2+ lines)","Netflix Standard (2+ lines)","Netflix (2+ lines)"]},
+    {l:"T-Satellite", v:[true,"$10/mo add-on","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"$5 watch & tablet lines", v:[true,false,false,true,false,false,false,false,false,false,false]}
+  ], fine:"Retired plans aren't sold to new customers; existing accounts keep them (Experience Signature is the plan T-Mobile moved older-plan accounts to in July 2026). Features are as T-Mobile last published them, and perks can differ by account, so check the account's plan. Prices use the account's plan discount and price version (Magenta and Magenta MAX: 55+ unless the account has Military or First Responder)."},
   tablet:{cols:["tabEss","tabUnl","tabPlus"], rows:[
     {sec:"Data & video"},
     {l:"High-speed data", n:"Unlimited plans may slow during congestion past 50GB/mo", v:["5GB, then 600 kbps","Unlimited","Unlimited"]},
@@ -3058,13 +3063,15 @@ function planCompareBody(q){
      A plan past its most lines shows its charge at its max, greyed. */
   var mine = function(fam){ return c.fam === fam && !(fam === "exp" && isLegacy(c)); };
   var sg = function(fam){ return mine(fam) ? segOf(s) : null; };
-  var calc = function(fam, id, k){ return LEGACY[id] ? legacyRef(id, k, apOn) : planCalc(fam, id, k, apOn, false, sg(fam)); };
+  var calc = function(fam, id, k){ return LEGACY[id] ? legacyRef(id, k, apOn, legacySegFor(id, k)) : planCalc(fam, id, k, apOn, false, sg(fam)); };
   function costCol(fam, id, col){
-    var pc = calc(fam, id, n), mx = LEGACY[id] ? LEGACY[id].max : planMaxN(fam, id, sg(fam)), segTxt = sg(fam) ? " · " + SEG[sg(fam)].label + " Savings" : "";
+    var pc = calc(fam, id, n), mx = LEGACY[id] ? LEGACY[id].max : planMaxN(fam, id, sg(fam)), segTxt = sg(fam) ? " · " + SEG[sg(fam)].label + " Savings" : "", lo = LEGACY[id] && LEGACY[id].minLines;
+    if (!pc && lo && n < lo) { pc = calc(fam, id, lo); col.maxed = true; col.minTxt = "Min " + lo + " lines"; }
     if (!pc && mx && mx < n) { pc = calc(fam, id, mx); col.maxed = true; }
+    if (pc && LEGACY[id]) segTxt = (pc.seg ? " · " + pc.seg + " Savings" : "") + (pc.ab ? " · " + pubWord(pc) : "");
     if (!pc) { col.price = "—"; col.noMo = true; col.maxed = true; col.sub = LEGACY[id] ? "Not listed" : planNA(id, sg(fam), false, fam).replace(/^./, function(x){ return x.toUpperCase(); }); return col; }
     col.price = (pc.est ? "≈" : "") + fmt0(pc.total);
-    if (col.maxed) { col.sub = "Max " + mx + " lines" + apTxt + segTxt; return col; }
+    if (col.maxed) { col.sub = (col.minTxt || "Max " + mx + " lines") + apTxt + segTxt; return col; }
     col.sub = lines + apTxt + segTxt + (LEGACY[id] ? " · last published" : "");
     var curPc = c.fam === fam && c.pid ? calc(fam, c.pid, n) : null;
     if (curPc && id !== c.pid) col.note = vsCur(pc.total - curPc.total);
