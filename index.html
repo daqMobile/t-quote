@@ -4375,11 +4375,11 @@ function setPlan(val){
 }
 function afterPlanChange(){
   var c = ctxOf(state);
-  /* Go5G and Essentials quote upgrades only, so every phone line becomes an Upgrade (tablets and wearables can still be
-     new lines: they go on their own tablet or watch plan). Each line remembers what it was,
-     and gets it back when the plan changes to one that can add lines. */
-  if (isLegacy(c)) state.groups.forEach(function(g){ if (!TYPES[g.type] || !TYPES[g.type].voice) return; if (g.ltBefore == null) g.ltBefore = g.lineType; g.lineType = "upgrade"; });
-  else state.groups.forEach(function(g){ if (g.ltBefore != null) { if (g.lineType === "upgrade") g.lineType = g.ltBefore; delete g.ltBefore; } });
+  /* Retired plans quote upgrades only, so every phone line becomes an Upgrade (tablets and wearables can still be new
+     lines: they go on their own tablet or watch plan). Changing to a plan that can add lines keeps them Upgrades: the
+     account's lines don't turn into new ones on their own (Nik, Dec 2, 2026); the rep changes Line type to add a line. */
+  if (isLegacy(c)) state.groups.forEach(function(g){ if (!TYPES[g.type] || !TYPES[g.type].voice) return; g.lineType = "upgrade"; });
+  state.groups.forEach(function(g){ delete g.ltBefore; });
   if (c.fam === "tmix" && state.planNew === "saver") state.groups.forEach(function(g){ if (g.dev.offer === "custom") g.dev.customPicks = 0; });
 }
 document.addEventListener("touchmove", function(e){
