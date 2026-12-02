@@ -370,6 +370,8 @@ html.locked,html.locked body{overflow:hidden}
 .radio small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .radio .why{color:var(--warn);font-weight:600}
 .radio.dis{opacity:.7}
+.sbsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.sbsel{grid-template-columns:1fr}}
 .abmini{display:inline-flex;vertical-align:1px;margin-left:8px;border:1.5px solid var(--accent);border-radius:5px;overflow:hidden}
 .abmini button{border:0;background:var(--surface);color:var(--accent);font-weight:700;font-size:12px;line-height:1.3;padding:2px 9px}
 .abmini button + button{border-left:1.5px solid var(--accent)}
@@ -2627,10 +2629,10 @@ function drawer(title, sub, body, foot, cls){
 }
 function renderSheet(q){
   var root = $("#sheetRoot"), s = ui.sheet;
-  if (s !== "compare") { ui.cmpLines = null; ui.cmpAp = null; }   // Compare plans' lines and AutoPay are only for comparing; closing goes back to the quote's
+  if (s !== "compare" && s !== "sbs") { ui.cmpLines = null; ui.cmpAp = null; }   // Compare plans' lines and AutoPay are only for comparing; closing goes back to the quote's
   /* While a panel is open, the page behind it doesn't scroll; only the panel does. */
   document.documentElement.classList.toggle("locked", !!s);
-  var SLIDE = ["review","compare","hcompare","visa","edit"], opening = s && !ui.lastSheet, closingFrom = s ? null : ui.lastSheet;
+  var SLIDE = ["review","compare","sbs","hcompare","visa","edit"], opening = s && !ui.lastSheet, closingFrom = s ? null : ui.lastSheet;
   ui.lastSheet = s || null;
   if (!s) {
     if (ui.closing) return;   // already sliding out; the timer clears it
@@ -2659,7 +2661,9 @@ function renderSheet(q){
     live.saved ? '<button class="linkbtn" data-act="sheet" data-v="review">Back to review</button><button class="pbtn" data-act="close">Done</button>'
                : '<button class="linkbtn" data-act="sheet" data-v="review">Back</button><button class="pbtn" data-act="dosave"' + (live.saving ? " disabled" : "") + '>' + (live.saving ? "Saving…" : "Save quote") + '</button>');
   else if (s === "open") html = drawer("Open quote", "Type a Quote ID or pick a recent quote", openBody(), "");
-  else if (s === "compare") html = drawer("Compare plans", "Every plan type side by side · " + (ui.cmpLines ? "comparing " + ui.cmpLines + " phone line" + (ui.cmpLines > 1 ? "s" : "") : Math.max(q.c.n,1) + " phone line" + (q.c.n > 1 ? "s" : "") + " on this quote"), planCompareBody(q), '<span></span><button class="pbtn" data-act="close">Done</button>', "wide");
+  else if (s === "compare") html = drawer("Compare plans", "Every plan type side by side · " + (ui.cmpLines ? "comparing " + ui.cmpLines + " phone line" + (ui.cmpLines > 1 ? "s" : "") : Math.max(q.c.n,1) + " phone line" + (q.c.n > 1 ? "s" : "") + " on this quote"), planCompareBody(q), (state.biz ? '<span></span>' : '<button class="obtn" data-act="sheet" data-v="sbs">Side by side</button>') + '<button class="pbtn" data-act="close">Done</button>', "wide");
+  else if (s === "sbs") html = drawer("Side by side", "Pick 1–3 phone plans · " + cmpN(q.c) + " phone line" + (cmpN(q.c) > 1 ? "s" : ""), sbsBody(q),
+    '<button class="linkbtn" data-act="sheet" data-v="compare">Back to Compare plans</button><button class="pbtn" data-act="close">Done</button>', "wide");
   else if (s === "hcompare") html = drawer("Compare Home Internet plans", "Rely, Amplified and All-In side by side", hintCompareBody(q), '<span></span><button class="pbtn" data-act="close">Done</button>', "wide");
   else if (s === "visa") html = drawer("T-Mobile Visa", "Everything about the card, from Capital One", visaBody(q), '<span></span><button class="pbtn" data-act="close">Done</button>');
   else if (s === "menu") html = drawer(isBiz() ? "Quick Quote for Business" : "Quick Quote", isBiz() ? "Store quoting tool for T-Mobile for Business" : "Store quoting tool for T-Mobile plans", menuBody(), "", "left");
@@ -3032,6 +3036,93 @@ function planMaxN(fam, id, seg){
 }
 function vsCur(d){ return d === 0 ? "same as current" : (d > 0 ? "+" : "−") + fmt0(Math.abs(d)) + " vs current"; }
 var CMP_TABS = [["voice","T-Mix"],["retired","Retired"],["tablet","Tablet"],["watch","Watch"],["hotspot","Hotspot"],["sync","SyncUP"]];
+/* Side by side (Compare plans → Side by side, Nik, Dec 2, 2026): 1–3 phone plans of any kind (T-Mix, Experience,
+   retired) next to each other. Picks live in ui.sbs ("tmix:loaded", "exp:more", "exp:magenta"; "" = empty slot).
+   Prices use Compare plans' line count and AutoPay, and only a discount picked under Plan discounts (where the plan
+   takes it). Feature rows come from the T-Mix and Retired comparison tables (SBS_ROWS maps their row labels). */
+var SBS_ROWS = [
+  {sec:"Plan"},
+  {l:"Adding lines in Quick Quote", tmix:"Yes", ret:"Adding lines in Quick Quote"},
+  {l:"Picks", fn:"picks"},
+  {l:"Device upgrades", tmix:"Not listed", ret:"Device upgrades"},
+  {l:"Price guarantee", tmix:"None", ret:"Price guarantee"},
+  {l:"Taxes & fees", tmix:"Extra", ret:"Taxes & fees"},
+  {sec:"Data & video"},
+  {l:"Premium data", voice:"Data", ret:"Premium data"},
+  {l:"Video", voice:"Video", ret:"Video"},
+  {l:"Hotspot", voice:"Hotspot", ret:"Hotspot"},
+  {sec:"Travel"},
+  {l:"Canada & Mexico", voice:"Canada & Mexico", ret:"Canada & Mexico high-speed data"},
+  {l:"215+ countries", voice:"215+ countries", ret:"215+ countries high-speed data"},
+  {sec:"Extras"},
+  {l:"Streaming", tmix:"With Picks", ret:"Streaming"},
+  {l:"Optimized Video Calling", voice:"Optimized Video Calling"},
+  {l:"T-Satellite", voice:"T-Satellite", ret:"T-Satellite"},
+  {l:"$5 watch & tablet lines", voice:"$5 watch & tablet lines", ret:"$5 watch & tablet lines"},
+  {l:"Scam Shield", voice:"Scam Shield Basic", voiceMap:{"true":"Basic"}, ret:"Scam Shield"},
+  {l:"In-flight", tmix:"Not listed", ret:"In-flight"},
+  {l:"T-Mobile Tuesdays", voice:"T-Mobile Tuesdays"}
+];
+function cmpRowVal(tab, label, id){
+  var D = PLAN_CMP[tab], i = D.cols.indexOf(id), r = D.rows.filter(function(x){ return x.l === label; })[0];
+  return i < 0 || !r ? "Not listed" : r.v[i];
+}
+function sbsFeat(row, key, n){
+  var fam = key.split(":")[0], id = key.split(":")[1];
+  if (row.fn === "picks") return fam === "tmix" ? (n > TMIX[id].max ? "—" : String(picksFor(id, n) || "None")) : false;
+  if (fam === "tmix") {
+    if (row.tmix != null) return row.tmix;
+    if (!row.voice) return "Not listed";
+    var v = cmpRowVal("voice", row.voice, id);
+    return row.voiceMap && row.voiceMap[String(v)] != null ? row.voiceMap[String(v)] : v;
+  }
+  return row.ret ? cmpRowVal("retired", row.ret, id) : "Not listed";
+}
+function sbsKeyOf(c){ return (c.fam === "tmix" ? "tmix:" : "exp:") + c.pid; }
+function sbsPicks(c){
+  if (!ui.sbs) { var cur = sbsKeyOf(c); ui.sbs = [cur, cur === "tmix:loaded" ? "tmix:more" : "tmix:loaded", ""]; }
+  return ui.sbs;
+}
+/* A plan's monthly total at k lines with the picked discount where the plan takes it. */
+function sbsCalc(key, k, ap){
+  var fam = key.split(":")[0], id = key.split(":")[1], sg = segOf(state);
+  if (LEGACY[id]) { var r = legacyRef(id, k, ap, legacySegFor(id, k)); return r && {total:r.total, est:r.est, used:r.seg ? r.seg + " Savings" : r.emp ? "Employee" : "", ver:r.ab ? pubWord(r) : "",
+    missed:r.before ? r.before + " Savings only up to " + legacySegMax(id, sg) + " lines" : sg && !legacySegOk(id, sg) ? "no " + SEG[sg].label + " Savings on this plan" : ""}; }
+  var pc = sg ? planCalc(fam, id, k, ap, false, sg) : null, used = pc ? sg : null;
+  if (!pc) pc = planCalc(fam, id, k, ap, false, null);
+  var St = sg && !SEG[sg].pct ? segTable(SEG[sg], fam) : null, cap = St && St.ap[id] && St.max[id];
+  return pc && {total:pc.total, est:pc.est, used:used ? SEG[used].label + (SEG[used].pct ? "" : " Savings") : "", ver:"",
+    missed:sg && !used ? (cap ? SEG[sg].label + " Savings only up to " + cap + " lines" : "no " + SEG[sg].label + " Savings on this plan") : ""};
+}
+function sbsOptions(sel, allowNone){
+  function opt(k, name){ return '<option value="' + k + '"' + (k === sel ? " selected" : "") + '>' + esc(name) + '</option>'; }
+  return (allowNone ? '<option value=""' + (!sel ? " selected" : "") + '>None</option>' : '') +
+    '<optgroup label="T-Mix">' + TMIX_ORDER.map(function(id){ return opt("tmix:" + id, TMIX[id].full); }).join("") + '</optgroup>' +
+    '<optgroup label="Experience">' + EXP_ORDER.map(function(id){ return opt("exp:" + id, EXP[id].full); }).join("") + '</optgroup>' +
+    '<optgroup label="Retired">' + LEGACY_ORDER.map(function(id){ return opt("exp:" + id, LEGACY[id].full); }).join("") + '</optgroup>';
+}
+function sbsBody(q){
+  var c = q.c, n = cmpN(c), ap = cmpApOn(), picks = sbsPicks(c), lines = n + " line" + (n > 1 ? "s" : ""), apTxt = ap ? " with AutoPay" : " without AutoPay";
+  var curKey = sbsKeyOf(c), cur = sbsCalc(curKey, n, ap);
+  var keys = picks.filter(function(k, i){ return k && picks.indexOf(k) === i; });
+  var cols = keys.map(function(k){
+    var fam = k.split(":")[0], id = k.split(":")[1], P = fam === "tmix" ? TMIX[id] : EXP[id];
+    var col = {id:k, name:P.full, cur:k === curKey, choose:k === curKey ? null : k};
+    var mx = P.max, pc = sbsCalc(k, n, ap);
+    if (!pc && mx < n) { pc = sbsCalc(k, mx, ap); col.maxed = true; }
+    if (!pc) { col.price = "—"; col.noMo = true; col.sub = "Not listed"; return col; }
+    var extra = (pc.used ? " · " + pc.used : "") + (pc.ver ? " · " + pc.ver : "") + (pc.missed ? " · " + pc.missed : "");
+    col.price = (pc.est ? "≈" : "") + fmt0(pc.total);
+    col.sub = (col.maxed ? "Max " + mx + " lines" : lines) + apTxt + extra;
+    if (!col.maxed && cur && k !== curKey) col.note = vsCur(pc.total - cur.total);
+    return col;
+  });
+  var rows = SBS_ROWS.map(function(r){ return r.sec ? r : {l:r.l, v:keys.map(function(k){ return sbsFeat(r, k, n); })}; });
+  return '<div class="sbsel">' + picks.map(function(k, i){
+      return '<div><label class="flabel" for="sbs' + i + '">Plan ' + (i + 1) + '</label><div class="selwrap"><select id="sbs' + i + '" data-k="__sbs.' + i + '" data-t="str">' + sbsOptions(k, i > 0) + '</select></div></div>'; }).join("") + '</div>' +
+    cmpCtl(c, 12, true) + featTable(cols, rows, false) +
+    '<p class="fhint">Prices include only a discount picked under Plan discounts. Features are as T-Mobile last published them; check the account\'s plan.</p>';
+}
 function featTable(cols, rows, diffOnly, corner){
   function same(v){ return v.every(function(x){ return String(x) === String(v[0]); }); }
   function cell(x){ return x === true ? '<span class="yes">✓ Included</span>' : x === false ? '<span class="no">—</span>' : (x === "Not listed" ? '<span class="no">Not listed</span>' : esc(x)); }
@@ -4346,6 +4437,7 @@ function renderLive(){
 function setPath(path, val){
   var parts = path.split("."), o;
   if (parts[0] === "__plan") { setPlan(val); return; }
+  if (parts[0] === "__sbs") { var sp = sbsPicks(ctxOf(state)).slice(); sp[+parts[1]] = val; ui.sbs = sp; return; }
   if (parts[0] === "g") { o = grp(parts[1]); parts = parts.slice(2); if (!o) return; }
   else o = state;
   for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
