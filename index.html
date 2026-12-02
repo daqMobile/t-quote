@@ -346,6 +346,7 @@ html.locked,html.locked body{overflow:hidden}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
 .dhead h2{margin:0;font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}
 .dhead p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.dtrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
 .dbody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
 /* Sections in a panel keep their full height; the panel scrolls instead of squeezing them. */
@@ -2622,9 +2623,9 @@ function awayList(q){
 }
 
 /* ================= Rendering: drawers ================= */
-function drawer(title, sub, body, foot, cls){
+function drawer(title, sub, body, foot, cls, headBtn){
   return '<div class="scrim" data-act="close"></div><section class="drawer ' + (cls||"") + '" role="dialog" aria-modal="true" aria-labelledby="dTitle">' +
-    '<div class="dhead"><div><h2 id="dTitle" tabindex="-1">' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><button class="close" data-act="close" aria-label="Close">' + I.x + '</button></div>' +
+    '<div class="dhead"><div>' + (headBtn ? '<div class="dtrow"><h2 id="dTitle" tabindex="-1">' + title + '</h2>' + headBtn + '</div>' : '<h2 id="dTitle" tabindex="-1">' + title + '</h2>') + (sub ? '<p>' + sub + '</p>' : '') + '</div><button class="close" data-act="close" aria-label="Close">' + I.x + '</button></div>' +
     '<div class="dbody" id="dbody">' + body + '</div>' + (foot ? '<div class="dfoot">' + foot + '</div>' : '') + '</section>';
 }
 function renderSheet(q){
@@ -2661,7 +2662,7 @@ function renderSheet(q){
     live.saved ? '<button class="linkbtn" data-act="sheet" data-v="review">Back to review</button><button class="pbtn" data-act="close">Done</button>'
                : '<button class="linkbtn" data-act="sheet" data-v="review">Back</button><button class="pbtn" data-act="dosave"' + (live.saving ? " disabled" : "") + '>' + (live.saving ? "Saving…" : "Save quote") + '</button>');
   else if (s === "open") html = drawer("Open quote", "Type a Quote ID or pick a recent quote", openBody(), "");
-  else if (s === "compare") html = drawer("Compare plans", "Every plan type side by side · " + (ui.cmpLines ? "comparing " + ui.cmpLines + " phone line" + (ui.cmpLines > 1 ? "s" : "") : Math.max(q.c.n,1) + " phone line" + (q.c.n > 1 ? "s" : "") + " on this quote"), planCompareBody(q), '<button class="obtn" data-act="sheet" data-v="sbs">Side by side</button>' + '<button class="pbtn" data-act="close">Done</button>', "wide");
+  else if (s === "compare") html = drawer("Compare plans", "Every plan type side by side · " + (ui.cmpLines ? "comparing " + ui.cmpLines + " phone line" + (ui.cmpLines > 1 ? "s" : "") : Math.max(q.c.n,1) + " phone line" + (q.c.n > 1 ? "s" : "") + " on this quote"), planCompareBody(q), '<span></span><button class="pbtn" data-act="close">Done</button>', "wide", '<button class="obtn" data-act="sheet" data-v="sbs">Side by side</button>');
   else if (s === "sbs") html = drawer("Side by side", "Pick 1–3 phone plans · " + cmpN(q.c) + " phone line" + (cmpN(q.c) > 1 ? "s" : ""), sbsBody(q),
     '<button class="linkbtn" data-act="sheet" data-v="compare">Back to Compare plans</button><button class="pbtn" data-act="close">Done</button>', "wide");
   else if (s === "hcompare") html = drawer("Compare Home Internet plans", "Rely, Amplified and All-In side by side", hintCompareBody(q), '<span></span><button class="pbtn" data-act="close">Done</button>', "wide");
