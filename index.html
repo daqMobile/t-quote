@@ -828,6 +828,7 @@ var SEG = {
               hint:"For state and local law enforcement, firefighters, EMS, their pensioned retirees, and families of first responders killed in the line of duty. Federal employees aren't eligible. Verify at activation."},
   senior:    {label:"55+", ap:{saver:[30,60], standard:[50,75], more:[65,120], loaded:[85,150]}, addl:{}, max:{saver:2, standard:2, more:2, loaded:2},
               exp:{beyond:[85,130], more:[70,100]}, expAddl:{}, expMax:{beyond:2, more:2},
+              expNoAp:{more:10},   // without AutoPay: $10 more per line (Experience More 55+ 2 lines $120, Nik, Dec 2, 2026)
               hint:""},   // no note under 55+ (Nik, Nov 25, 2026)
   workperks: {label:"Work Perks", pct:true, fixedPct:15, maxLines:5,
               hint:"Work Perks: 15% off the Experience More or Beyond plan charge, after AutoPay, on up to the first 5 phone lines. The customer's employer must be on T-Mobile's Work Perks list, and they verify within 30 days. Doesn't combine with Military or 55+, and isn't offered on T-Mix."},
@@ -977,6 +978,8 @@ function legacyGroup(id){ return LEGACY_GROUPS.filter(function(g){ return g.inde
 Object.keys(LEGACY).forEach(function(k){ EXP[k] = LEGACY[k]; });
 function isLegacy(c){ return (c.fam === "exp" && !!(EXP[c.pid] && EXP[c.pid].legacy)) || (c.fam === "biz" && !!(BIZ[c.pid] && BIZ[c.pid].legacy)); }
 
+/* AutoPay discount per phone line on the quote's plan: T-Mix $10, Experience More 55+ $10 (SEG.senior.expNoAp), else $5. */
+function apPerLine(c, sg){ if (c.fam === "tmix") return 10; var S = sg ? SEG[sg] : null; return c.fam === "exp" && S && S.expNoAp && S.expNoAp[c.pid] || 5; }
 function planCalc(fam, id, n, autopay, portOn, seg){
   if (!(n >= 1)) return null;
   if (fam === "biz") {
@@ -1000,7 +1003,8 @@ function planCalc(fam, id, n, autopay, portOn, seg){
     if (fam === "exp" && autopay) empSave = round2((n > S.maxLines ? planCalc(fam, id, S.maxLines, true, false, null).price : price) * S.fixedPct / 100);
   } else if (S && S.pct) empSave = round2(price * empPct() / 100);
   price -= empSave;
-  var noAp = autopay ? 0 : (fam === "tmix" ? 10 * Math.min(n,12) : 5 * Math.min(n,8));
+  var perNoAp = fam === "tmix" ? 10 : (S && S.expNoAp && S.expNoAp[id]) || 5;
+  var noAp = autopay ? 0 : perNoAp * Math.min(n, fam === "tmix" ? 12 : 8);
   return {base:base, price:price, portSave:0, empSave:empSave, noAp:noAp, total: price + noAp, est:est};
 }
 function picksFor(id, n){
@@ -2406,7 +2410,7 @@ function renderStage(q){
   h += '<div class="band">' +
     '<button class="bandbtn" data-act="discounts" aria-expanded="' + !!s.discountsOpen + '">Plan discounts ' + I.up + '</button>' +
     '<label class="sr" for="apSel">AutoPay</label><select id="apSel" data-k="autopay" data-t="bool01">' +
-      '<option value="1"' + (s.autopay ? " selected" : "") + '>' + (s.biz ? "$5 AutoPay discount per line (lines 1–5) · debit card or bank" : (c.fam === "tmix" ? "$10" : "$5") + ' AutoPay discount · debit card, bank or T-Mobile Visa') + '</option>' +
+      '<option value="1"' + (s.autopay ? " selected" : "") + '>' + (s.biz ? "$5 AutoPay discount per line (lines 1–5) · debit card or bank" : "$" + apPerLine(c, segOf(s)) + ' AutoPay discount · debit card, bank or T-Mobile Visa') + '</option>' +
       '<option value="0"' + (s.autopay ? "" : " selected") + '>No AutoPay discount</option></select>' +
     (s.biz && s.bizFree && !c.ex ? '<span class="bchip on">3rd line free applied</span>'
       : segOf(s) ? '<span class="bchip on">' + esc(SEG[segOf(s)].label) + (segOf(s) === "employee" ? (s.tab === "internet" ? " · " + fmt0(empHintOff()) + "/mo off Home Internet" : " · " + empPct() + "% off lines") : "") + ' applied</span>'
@@ -2733,7 +2737,7 @@ function rrow(r){ return '<div class="rr' + (r.c ? " " + r.c : "") + '"><span cl
    apply. The switch at the bottom is the same as the T-Mobile Visa box in the top bar. */
 function visaBody(q){
   var V = VISA_INFO, c = q.c, today = todayStr();
-  var apAmt = c.fam === "tmix" ? "$10 per phone line on T-Mix" : "$5 per line, up to 8 lines, on Experience and older plans";
+  var apAmt = c.fam === "tmix" ? "$10 per phone line on T-Mix" : apPerLine(c, segOf(state)) === 10 ? "$10 per line, up to 8 lines, on " + planName(c.fam, c.pid) + " w/ 55+ Savings" : "$5 per line, up to 8 lines, on Experience and older plans";
   function list(a){ return '<ul>' + a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>'; }
   var h = '<div style="display:flex;flex-direction:column;gap:14px">' +
     '<div class="vtiles">' +
