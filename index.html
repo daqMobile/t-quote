@@ -1798,7 +1798,8 @@ function offersFor(g, c){
     else if (c.fam === "tmix" && o.picks && o.picks > picksFor(c.pid, c.n)) why = "Needs " + o.picks + " Picks; " + planName("tmix", c.pid) + " has " + picksFor(c.pid, c.n) + " at " + c.n + " line" + (c.n > 1 ? "s" : "");
     else planOk = true;
     if (planOk) {
-      if (!c.autopay) why = "Needs AutoPay";
+      /* Trade-in and other device promotions don't need AutoPay (Nik, Dec 2, 2026); plan promotions (line discounts) do. */
+      if (o.pay === "plan" && !c.autopay) why = "Needs AutoPay";
       else if (o.newAcct && c.ex) why = "New accounts only";
       else if (o.pay === "plan" && segOf(state) === "senior") why = "Can't be combined with 55+ Savings";
       else if (o.need === "port" && g.lineType !== "port") why = "Requires PORT";
