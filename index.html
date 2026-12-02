@@ -2661,7 +2661,7 @@ function renderSheet(q){
     live.saved ? '<button class="linkbtn" data-act="sheet" data-v="review">Back to review</button><button class="pbtn" data-act="close">Done</button>'
                : '<button class="linkbtn" data-act="sheet" data-v="review">Back</button><button class="pbtn" data-act="dosave"' + (live.saving ? " disabled" : "") + '>' + (live.saving ? "Saving…" : "Save quote") + '</button>');
   else if (s === "open") html = drawer("Open quote", "Type a Quote ID or pick a recent quote", openBody(), "");
-  else if (s === "compare") html = drawer("Compare plans", "Every plan type side by side · " + (ui.cmpLines ? "comparing " + ui.cmpLines + " phone line" + (ui.cmpLines > 1 ? "s" : "") : Math.max(q.c.n,1) + " phone line" + (q.c.n > 1 ? "s" : "") + " on this quote"), planCompareBody(q), (state.biz ? '<span></span>' : '<button class="obtn" data-act="sheet" data-v="sbs">Side by side</button>') + '<button class="pbtn" data-act="close">Done</button>', "wide");
+  else if (s === "compare") html = drawer("Compare plans", "Every plan type side by side · " + (ui.cmpLines ? "comparing " + ui.cmpLines + " phone line" + (ui.cmpLines > 1 ? "s" : "") : Math.max(q.c.n,1) + " phone line" + (q.c.n > 1 ? "s" : "") + " on this quote"), planCompareBody(q), '<button class="obtn" data-act="sheet" data-v="sbs">Side by side</button>' + '<button class="pbtn" data-act="close">Done</button>', "wide");
   else if (s === "sbs") html = drawer("Side by side", "Pick 1–3 phone plans · " + cmpN(q.c) + " phone line" + (cmpN(q.c) > 1 ? "s" : ""), sbsBody(q),
     '<button class="linkbtn" data-act="sheet" data-v="compare">Back to Compare plans</button><button class="pbtn" data-act="close">Done</button>', "wide");
   else if (s === "hcompare") html = drawer("Compare Home Internet plans", "Rely, Amplified and All-In side by side", hintCompareBody(q), '<span></span><button class="pbtn" data-act="close">Done</button>', "wide");
@@ -3078,10 +3078,13 @@ function sbsFeat(row, key, n){
   }
   return row.ret ? cmpRowVal("retired", row.ret, id) : "Not listed";
 }
-function sbsKeyOf(c){ return (c.fam === "tmix" ? "tmix:" : "exp:") + c.pid; }
+function sbsKeyOf(c){ return c.fam === "biz" ? c.pid : (c.fam === "tmix" ? "tmix:" : "exp:") + c.pid; }
+/* Picks per screen: ui.sbs (consumer) and ui.sbsBiz (business, bare BIZ ids). */
+function sbsSlot(){ return state.biz ? "sbsBiz" : "sbs"; }
 function sbsPicks(c){
-  if (!ui.sbs) { var cur = sbsKeyOf(c); ui.sbs = [cur, cur === "tmix:loaded" ? "tmix:more" : "tmix:loaded", ""]; }
-  return ui.sbs;
+  var k = sbsSlot();
+  if (!ui[k]) { var cur = sbsKeyOf(c); ui[k] = c.fam === "biz" ? [cur, cur === "super" ? "pro" : "super", ""] : [cur, cur === "tmix:loaded" ? "tmix:more" : "tmix:loaded", ""]; }
+  return ui[k];
 }
 /* A plan's monthly total at k lines with the picked discount where the plan takes it. */
 function sbsCalc(key, k, ap){
@@ -3101,7 +3104,52 @@ function sbsOptions(sel, allowNone){
     '<optgroup label="Experience">' + EXP_ORDER.map(function(id){ return opt("exp:" + id, EXP[id].full); }).join("") + '</optgroup>' +
     '<optgroup label="Retired">' + LEGACY_ORDER.map(function(id){ return opt("exp:" + id, LEGACY[id].full); }).join("") + '</optgroup>';
 }
+/* Business Side by side: SuperMobile, ProMobile, CoreMobile and the older business plans (Experience for Business,
+   Ultimate+, retired). Older plans show T-Mobile's last published prices where known (1 and 5 lines) and can be
+   chosen on existing business accounts only. Business plans take no plan discounts. */
+function sbsBizCalc(id, k, ap){ return BIZ[id].legacy ? bizLegacyRef(id, k, ap) : planCalc("biz", id, k, ap); }
+function sbsBizOptions(sel, allowNone){
+  function opt(id){ return '<option value="' + id + '"' + (id === sel ? " selected" : "") + '>' + esc(BIZ[id].full) + '</option>'; }
+  return (allowNone ? '<option value=""' + (!sel ? " selected" : "") + '>None</option>' : '') +
+    '<optgroup label="Current plans">' + BIZ_ORDER.map(opt).join("") + '</optgroup>' +
+    '<optgroup label="Also sold in stores · existing accounts">' + BIZ_STORE_ORDER.map(opt).join("") + '</optgroup>' +
+    '<optgroup label="Retired · existing accounts">' + BIZ_RETIRED_ORDER.map(opt).join("") + '</optgroup>';
+}
+function sbsBizBody(q){
+  var s = state, c = q.c, n = cmpN(c), ap = cmpApOn(), picks = sbsPicks(c).map(function(k){ return BIZ[k] ? k : ""; });
+  var lines = n + " line" + (n > 1 ? "s" : ""), apTxt = ap ? " with AutoPay" : " without AutoPay", cur = sbsBizCalc(c.pid, n, ap);
+  var keys = picks.filter(function(k, i){ return k && picks.indexOf(k) === i; });
+  var cols = keys.map(function(id){
+    var P = BIZ[id], col = {id:id, name:P.full, cur:id === c.pid, choose:id === c.pid || (P.legacy && !c.ex) ? null : id};
+    var pc = sbsBizCalc(id, n, ap), only = P.legacy && !c.ex ? "Existing accounts only" : "";
+    if (!pc) {
+      col.price = "—"; col.noMo = true; col.maxed = true;
+      var pub = P.pub ? Object.keys(P.pub).map(function(k){ return k + " line" + (k > 1 ? "s" : "") + " " + fmt0(bizLegacyRef(id, +k, ap).total); }).join(" · ") : "";
+      col.sub = P.legacy ? (pub ? "Published" + apTxt + ": " + pub : "Price not published") : "Up to " + P.max + " lines";
+      col.note = only; return col;
+    }
+    col.price = fmt0(pc.total);
+    var free3 = P.legacy && n >= 3;   // Experience for Business' published 5-line price has the 3rd line free taken off
+    col.sub = lines + apTxt + (!P.legacy && s.bizFree && !c.ex && n >= 3 ? " · before 3rd line free" : "") + (P.legacy ? " · last published" + (free3 ? ", 3rd line free" : "") : "");
+    col.note = [cur && id !== c.pid && !free3 ? vsCur(pc.total - cur.total) : "", only].filter(Boolean).join(" · ");
+    return col;
+  });
+  var at = function(id){ return BIZ_ORDER.indexOf(id); };
+  var hi = function(id){ var t = (BIZ[id].specs || "").replace(/^Retired( · | business plan)?/, ""); return t ? t.charAt(0).toUpperCase() + t.slice(1) : "Not listed"; };
+  var rows = [{sec:"Plan"},
+    {l:"Highlights", v:keys.map(hi)},
+    {l:"Sold", v:keys.map(function(id){ return !BIZ[id].legacy ? "Current plan" : BIZ[id].store ? "In stores · existing accounts" : "Retired"; })},
+    {sec:"Line pricing"},
+    {l:"3rd line free credit", n:"New accounts, 3+ voice lines", v:keys.map(function(id){ return at(id) < 0 ? "Not listed" : fmt0(bizFreeCredit(id, Math.max(n, 3))) + "/mo at " + Math.max(n, 3) + " lines"; })},
+    {l:"Each line past 8", v:keys.map(function(id){ return at(id) < 0 ? "Not listed" : "+" + fmt0(BIZ[id].addl) + "/line"; })}
+  ].concat(BIZ_CMP_ROWS.map(function(r){ return r.sec ? r : {l:r.l, n:r.n, v:keys.map(function(id){ return at(id) < 0 ? "Not listed" : r.v[at(id)]; })}; }));
+  return '<div class="sbsel">' + picks.map(function(k, i){
+      return '<div><label class="flabel" for="sbs' + i + '">Plan ' + (i + 1) + '</label><div class="selwrap"><select id="sbs' + i + '" data-k="__sbs.' + i + '" data-t="str">' + sbsBizOptions(k, i > 0) + '</select></div></div>'; }).join("") + '</div>' +
+    cmpCtl(c, 12, true) + featTable(cols, rows, false) +
+    '<p class="fhint">AutoPay: $5 off per line on lines 1–5. Older business plans show T-Mobile\'s last published prices (shown only at those line counts) and quote upgrades only. Features as T-Mobile last published them; check the account\'s plan.</p>';
+}
 function sbsBody(q){
+  if (state.biz) return sbsBizBody(q);
   var c = q.c, n = cmpN(c), ap = cmpApOn(), picks = sbsPicks(c), lines = n + " line" + (n > 1 ? "s" : ""), apTxt = ap ? " with AutoPay" : " without AutoPay";
   var curKey = sbsKeyOf(c), cur = sbsCalc(curKey, n, ap);
   var keys = picks.filter(function(k, i){ return k && picks.indexOf(k) === i; });
@@ -4437,7 +4485,7 @@ function renderLive(){
 function setPath(path, val){
   var parts = path.split("."), o;
   if (parts[0] === "__plan") { setPlan(val); return; }
-  if (parts[0] === "__sbs") { var sp = sbsPicks(ctxOf(state)).slice(); sp[+parts[1]] = val; ui.sbs = sp; return; }
+  if (parts[0] === "__sbs") { var sp = sbsPicks(ctxOf(state)).slice(); sp[+parts[1]] = val; ui[sbsSlot()] = sp; return; }
   if (parts[0] === "g") { o = grp(parts[1]); parts = parts.slice(2); if (!o) return; }
   else o = state;
   for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
