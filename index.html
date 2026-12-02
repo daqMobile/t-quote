@@ -894,15 +894,17 @@ var LEGACY = {
                segRef:{military:[60,90,105,120,135,150,175,200,230,260,290,320], responder:[60,90,105,120,135,150,175,200,230,260,290,320], senior:[60,90,135,180]}, segMax:{senior:4}},
   essentials: {name:"Essentials", full:"Essentials", max:12, legacy:true, ref:[60,90,90,100,125], refAdd:25, refEstFrom:4, segs:["senior","employee"],
                segRef:{senior:{A:[40,55], B:[45,60]}}, segMax:{senior:2}},
-  /* Magenta family: regular (no discount) Magenta and Magenta MAX moved to Experience, so only their discounted versions
-     are priced (needSeg: pick the account's discount). Magenta Unlimited 55 and Magenta Plus Unlimited 55 (2-line plan,
-     3-line version) are 55 plans on their own (incSeg). Taxes and fees included on all four (TAX_INC). */
-  magentamax: {name:"Magenta MAX", full:"Magenta MAX", max:12, legacy:true, abPick:true, ref:null, needSeg:true, segs:["military","responder","senior"],
+  /* Magenta family (Nik's company docs, Dec 2, 2026): Magenta and Magenta MAX (retired Apr 1, 2025) and Magenta Plus (retired
+     Feb 2021, same prices as MAX) at their regular rates; 55+ / Military / First Responder only through Plan discounts
+     (segRef, Price A = the docs' rates, Price B = the newer memo rates from Nik's Nov 30 sheet). Magenta Unlimited 55 is
+     Magenta with 55+, Magenta Plus Unlimited 55 is Magenta Plus with 55+ (2–3 lines; no 1-line price). The Feb 2021
+     Magenta (3GB hotspot) prices the same as Magenta. Taxes and fees included on all three (TAX_INC). */
+  magentamax: {name:"Magenta MAX", full:"Magenta MAX", max:12, legacy:true, abPick:true, ref:[85,140,170,200,230,260,290,320,360,400,440,480], segs:["military","responder","senior"],
                segRef:{military:MAX_MIL, responder:MAX_MIL, senior:{A:[65,90,135,180], B:[70,100,150,200]}}, segMax:{senior:4}},
-  magenta:    {name:"Magenta", full:"Magenta", max:12, legacy:true, abPick:true, ref:null, needSeg:true, segs:["military","responder","senior"],
+  magenta:    {name:"Magenta", full:"Magenta", max:12, legacy:true, abPick:true, ref:[70,120,140,160,180,200,220,240,270,300,330,360], segs:["military","responder","senior"],
                segRef:{military:MAG_MIL, responder:MAG_MIL, senior:{A:[50,70,105,140], B:[55,80,120,160]}}, segMax:{senior:4}},
-  magplus55:  {name:"Plus 55", full:"Magenta Plus Unlimited 55", max:3, minLines:2, legacy:true, abPick:true, ref:{A:[null,90,120], B:[null,100,135]}, incSeg:"senior", segs:[]},
-  magunl55:   {name:"Unlimited 55", full:"Magenta Unlimited 55", max:2, legacy:true, abPick:true, ref:{A:[50,70], B:[55,80]}, incSeg:"senior", segs:[]}
+  magplus:    {name:"Magenta Plus", full:"Magenta Plus", max:12, legacy:true, abPick:true, ref:[85,140,170,200,230,260,290,320,360,400,440,480], segs:["senior"],
+               segRef:{senior:{A:[null,90,120], B:[null,100,135]}}, segMax:{senior:3}}
 };
 /* Plan discounts on retired plans (Nik, Nov 30, 2026): segs = the discounts each plan came with. Go5G, Go5G Plus and
    Go5G Next had Military, First Responder and 55+ versions (55+ up to 4 lines); Essentials a 55+ version (2 lines).
@@ -928,8 +930,9 @@ function legacyVers(id, n){ var P = LEGACY[id]; if (!P || !P.abPick) return null
   var raw = d && !SEG[d].pct && P.segRef && P.segRef[d] ? P.segRef[d] : P.ref; return raw && !Array.isArray(raw) ? Object.keys(raw) : null; }
 function verName(P, v){ return P.verName ? P.full + " " + v : P.full + " · Price " + v; }
 function legacyVersions(id, n){ var P = LEGACY[id], vs = legacyVers(id, n); return vs ? vs.map(function(v){ return {v:id + "~" + v, ab:v, name:verName(P, v)}; }) : null; }
-/* The discount a retired plan is priced with: the account's, or for Magenta / Magenta MAX the one setPlan() would start on. */
-function legacySegFor(id, n){ var d = state.planDiscount; if (legacySegOk(id, d)) return d; return LEGACY[id] && LEGACY[id].needSeg ? (n > legacySegMax(id, "senior") ? "military" : "senior") : null; }
+/* The discount a retired plan is priced with: only the one picked under Plan discounts, when that plan had it (Nik,
+   Dec 2, 2026: discounts are never applied or assumed anywhere else, Edit options and Compare plans included). */
+function legacySegFor(id, n){ var d = state.planDiscount; return legacySegOk(id, d) ? d : null; }
 function legacySegMax(id, v){ var P = LEGACY[id]; if (!P) return 0; if (P.segMax && P.segMax[v]) return P.segMax[v];
   var t = P.segMaxByTable && v === "senior" && P.segRef && P.segRef[v] ? abTbl(P.segRef[v]) : null; return t ? t.length : 0; }   // Signature 55+: 4 or 8 lines by version
 function legacyRef(id, n, autopay, seg){
@@ -937,7 +940,7 @@ function legacyRef(id, n, autopay, seg){
   var p = LEGACY[id]; if (!p || !(n >= 1)) return null;
   var S = legacySegOk(id, seg) ? SEG[seg] : null;
   var raw = S && !S.pct && p.segRef && p.segRef[seg] && !(legacySegMax(id, seg) && n > legacySegMax(id, seg)) ? p.segRef[seg] : null, st = abTbl(raw);
-  if (st && n > st.length) st = null;
+  if (st && (n > st.length || st[n-1] == null)) st = null;   // past the discounted version's lines (or Magenta Plus 55 at 1 line): regular price, marked
   if (!st) raw = p.ref;
   var t = st || abTbl(raw), add = st ? 0 : p.refAdd || 0;
   if (!t || (n > t.length && !add)) return null;   // Magenta / Magenta MAX without their discount, or past a plan's lines
@@ -960,9 +963,9 @@ function currentPlanRef(c){
   var pc = planCalc(c.fam, c.pid, c.E, state.autopay, false, segOf(state));
   return pc ? {total:pc.total, per:pc.total / c.E, est:!!pc.est} : null;
 }
-var LEGACY_ORDER = ["signature","go5gnext","go5gplus","go5g","essentials","magentamax","magenta","magplus55","magunl55"];
+var LEGACY_ORDER = ["signature","go5gnext","go5gplus","go5g","essentials","magentamax","magenta","magplus"];
 /* The tier bar shows the retired plans of the current plan's family only, so it fits on one row. */
-var LEGACY_GROUPS = [["signature"], ["go5gnext","go5gplus","go5g","essentials"], ["magentamax","magenta","magplus55","magunl55"]];
+var LEGACY_GROUPS = [["signature"], ["go5gnext","go5gplus","go5g","essentials"], ["magentamax","magenta","magplus"]];
 function legacyGroup(id){ return LEGACY_GROUPS.filter(function(g){ return g.indexOf(id) >= 0; })[0] || LEGACY_ORDER; }
 Object.keys(LEGACY).forEach(function(k){ EXP[k] = LEGACY[k]; });
 function isLegacy(c){ return (c.fam === "exp" && !!(EXP[c.pid] && EXP[c.pid].legacy)) || (c.fam === "biz" && !!(BIZ[c.pid] && BIZ[c.pid].legacy)); }
@@ -1072,7 +1075,7 @@ var ADDONS_ASOF = "2026-11-20";
 var ADDONS = [
   {id:"tsat", name:"T-Satellite", price:10, smart:true, pick:"tsat", on:"all", inc:["exp:beyond","exp:go5gnext","biz:super","biz:xbeyond"],
    d:"Texts, photos and select apps by satellite where there's no cell signal. Most smartphones from the last 4 years."},
-  {id:"ssp", name:"Scam Shield Premium", price:4, on:"all", inc:["exp:beyond","exp:more","exp:signature","exp:go5gnext","exp:go5gplus","biz:super","biz:xbeyond","biz:xmore","biz:ultplus","biz:ult"],
+  {id:"ssp", name:"Scam Shield Premium", price:4, on:"all", inc:["exp:beyond","exp:more","exp:signature","exp:magentamax","exp:magplus","exp:go5gnext","exp:go5gplus","biz:super","biz:xbeyond","biz:xmore","biz:ultplus","biz:ult"],
    d:"Sends call types like telemarketers to voicemail. Reverse number lookup and voicemail to text."},
   {id:"sitalk", name:"Stateside International Talk", price:15, on:["tmix","exp"],
    d:"Unlimited calls from the U.S., Canada and Mexico to landlines in 70+ countries and mobiles in 30+."},
@@ -1322,28 +1325,29 @@ var PLAN_CMP = {
     {l:"Scam Shield Basic", v:[true,true,true,true]},
     {l:"T-Mobile Tuesdays", v:[true,true,true,true]}
   ], fine:"T-Mix phone lines don't come with a price guarantee. Prices include AutoPay ($10 more per phone line without)."},
-  /* Experience Signature from Nik's company docs (Dec 2, 2026). Magenta, Magenta MAX and the Magenta 55 plans from T-Mobile's
-     Magenta MAX launch (Feb 2021), its 55+ update (Feb 2021) and Magenta plan pages; Magenta Unlimited 55 is Magenta's 55
-     version (same prices as Magenta 55+), Magenta Plus Unlimited 55 the Magenta Plus one. Checked Dec 2, 2026. */
-  retired:{cols:["beyond","more","signature","go5gnext","go5gplus","go5g","essentials","magentamax","magenta","magplus55","magunl55"], rows:[
+  /* Experience Signature and the Magenta plans from Nik's company docs (Dec 2, 2026); Magenta / MAX Canada & Mexico amounts
+     from T-Mobile's Magenta plan pages. Prices are regular rates; only a discount picked under Plan discounts changes them. */
+  retired:{cols:["beyond","more","signature","go5gnext","go5gplus","go5g","essentials","magentamax","magenta","magplus"], rows:[
     {sec:"Plan"},
-    {l:"Adding lines in Quick Quote", v:["Yes","Yes","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only"]},
-    {l:"Device upgrades", v:["Every year","Every 2 years","Not listed","Every year (after 6 months, 50% paid)","Every 2 years","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
-    {l:"Price guarantee", v:["5 years","5 years","5 years","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
-    {l:"Taxes & fees", v:["Included","Included","Included (TE: extra)","Included","Included","Included","Extra","Included","Included","Included","Included"]},
+    {l:"Adding lines in Quick Quote", v:["Yes","Yes","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only","Upgrades only"]},
+    {l:"Device upgrades", v:["Every year","Every 2 years","Not listed","Every year (after 6 months, 50% paid)","Every 2 years","Not listed","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"Price guarantee", v:["5 years","5 years","5 years","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"Taxes & fees", v:["Included","Included","Included (TE: extra)","Included","Included","Included","Extra","Included","Included","Included"]},
     {sec:"Data & video"},
-    {l:"Premium data", v:["Unlimited","Unlimited","Unlimited","Unlimited","Unlimited","100GB","50GB","Unlimited","100GB","Not listed","100GB"]},
-    {l:"Video", v:["Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Not listed","SD","Up to 4K UHD","480p (SD)","HD","480p (SD)"]},
-    {l:"Hotspot", v:["250GB, then 600 kbps","60GB, then 3G","60GB high-speed","250GB high-speed","50GB high-speed","15GB, then 3G","Unlimited 3G","40GB, then 3G","5GB, then 3G","20GB high-speed","5GB, then 3G"]},
+    {l:"Premium data", v:["Unlimited","Unlimited","Unlimited","Unlimited","Unlimited","100GB","50GB","Unlimited","100GB","Not listed"]},
+    {l:"Video", v:["Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Up to 4K UHD","Not listed","SD","Up to 4K UHD","480p (SD)","Up to 1080p HD"]},
+    {l:"Hotspot", v:["250GB, then 600 kbps","60GB, then 3G","60GB high-speed","250GB high-speed","50GB high-speed","15GB, then 3G","Unlimited 3G","40GB, then 3G","5GB, then 3G","20GB, then 3G"]},
     {sec:"Travel"},
-    {l:"Canada & Mexico high-speed data", v:["30GB","15GB","15GB","30GB","15GB","10GB","Not listed","5GB","5GB","Not listed","5GB"]},
-    {l:"215+ countries high-speed data", v:["15GB","5GB","5GB","15GB","5GB","Not listed","Not listed","None (256 kbps)","Not listed","Not listed","Not listed"]},
+    {l:"Canada & Mexico high-speed data", v:["30GB","15GB","15GB","30GB","15GB","10GB","Not listed","5GB","5GB","Not listed"]},
+    {l:"215+ countries high-speed data", v:["15GB","5GB","5GB","15GB","5GB","Not listed","Not listed","None (premium roaming, 256 kbps)","None (basic roaming)","None (premium roaming)"]},
     {sec:"Extras"},
     {l:"Streaming", v:["Netflix Standard w/ ads, Apple TV+, Hulu w/ ads","Netflix Standard w/ ads, Apple TV+","Netflix Standard w/ ads, Apple TV+ $3/mo","Netflix Standard w/ ads, Apple TV+","Netflix Standard w/ ads, Apple TV+","Not listed",false,
-       "Netflix Basic (1 line) or Standard (2+ lines)","Netflix Basic (2+ lines)","Netflix Standard (2+ lines)","Netflix (2+ lines)"]},
-    {l:"T-Satellite", v:[true,"$10/mo add-on","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
-    {l:"$5 watch & tablet lines", v:[true,false,false,true,false,false,false,false,false,false,false]}
-  ], fine:"Retired plans aren't sold to new customers; existing accounts keep them (Experience Signature is the plan T-Mobile moved older-plan accounts to in July 2026). Features are as T-Mobile last published them, and perks can differ by account, so check the account's plan. Prices use the account's plan discount and price version (Magenta and Magenta MAX: 55+ unless the account has Military or First Responder)."},
+       "Netflix and Hulu, Apple TV+ $3/mo","Netflix (2+ lines), Apple TV+ for 6 months","Netflix (2 lines), Apple TV+ $3/mo"]},
+    {l:"In-flight", v:["Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Premium","Not listed","Premium"]},
+    {l:"Scam Shield", v:["Premium","Premium","Premium","Premium","Premium","Not listed","Not listed","Premium","Basic","Premium"]},
+    {l:"T-Satellite", v:[true,"$10/mo add-on","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed","Not listed"]},
+    {l:"$5 watch & tablet lines", v:[true,false,false,true,false,false,false,false,false,false]}
+  ], fine:"Retired plans aren't sold to new customers; existing accounts keep them (Experience Signature is the plan T-Mobile moved older-plan accounts to in July 2026). Features are as T-Mobile last published them, and perks can differ by account, so check the account's plan. Prices are regular rates; a discount picked under Plan discounts changes them."},
   tablet:{cols:["tabEss","tabUnl","tabPlus"], rows:[
     {sec:"Data & video"},
     {l:"High-speed data", n:"Unlimited plans may slow during congestion past 50GB/mo", v:["5GB, then 600 kbps","Unlimited","Unlimited"]},
@@ -1554,6 +1558,8 @@ state.discountsOpen = false;   // Plan discounts starts closed every time the to
 function normalizeState(){
   if (state.biz) { if (!BIZ[state.planBiz]) state.planBiz = "super"; state.visa = false; state.perks = []; state.planDiscount = "none"; state.away.on = false; if (state.tab === "prepaid" || state.tab === "picks") state.tab = "wireless"; }
   if (!TMIX[state.planNew] || TMIX[state.planNew].legacy) state.planNew = topPlan(TMIX);
+  /* Magenta Unlimited 55 / Magenta Plus Unlimited 55 became Magenta / Magenta Plus with 55+ (Dec 2, 2026). */
+  if (state.planExp === "magunl55" || state.planExp === "magplus55") { state.planExp = state.planExp === "magunl55" ? "magenta" : "magplus"; if (!state.biz) state.planDiscount = "senior"; }
   if (!EXP[state.planExp]) state.planExp = topPlan(EXP);
   if (VERS.indexOf(state.priceAB) < 0) state.priceAB = "B";
   if (state.exFam !== "exp" && state.exFam !== "tmix") state.exFam = "exp";
@@ -2060,7 +2066,6 @@ function compute(s){
   } else if (isLegacy(c)) {
     if (c.newVoice > 0) notes.push({t:"bad", m:P.full + " is an older plan: quote upgrades only. Set each phone line's Line type to Upgrade (Box 1)."});
     if (c.fam === "exp" && c.E > LEGACY[c.pid].max) notes.push({t:"bad", m:P.full + " allows up to " + LEGACY[c.pid].max + " phone lines. Check the line count or the plan."});
-    else if (c.fam === "exp" && LEGACY[c.pid].needSeg && !seg) notes.push({t:"bad", m:P.full + " is priced by its 55+, Military or First Responder version. Pick the account's discount under Plan discounts."});
     else if (c.fam === "exp" && c.upVoice > 0 && !currentPlanRef(c)) notes.push({t:"info", m:P.full + " has no published price for " + c.E + " line" + (c.E > 1 ? "s" : "") + ". Enter the account's price under Monthly cost on the card."});
     if (c.fam === "exp" && seg && SEG[seg].ap) {
       var lmx = legacySegMax(c.pid, seg), unpriced = s.groups.some(function(g){ return TYPES[g.type].voice && g.lineType === "upgrade" && typeof g.planOverride !== "number"; });
@@ -2352,7 +2357,7 @@ function acctFields(c, pfx){
 function segOpt(v, label){
   var s = state, c = ctxOf(s), S = SEG[v], why = "", ok = true, St = S.pct ? null : segTable(S, c.fam);
   if (isLegacy(c)) {
-    if (!legacySegOk(c.pid, v)) { ok = false; why = S.fixedPct ? " (Experience More or Beyond only)" : LEGACY[c.pid] && LEGACY[c.pid].incSeg === v ? " (built into " + planName(c.fam, c.pid) + ")" : " (not on " + planName(c.fam, c.pid) + ")"; }
+    if (!legacySegOk(c.pid, v)) { ok = false; why = S.fixedPct ? " (Experience More or Beyond only)" : " (not on " + planName(c.fam, c.pid) + ")"; }
     else if (legacySegMax(c.pid, v) && c.n > legacySegMax(c.pid, v)) { ok = false; why = " (max " + legacySegMax(c.pid, v) + " phone lines)"; }
     else if (S.pct) why = s.tab === "internet" ? " · " + fmt0(empHintOff()) + "/mo off Home Internet" : " · " + empPct() + "% off lines";
   }
@@ -2418,10 +2423,10 @@ function renderStage(q){
         (c.ex ? acctFields(c, "pd") : '<p class="fhint">T-Mix replaced Experience for new customers on Nov 5, 2026. Choosing Upgrade as a line type makes the quote an existing account.</p>') +
       '</div>' +
       '<div><label class="flabel" for="pdSel">Apply a plan discount</label><div class="selwrap"><select id="pdSel" data-k="planDiscount" data-t="str">' +
-        '<option value="none"' + (s.planDiscount === "none" ? " selected" : "") + (LEGACY[c.pid] && LEGACY[c.pid].needSeg && c.fam === "exp" ? " disabled" : "") + '>No plan discount' + (LEGACY[c.pid] && LEGACY[c.pid].needSeg && c.fam === "exp" ? " (pick the account's version)" : "") + '</option>' +
+        '<option value="none"' + (s.planDiscount === "none" ? " selected" : "") + '>No plan discount</option>' +
         segOpt("military", "Military Savings") + segOpt("responder", "First Responder Savings") + segOpt("senior", "55+ Savings") + segOpt("workperks", "Work Perks") + segOpt("employee", "Employee pricing") +
       '</select></div>' + acctPromoHtml(c) +
-      '<p class="fhint">' + (isLegacy(c) && !segOf(s) ? (LEGACY[c.pid] && LEGACY[c.pid].needSeg ? planName(c.fam, c.pid) + " is priced by its 55+, Military or First Responder version. Pick the account's discount." : "If the account has a plan discount, pick it so the quote shows the account's plan.")
+      '<p class="fhint">' + (isLegacy(c) && !segOf(s) ? "If the account has a plan discount, pick it so the quote shows the account's plan."
           : segOf(s) ? esc(s.tab === "internet" && s.planDiscount === "employee" ? "Employee pricing on Home Internet: " + fmt0(empHintOff()) + "/mo off the plan (AWAY too), on top of AutoPay, the voice line discount and other promotions. The connection charge is waived. Wireless lines get " + empPct() + "% off. Change these in Settings." : SEG[s.planDiscount].hint) + (c.ex && !isLegacy(c) ? " On an existing account, pick the discount it already has so added lines are priced on it." : "")
           : !c.ex ? "Account-wide discounts only. Number-transfer and other promotional credits are chosen per line under Apply a promotion in Edit Options."
           : "If the account already has Military, First Responder, 55+ or Employee pricing, pick it so added lines are priced on it. Use Line Credits in Edit Options for any other account credit.") + '</p></div>' +
@@ -2504,7 +2509,6 @@ function passNote(g){
 }
 function planRefTxt(c){
   var r = currentPlanRef(c);
-  if (!r && c.fam === "exp" && LEGACY[c.pid] && LEGACY[c.pid].needSeg && !segOf(state)) return ' <small>· pick the account\'s discount under Plan discounts</small>';
   return r ? ' <small>· ' + esc(planName(c.fam, c.pid)) + ' stays ' + (r.est ? "≈" : "") + fmt(r.per) + '/line at ' + c.E + ' line' + (c.E > 1 ? "s" : "") + (isLegacy(c) ? pubTag(r) : "") + '</small>' : '';
 }
 /* The small editor under a card's Monthly cost: a custom per-line monthly cost for this card only. */
@@ -2665,7 +2669,7 @@ function renderSheet(q){
    other quote (new, loaded, or the other screen): it belongs to this quote object only. About $5.50 per wireless line,
    from a Saint Louis Essentials bill ($17.31 of fees and taxes on 3 lines). Phone lines on plans that already include
    taxes and fees (Experience More and Beyond, Go5G, Go5G Plus, Go5G Next) add nothing. Home Internet isn't counted. */
-var TAX_PER_LINE = 5.5, TAX_INC = {more:1, beyond:1, go5g:1, go5gplus:1, go5gnext:1, magenta:1, magentamax:1, magplus55:1, magunl55:1, signature:1};
+var TAX_PER_LINE = 5.5, TAX_INC = {more:1, beyond:1, go5g:1, go5gplus:1, go5gnext:1, magenta:1, magentamax:1, magplus:1, signature:1};
 /* Taxes included on the account's plan (Experience Signature TE = taxes extra). */
 function taxIncOf(c){ if (c.fam !== "exp" || !TAX_INC[c.pid]) return false; if (c.pid !== "signature") return true; var r = currentPlanRef(c); return !(r && r.ab === "TE"); }
 function taxOn(){ return !!ui.taxOn && ui.taxFor === state; }
@@ -3061,7 +3065,7 @@ function planCompareBody(q){
   var lines = n + " line" + (n > 1 ? "s" : ""), apOn = cmpApOn(), apTxt = apOn ? " with AutoPay" : " without AutoPay";
   /* Each plan's charge at the compared line count, with the difference from the plan on the quote (same family only).
      A plan past its most lines shows its charge at its max, greyed. */
-  var mine = function(fam){ return c.fam === fam && !(fam === "exp" && isLegacy(c)); };
+  var mine = function(fam){ return c.fam === fam; };   // the discount picked under Plan discounts, never one Compare plans assumes
   var sg = function(fam){ return mine(fam) ? segOf(s) : null; };
   var calc = function(fam, id, k){ return LEGACY[id] ? legacyRef(id, k, apOn, legacySegFor(id, k)) : planCalc(fam, id, k, apOn, false, sg(fam)); };
   function costCol(fam, id, col){
@@ -3281,7 +3285,7 @@ function editBody(g, q){
         var P = (fam === "tmix" ? TMIX : EXP)[id];
         var pk = fam === "tmix" ? picksFor(id, n) : null;
         var tag = "";
-        if (P.legacy) { var ln = Math.max(n, P.minLines || 0), dv = legacySegFor(id, ln), lr = legacyRef(id, ln, state.autopay, dv), nm = P.full + (dv && (P.needSeg || P.verName) ? " w/ " + SEG[dv].label + " Savings" : "");
+        if (P.legacy) { var ln = Math.max(n, P.minLines || 0), dv = legacySegFor(id, ln), lr = legacyRef(id, ln, state.autopay, dv), nm = P.full;
           /* Magenta plans: a small A | B toggle right after the plan name (Nik, Nov 30, 2026). */
           var vers = legacyVers(id, ln);
           if (vers) nm += '<span class="abmini" role="group" aria-label="' + esc(P.full) + ' price version">' + vers.map(function(x){
@@ -4350,7 +4354,6 @@ function setPlan(val){
     var LP = LEGACY[state.planExp];
     if (LP && VERS.indexOf(vsg) >= 0) state.priceAB = vsg;
     else if (LP && vsg && legacySegOk(state.planExp, vsg)) state.planDiscount = vsg;
-    if (LP && LP.needSeg && !legacySegOk(state.planExp, state.planDiscount)) state.planDiscount = ctxOf(state).E > legacySegMax(state.planExp, "senior") ? "military" : "senior";   // a version to start from; the rep changes it if it's wrong
     if (LP && LP.minLines) state.existingLines = Math.max(state.existingLines, LP.minLines);
     if (LP) state.existingLines = Math.min(state.existingLines, LP.max);   // e.g. Magenta Unlimited 55 is a 2-line plan
     if (wasNew) { var cw = ctxOf(state); toast("This quote is now an existing account on " + planName("exp", cw.pid) + " with " + cw.E + " phone line" + (cw.E > 1 ? "s" : "") + " already on it. Set their real line count under Account in Box 1."); }
