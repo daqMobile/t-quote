@@ -956,11 +956,18 @@ function legacyRef(id, n, autopay, seg){
    discount's price isn't on file. */
 function pubWord(r){ return r && r.ab ? (r.verWord || "Price ") + r.ab : "price"; }
 function pubTag(r){ return " (published " + pubWord(r) + (r && r.emp ? " less " + r.emp + "% employee pricing" : r && r.before ? ", before " + r.before + " Savings" : "") + ")"; }
+/* The discount the plan is priced with. A discount the plan can't take at this line count (Experience 55+ past 2 lines,
+   a plan not offered with it) leaves the regular price, with a note, never $0 (Nik, Dec 2, 2026). */
+function priceSeg(s, c){
+  var sg = segOf(s); if (!sg || SEG[sg].pct || c.fam === "biz" || isLegacy(c)) return sg;
+  var n = Math.max(c.n, c.E, 1);
+  return planCalc(c.fam, c.pid, n, s.autopay, false, sg) || !planCalc(c.fam, c.pid, n, s.autopay, false, null) ? sg : null;
+}
 /* What the account's current plan costs per phone line now, for the "Plan · no change" row on upgrade lines. */
 function currentPlanRef(c){
   if (!c.ex || !(c.E >= 1)) return null;
   if (isLegacy(c)) return legacyRef(c.pid, c.E, state.autopay, c.fam === "exp" ? segOf(state) : null);
-  var pc = planCalc(c.fam, c.pid, c.E, state.autopay, false, segOf(state));
+  var pc = planCalc(c.fam, c.pid, c.E, state.autopay, false, priceSeg(state, c));
   return pc ? {total:pc.total, per:pc.total / c.E, est:!!pc.est} : null;
 }
 var LEGACY_ORDER = ["signature","go5gnext","go5gplus","go5g","essentials","magentamax","magenta","magplus"];
@@ -2025,7 +2032,12 @@ function devMath(g, c){
 /* ================= Quote math ================= */
 function compute(s){
   var W = [], T = [], ONE = [], RB = [], TR = [], notes = [], groupsOut = {}, empConn = 0, empConnLines = 0, addNote = "";
-  var c = ctxOf(s), P = c.fam === "biz" ? BIZ[c.pid] : (c.fam === "tmix" ? TMIX[c.pid] : EXP[c.pid]), seg = segOf(s);
+  var c = ctxOf(s), P = c.fam === "biz" ? BIZ[c.pid] : (c.fam === "tmix" ? TMIX[c.pid] : EXP[c.pid]), seg = priceSeg(s, c);
+  if (segOf(s) && !seg) {
+    var S0 = SEG[segOf(s)], T0 = segTable(S0, c.fam), cap = (T0.max || {})[c.pid], offered = !!(T0.ap || {})[c.pid];
+    notes.push({t:"bad", m:planName(c.fam, c.pid) + (offered && cap ? " allows up to " + cap + " phone lines with " + S0.label + " Savings" : " isn't offered with " + S0.label + " Savings") +
+      ", so this quote uses the regular price. " + (offered && cap ? "Remove lines or change the plan discount." : "Change the plan or the plan discount.")});
+  }
   if (seg && SEG[seg].ap) P = Object.assign({}, P, {full: P.full + " w/ " + SEG[seg].label + " Savings"});
   if (seg === "workperks" && c.fam === "exp") {
     if (s.autopay) P = Object.assign({}, P, {full: P.full + " w/ Work Perks"});
