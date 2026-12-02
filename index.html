@@ -1473,7 +1473,9 @@ var gid = 1;
 function newGroup(type, st){
   var t = type;
   if (st === undefined || typeof st !== "object") st = typeof state === "undefined" ? null : state;
-  var upOnly = !!(st && st.cust === "existing" && st.exFam !== "tmix" && EXP[st.planExp] && EXP[st.planExp].legacy) && !!(TYPES[t] && TYPES[t].voice);
+  /* On an existing account a phone card starts as an Upgrade of one of the account's lines (Nik, Dec 2, 2026); the rep
+     changes Line type to add a new line. */
+  var upOnly = !!(st && st.cust === "existing") && !!(TYPES[t] && TYPES[t].voice);
   return {
     id:"g" + (gid++), type:t, qty:1, name:"",
     lineType: upOnly ? "upgrade" : (TYPES[t].voice ? "port" : "new"),
@@ -4361,7 +4363,7 @@ function setPlan(val){
   if (val.indexOf("tmix:") === 0) { state.planNew = val.slice(5); if (state.cust === "existing") state.exFam = "tmix"; }
   else if (val.indexOf("exp:") === 0 || state.cust === "existing") {   // retired plans (Experience, Go5G, Essentials) are only for existing accounts
     var wasNew = state.cust !== "existing";
-    if (wasNew) { state.cust = "existing"; if (state.planDiscount === "port") state.planDiscount = "none"; state.autoEx = false; state.existingLines = Math.max(1, ctxOf(state).upVoice); }
+    if (wasNew) { state.cust = "existing"; if (state.planDiscount === "port") state.planDiscount = "none"; state.autoEx = false; linesToUpgrades(); state.existingLines = Math.max(1, ctxOf(state).upVoice); }
     state.planExp = val.replace(/^exp:/, ""); state.exFam = "exp";
     var LP = LEGACY[state.planExp];
     if (LP && VERS.indexOf(vsg) >= 0) state.priceAB = vsg;
@@ -4373,6 +4375,8 @@ function setPlan(val){
   else state.planNew = val;
   afterPlanChange();
 }
+/* A quote becoming an existing account: its phone cards become Upgrades of the account's lines. */
+function linesToUpgrades(){ state.groups.forEach(function(g){ if (TYPES[g.type] && TYPES[g.type].voice && g.lineType !== "upgrade") g.lineType = "upgrade"; delete g.ltBefore; }); }
 function afterPlanChange(){
   var c = ctxOf(state);
   /* Retired plans quote upgrades only, so every phone line becomes an Upgrade (tablets and wearables can still be new
@@ -4508,6 +4512,7 @@ document.addEventListener("click", function(e){
       state.cust = v;
       state.groups.forEach(function(x){ delete x.ltBefore; if (v === "new") earlyOf(x).on = false; if (v === "new" && x.lineType === "upgrade") x.lineType = TYPES[x.type].voice ? "port" : "new"; if (x.dev.offer !== "best" && x.dev.offer !== "custom" && x.dev.offer !== "full") x.dev.offer = ""; if (x.dev.byodOffer !== "best" && x.dev.byodOffer !== "none") x.dev.byodOffer = ""; });
       state.autoEx = false;
+      if (v === "existing") linesToUpgrades();
       if (v === "existing" && state.biz) { state.bizFree = false; state.existingLines = Math.max(1, ctxOf(state).upVoice); }
       else if (state.biz && BIZ[state.planBiz] && BIZ[state.planBiz].legacy) { state.planBiz = "super"; state.cust = "new"; afterPlanChange(); }
       else if (v === "existing") { if (state.planDiscount === "port") state.planDiscount = "none"; state.exFam = "tmix"; state.existingLines = Math.max(1, ctxOf(state).upVoice); }   // keep the T-Mix plan on screen; start at the fewest lines the account can have
