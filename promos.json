@@ -1,25 +1,22 @@
 {
  "meta": {
   "changes": [
-   "Ended tmpx1t (T-Mix Pixel 11 / Pixel 11 Pro Fold / Pixel 10 trade-in, up to $900, 1 Pick): the Google deals page now shows these trade-ins at up to $500 with 1 Pick, and the offer terms page (read in full plus a targeted read) has no T-Mix Pixel trade-in at $900. Replaced by tmpx500t.",
-   "Added tmpx500t: T-Mix Android trade-in up to $500, 1 Pick, $55+/mo (ID261149 / S157, from Dec 3), for Pixel 11, Pixel 11 Pro Fold and Pixel 10 (Google deals page).",
-   "Ended ipada16600 (public iPad (A16) $600 On Us): no $600 iPad offer on the offer terms page (full read plus targeted read). The new iPad offer is ID261244 / S152, up to $500 on an eligible iPad with a new $25+/mo Tablet Unlimited Plus line (from Dec 3); not added because the pages only show it for iPad mini, which isn't in devices. ipad40099 (iPad (A16) $199) is still running; the store version ipada16onus is unchanged (askNik).",
-   "Added expx900e: Pixel trade-in in any condition, up to $900, Essentials or higher ($60+/mo), max 2 per account (ID261175 / S146, from Dec 3).",
-   "Added expx500t: Pixel trade-in up to $500 on most plans ($60+/mo), max 4 per account (ID261148 / S151, from Dec 3).",
-   "Unconfirmed: expx900t (Pixel 11 $900 trade-in on Experience More/Beyond): no offer naming Experience More/Beyond at $900 found; the closest are ID261175 (Essentials or higher, max 2; added as expx900e) and ID260670 (Essentials or higher, from Aug 12). Marked dated.",
+   "No consumer offer changes: the offer terms page (read in full) still lists the same offer IDs and terms as yesterday (newest Dec 3: ID261148, ID261244, ID261175, ID261149), and the offers, Black Friday, Apple, Samsung, Google and Motorola deal pages match the file.",
+   "Unconfirmed: expx900t (Pixel 11 $900 trade-in on Experience More/Beyond): still no offer naming Experience More/Beyond at $900; the closest are ID261175 (expx900e) and ID260670 (Essentials or higher). Kept dated.",
    "saver540 (askNik) still shown on the offers, Black Friday and bring-your-own-phone pages ($540 over 36 months, $45/mo plan, port-in, new account, 1 discounted line); kept active.",
-   "sudrive: offer terms page (ID230310) still lists $108 / $4.50/mo; the SyncUP DRIVE page shows free via 24 credits with a $96 device amount; kept $96.",
-   "Not added (device isn't in devices): iPad mini $500 (ID261244), moto watch ultra (ID260890, up to $299.99), Galaxy Tab A11+ 5G (up to $339.99), REVVL Tab 2 (up to $169.99), Galaxy Tab A9+ and Galaxy Watch8 (family devices page).",
-   "Device note (not applied, no device reads on Saturdays): the offers, Black Friday and Motorola deals pages give razr fold 512GB as $1,699.99 in their fine print; devices has $1,799.99. Recheck on Monday.",
-   "AWAY: no promotion names AWAY 200GB or AWAY Unlimited; nothing added.",
-   "Hotspots page shows no deal text or prices; LINKPORT offers confirmed on the offer terms and offers pages.",
-   "Business: all 15 active offers confirmed on the Apple, Samsung, Google and business plans pages; no changes.",
+   "Not added (device isn't in devices): iPad mini $500 (ID261244), moto watch ultra (ID260890), Galaxy Watch Ultra2 ($430), Galaxy Tab A11+ 5G, REVVL Tab 2, Galaxy Watch8 and Galaxy Tab A9+ (family devices page), razr ultra (2025), moto g (2026) and moto g stylus (2026) On Us (Motorola deals page; check whether these phones should be added on Monday).",
+   "Device note (not applied, no device reads on Sundays): the Motorola deals page gives razr fold 512GB as $1,699.99; the offer terms page shows both $1,699.99 and $1,799.99 for it; devices has $1,799.99. Recheck on Monday.",
+   "AWAY: no promotion names AWAY 200GB or AWAY Unlimited (only the pause-service savings and AutoPay discount); nothing added.",
+   "Hotspots page shows no deal text or prices; LINKPORT offers confirmed on the offer terms page (ID250375, ID250396) and the offers page ($96).",
+   "Some deal pages came back as the web tool's stored copies from Dec 4–5 (family devices, Samsung, Google, Apple, Black Friday, BYOP); the offer terms page was re-read fresh today for the main offer section.",
+   "Business: all 15 active offers confirmed on the Apple, Samsung and Google business pages and the business plans page; no changes.",
    "Business: not added (device isn't in devices): iPhone 15 On Us ($730, SuperMobile new line), Galaxy A17 5G ($250, CoreMobile new line), Pixel 10 Pro Fold and Pixel 10 Pro XL ($1,000 upgrades with trade), Galaxy Tab A11+ 5G, Tab S10 FE, Tab A9+. Large-account deals (ProMobile $500/line for 25+ lines, CoreMobile 10 lines for $150/mo) left out.",
    "Business: the $600 per-line switch credit reads '$85/mo. w/AutoPay' on the business plans page but '$95+/mo.' on the Apple, Samsung and Google business pages; kept as is (SuperMobile). Fold8 headline says $1,300, fine print $1,100; kept $1,100.",
+   "Business plans: prices on the plans page match the tool (no change).",
    "Prepaid: home page still shows Galaxy A17 5G On Us (add $85 in store, Unlimited Plus Monthly); no changes."
   ],
-  "checkedAt": "2026-12-05T06:49:19-06:00",
-  "reads": 26,
+  "checkedAt": "2026-12-06T06:46:44-06:00",
+  "reads": 24,
   "sources": [
    "https://www.t-mobile.com/offers/promotional-offer-details",
    "https://www.t-mobile.com/offers",
@@ -28,21 +25,20 @@
    "https://www.t-mobile.com/offers/samsung-phone-deals",
    "https://www.t-mobile.com/offers/google-phone-deals",
    "https://www.t-mobile.com/offers/motorola-phone-deals",
-   "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix",
+   "https://www.t-mobile.com/resources/bring-your-own-phone",
    "https://www.t-mobile.com/devices/family-devices",
    "https://www.t-mobile.com/iot-devices/syncup-drive-connected-car",
    "https://www.t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots",
-   "https://www.t-mobile.com/resources/bring-your-own-phone",
-   "https://www.t-mobile.com/home-internet/deals",
    "https://www.t-mobile.com/home-internet/plans/rv-camper-internet-plans",
    "https://www.t-mobile.com/home-internet/internet/away-plan",
+   "https://www.t-mobile.com/home-internet/deals",
    "https://www.t-mobile.com/business/apple-business-iphone-deals",
    "https://www.t-mobile.com/business/offers/samsung-galaxy-5g",
-   "https://www.t-mobile.com/business/wireless-business-plans",
    "https://www.t-mobile.com/business/offers/google-pixel-deals",
+   "https://www.t-mobile.com/business/wireless-business-plans",
    "https://prepaid.t-mobile.com/"
   ],
-  "summary": "82 offers active, 2 ended: the T-Mix Pixel 11 trade-in ($900, 1 Pick, now $500) and the public iPad (A16) $600 offer; 3 new Pixel trade-in offers added. 1 active offer could not be confirmed (expx900t). Business: 15 offers active. Prepaid: 1 deal active. Device prices: last checked 2026-11-30."
+  "summary": "82 offers active, none ended or added today. 1 active offer could not be confirmed (expx900t). Business: 15 offers active, no changes. Prepaid: 1 deal active. Device prices: last checked 2026-11-30."
  },
  "offers": [
   {
@@ -63,7 +59,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 400.99,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -106,7 +102,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 250,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -128,7 +124,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 300,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -148,7 +144,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 300,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "byod": true,
@@ -195,7 +191,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -220,7 +216,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -252,7 +248,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 350,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -284,7 +280,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 830,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -311,7 +307,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 930,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -338,7 +334,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 930,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -362,7 +358,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 300.99,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -386,7 +382,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -410,7 +406,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -434,7 +430,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -461,7 +457,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -488,7 +484,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -517,7 +513,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 300,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -546,7 +542,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 600,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -570,7 +566,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -596,7 +592,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -620,7 +616,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 500,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -645,7 +641,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 900,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -693,7 +689,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -719,7 +715,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -742,7 +738,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1800,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -766,7 +762,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1800,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -790,7 +786,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -856,7 +852,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 430,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -917,7 +913,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 400.99,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -983,7 +979,7 @@
    "status": "active",
    "tag": "byod",
    "upTo": 800,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1004,7 +1000,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1028,7 +1024,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -1076,7 +1072,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -1140,7 +1136,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 500,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -1185,7 +1181,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": true,
@@ -1280,7 +1276,7 @@
    "status": "active",
    "tag": "plan",
    "upTo": 540,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1301,7 +1297,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1323,7 +1319,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 174,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1345,7 +1341,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 54,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1368,7 +1364,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1401,7 +1397,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 350,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1425,7 +1421,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 930,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1458,7 +1454,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 700,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1491,7 +1487,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1524,7 +1520,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 830,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1552,7 +1548,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 930,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1581,7 +1577,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 930,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1608,7 +1604,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1638,7 +1634,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1665,7 +1661,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300.99,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1719,7 +1715,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1750,7 +1746,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 600,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1775,7 +1771,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1806,7 +1802,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1831,7 +1827,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1856,7 +1852,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1885,7 +1881,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1914,7 +1910,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1945,7 +1941,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 270,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -1975,7 +1971,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 500,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2028,7 +2024,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 310,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2081,7 +2077,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 700,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2134,7 +2130,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2187,7 +2183,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1400,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2240,7 +2236,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1900,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2293,7 +2289,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 2100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2319,7 +2315,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 900,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2373,7 +2369,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2399,7 +2395,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2426,7 +2422,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 500,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2451,7 +2447,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 900,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2476,7 +2472,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 770,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2502,7 +2498,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2528,7 +2524,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2551,7 +2547,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2576,7 +2572,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1700,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2601,7 +2597,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1800,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2626,7 +2622,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1800,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2651,7 +2647,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   },
   {
    "dated": false,
@@ -2676,7 +2672,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-05"
+   "verified": "2026-12-06"
   }
  ],
  "devices": [
@@ -3509,7 +3505,7 @@
   ]
  },
  "business": {
-  "asof": "2026-12-05",
+  "asof": "2026-12-06",
   "offers": [
    {
     "dated": false,
@@ -3530,7 +3526,7 @@
     "status": "active",
     "tag": "newline",
     "upTo": 730,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3552,7 +3548,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 830,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3573,7 +3569,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 830,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3594,7 +3590,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1300,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3615,7 +3611,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1200,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3636,7 +3632,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3657,7 +3653,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1200,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3679,7 +3675,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3698,7 +3694,7 @@
     "status": "active",
     "tag": "newline",
     "upTo": 300.99,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3719,7 +3715,7 @@
     "status": "active",
     "tag": "newline",
     "upTo": 800,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3740,7 +3736,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1000,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3761,7 +3757,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3783,7 +3779,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 1100,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3805,7 +3801,7 @@
     "status": "active",
     "tag": "trade",
     "upTo": 800,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    },
    {
     "dated": false,
@@ -3826,7 +3822,7 @@
     "status": "active",
     "tag": "plan",
     "upTo": 600,
-    "verified": "2026-12-05"
+    "verified": "2026-12-06"
    }
   ]
  }
