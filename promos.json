@@ -1,52 +1,23 @@
 {
  "meta": {
   "changes": [
-   "Expired today (no end date published): tmrazf1800n, tmrazf1800t, exrazf1800n, exrazf1800t (razr fold up to $1,800). The offer terms page (Dec 11 13:09 UTC copy, read in full plus three targeted reads) no longer lists ID261111 or any Moto offer above $1,100, and a targeted read of the Motorola deals page finds no $1,800 razr fold deal (only $1,100 new line, 2 Picks, $75+). tmrazf1700n ($1,700, Black Friday page) stays active.",
-   "New terms IDs ID261258 (T-Mix Pixel with trade, up to $1,100, 2 Picks, $75+/mo) and ID261259 (Pixel with trade, up to $1,100, $85+/mo, Experience More or higher, max 4), both starting Dec 10, match existing offers tmpx2t and expx1100t; nothing added.",
-   "Unconfirmed: expx900t (Pixel 11 $900 trade-in on Experience More/Beyond): a targeted read finds no such offer; closest is ID261175 (expx900e, Essentials or higher). Kept dated.",
-   "saver540 (askNik) still shown on the offers, Black Friday and bring-your-own-phone pages ($540 over 36 months, $45/mo plan, port-in, new account, 1 discounted line); kept active.",
-   "tmrazf2t (razr fold trade-in $1,100) confirmed through terms ID261060; the Motorola deals page no longer shows a razr fold trade-in deal.",
-   "sudrive: SyncUP DRIVE page still gives free via 24 monthly credits ($96 device); terms ID230310 says up to $108; kept $96.",
-   "Hotspots page shows no deal terms or prices; LINKPORT terms confirmed on the offers page ($96, $20+/mo) and the terms page (ID250396, ID250375).",
-   "AWAY: no promotion names AWAY 200GB or AWAY Unlimited; nothing added.",
-   "razr fold 512GB: Motorola deals page fine print gives $1,699.99, but its own device page shows $1,799.99; price not changed, kept dated.",
-   "Device prices: not checked today (not Monday). Still unconfirmed from Monday: razr fold 512GB, iPhone 16 256GB, iPhone 17 512GB, iPhone Duo 512GB/1TB/2TB.",
-   "Not added (device isn't in devices): iPad mini (A20 Pro) $500 off (ID261244), moto watch ultra (ID260890), Galaxy Tab A11+ 5G, REVVL Tab 2, Galaxy Tab A9+, Pixel 11 Pro Fold deals (razr ultra and moto g/g stylus deals are covered by existing offers).",
-   "Business: all 15 active offers confirmed on the Apple, Samsung and Google business pages and the business plans page; no changes.",
-   "Business: not added: iPhone 15 On Us ($730), Galaxy A17 5G ($250), Pixel 10 Pro Fold and Pixel 10 Pro XL ($1,000 upgrades), Galaxy tablets (devices not in devices); new terms-page business offers ID261234 (Apple Watch, up to $300) and ID261239 (moto pad) do not appear on the business deal pages; large-account deals left out.",
-   "Business: the $600 per-line switch credit still reads '$85/mo. w/AutoPay' on the business plans page but '$95+/mo.' on the Apple, Samsung and Google business pages; kept as is (SuperMobile).",
-   "Business plans: prices on the plans page match the tool (no change).",
-   "Prepaid: home page still shows Galaxy A17 5G On Us (Unlimited Plus Monthly, add $85 in store); no changes."
+   "Morning hand-off not used: its checkedAt (2026-12-12) is not today, so the 6:39 AM research run left no update.",
+   "T-Mobile offer pages (promotional-offer-details, deals hub) returned 403; nothing could be confirmed directly.",
+   "Marked 77 active offers dated (not confirmed today); verified dates unchanged; manual store offers untouched.",
+   "Recent coverage (tmo.report Dec 4 and Dec 9, Macworld Dec 9) shows no new or ended device offers to add; T-Mix yearly upgrade add-on is not a device offer.",
+   "Device prices not checked (not Monday)."
   ],
-  "checkedAt": "2026-12-12T06:46:15-06:00",
+  "checkedAt": "2026-12-13T07:40:00-06:00",
   "reads": 31,
   "sources": [
-   "https://www.t-mobile.com/offers/promotional-offer-details",
-   "https://www.t-mobile.com/offers",
-   "https://www.t-mobile.com/offers/black-friday-deals",
-   "https://www.t-mobile.com/offers/apple-iphone-deals",
-   "https://www.t-mobile.com/offers/samsung-phone-deals",
-   "https://www.t-mobile.com/offers/google-phone-deals",
-   "https://www.t-mobile.com/offers/motorola-phone-deals",
-   "https://www.t-mobile.com/cell-phone/motorola-razr-fold-2026",
-   "https://www.t-mobile.com/devices/family-devices",
-   "https://www.t-mobile.com/iot-devices/syncup-drive-connected-car",
-   "https://www.t-mobile.com/cell-phone-plans/affordable-data-plans/hotspots",
-   "https://www.t-mobile.com/resources/bring-your-own-phone",
-   "https://www.t-mobile.com/home-internet/plans/rv-camper-internet-plans",
-   "https://www.t-mobile.com/home-internet/internet/away-plan",
-   "https://www.t-mobile.com/home-internet/deals",
-   "https://prepaid.t-mobile.com/",
-   "https://www.t-mobile.com/business/apple-business-iphone-deals",
-   "https://www.t-mobile.com/business/offers/samsung-galaxy-5g",
-   "https://www.t-mobile.com/business/wireless-business-plans",
-   "https://www.t-mobile.com/business/offers/google-pixel-deals"
+   "https://tmo.report/",
+   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals"
   ],
-  "summary": "78 offers active, 4 ended: the razr fold $1,800 offers (T-Mix new line and trade-in, Experience Beyond new line and trade-in). 1 active offer could not be confirmed (expx900t). Device prices: last checked 2026-12-07. Business: 15 offers active, no changes. Prepaid: 1 deal active, no changes."
+  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer pages refused access and recent coverage showed no confirmed changes; 78 offers stay active but are marked unconfirmed today."
  },
  "offers": [
   {
-   "dated": false,
+   "dated": true,
    "detail": "Add a new watch line on a $15+/mo Watch Plan Plus plan with AutoPay. Up to $400.99 off over 36 monthly bill credits.",
    "ends": null,
    "fam": "any",
@@ -87,7 +58,7 @@
    "verified": "2026-11-23"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Add 2 or more new watch lines on a $10+/mo Watch Plan with AutoPay (new customers activate 2 watch lines). Up to $250 off the second Apple Watch of equal or lesser value (one credit per pair of new watch lines), over up to 36 monthly bill credits matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -109,7 +80,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Add 2 or more new watch lines on a $10+/mo Watch Plan with AutoPay. Up to $300 off the second, lower-priced Apple Watch (one credit per pair of new watch lines), via 24 or 36 monthly bill credits matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -131,7 +102,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New watch line on a $15+/mo watch plan with AutoPay.",
    "ends": null,
    "fam": "any",
@@ -173,7 +144,7 @@
    "verified": "2026-11-25"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line with a number transfer on Experience Beyond or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -198,7 +169,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone in any condition on Experience Beyond or Go5G Next.",
    "ends": null,
    "fam": "exp",
@@ -223,7 +194,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Essentials or higher ($60+/mo with AutoPay). No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -255,7 +226,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone and add a new line on Essentials or higher ($60+/mo with AutoPay).",
    "ends": null,
    "fam": "exp",
@@ -287,7 +258,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line with a number transfer on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -314,7 +285,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -341,7 +312,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on most plans ($60+/mo with AutoPay). No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -365,7 +336,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Experience More, Go5G Plus or higher. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -389,7 +360,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line with a number transfer on a $60+/mo plan with AutoPay. No trade-in needed. Max 4 per account.",
    "ends": null,
    "fam": "exp",
@@ -413,7 +384,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -437,7 +408,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Experience Beyond or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -464,7 +435,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on Experience Beyond or Go5G Next.",
    "ends": null,
    "fam": "exp",
@@ -491,7 +462,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on most plans ($60+/mo with AutoPay).",
    "ends": null,
    "fam": "exp",
@@ -520,7 +491,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on most plans ($60+/mo with AutoPay). No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -549,7 +520,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on Experience Beyond or Go5G Next ($100+/mo with AutoPay).",
    "ends": null,
    "fam": "exp",
@@ -573,7 +544,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on Experience More or Beyond, Go5G Plus or Go5G Next.",
    "ends": null,
    "fam": "exp",
@@ -599,7 +570,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on most plans ($60+/mo with AutoPay). Up to $500 over 36 monthly bill credits. Max 4 per account.",
    "ends": null,
    "fam": "exp",
@@ -623,7 +594,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in a phone in any condition on Essentials or higher ($60+/mo with AutoPay). Up to $900 over 36 monthly bill credits. Max 2 per account.",
    "ends": null,
    "fam": "exp",
@@ -671,7 +642,7 @@
    "verified": "2026-12-04"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Experience More or Beyond, Go5G Plus or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -696,7 +667,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on Experience More or higher ($85+/mo with AutoPay). Up to $1,100 off an eligible Motorola razr over 36 monthly bill credits.",
    "ends": null,
    "fam": "exp",
@@ -769,7 +740,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -838,7 +809,7 @@
    "verified": null
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New watch line on a $15+/mo watch plan with AutoPay; the same $430 credit takes Galaxy Watch Ultra2 to $269.99.",
    "ends": null,
    "fam": "any",
@@ -899,7 +870,7 @@
    "verified": "2026-11-18"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New tablet line on Tablet Unlimited Plus ($20+/mo with AutoPay per T-Mobile's terms, ID 260212). Up to $400.99 in 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -965,7 +936,7 @@
   },
   {
    "byod": true,
-   "dated": false,
+   "dated": true,
    "detail": "New account switching with a Port and keeping their phone. Pays off the old phone's remaining balance (incl. lease buyout), up to $800 per line. Unlock the phone before porting; send proof of balance and 90+ days in good standing within 30 days of the Port. Up to 4 lines.",
    "ends": null,
    "fam": "any",
@@ -986,7 +957,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Add a new mobile internet line on a $20+/mo plan with AutoPay. $96 via 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -1007,7 +978,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New hotspot line with a TCL LINKPORT IK511 when the customer has or adds a line on Experience Beyond or Go5G Next ($100+/mo with AutoPay) plus a $5+/mo mobile internet line. $96 via 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "exp",
@@ -1054,7 +1025,7 @@
    "verified": null
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Experience More or Beyond, Go5G Plus or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -1123,7 +1094,7 @@
    "verified": null
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New watch line on a $15+/mo watch plan with AutoPay.",
    "ends": null,
    "fam": "any",
@@ -1166,7 +1137,7 @@
    "verified": null
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line on Experience Beyond. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -1259,7 +1230,7 @@
   {
    "acct": true,
    "askNik": true,
-   "dated": false,
+   "dated": true,
    "detail": "New account switching to T-Mix Saver with a Port (BYOD or a phone on EIP/FRP): $15/mo off the plan for 36 months ($540). 1 per account. Credits stop if they cancel or change plans. Applied under Plan discounts. Store sheet (targeted customer version): Nov 5, 2026 – TBA.",
    "ends": null,
    "fam": "tmix",
@@ -1283,7 +1254,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New SyncUP DRIVE line on the SyncUP DRIVE Unlimited plan (6GB+ high-speed data). Free via 24 monthly bill credits on a 24-month payment plan. Well-qualified customers; no lines cancelled in the last 90 days.",
    "ends": null,
    "fam": "any",
@@ -1304,7 +1275,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New SyncUP KIDS watch line ($10/mo plan with AutoPay) on an account with a phone line. Free via 24 or 36 monthly bill credits, matching the finance term. Well-qualified customers.",
    "ends": null,
    "fam": "any",
@@ -1326,7 +1297,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New SyncUP TRACKER line ($5+/mo plan with AutoPay). Free via 24 or 36 monthly bill credits, matching the finance term. Max 12 per account. Tax on the full price due at sale.",
    "ends": null,
    "fam": "any",
@@ -1348,7 +1319,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Four new lines with number transfers on T-Mix Standard. Holds 1 Pick per phone. The plan drops to $25/line ($3.75/mo plan credit per line for 36 months).",
    "ends": null,
    "fam": "tmix",
@@ -1371,7 +1342,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1404,7 +1375,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Switch with 4 new lines on T-Mix Standard and 2 number transfers (4 Picks for the 2 phones). Two iPhone 17s on Us, and the plan drops to $25/line with AutoPay ($3.75/mo plan credit per line for 36 months).",
    "ends": null,
    "fam": "tmix",
@@ -1428,7 +1399,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line with a number transfer on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1461,7 +1432,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1494,7 +1465,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone and add a new voice line on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1527,7 +1498,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line with a number transfer on a $75+/mo T-Mix account. Holds 2 Picks per phone for 36 months.",
    "ends": null,
    "fam": "tmix",
@@ -1555,7 +1526,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1584,7 +1555,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New line with a number transfer on a $95+/mo T-Mix account. Holds 3 Picks per phone for 36 months.",
    "ends": null,
    "fam": "tmix",
@@ -1611,7 +1582,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone in any condition on a $95+/mo T-Mix account. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1641,7 +1612,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1668,7 +1639,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in any phone in any condition on a $45+/mo T-Mix plan, Saver included. No Picks needed.",
    "ends": null,
    "fam": "tmix",
@@ -1722,7 +1693,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1753,7 +1724,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line with a number transfer on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1778,7 +1749,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1809,7 +1780,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $75+/mo T-Mix account. No trade-in needed. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1834,7 +1805,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1859,7 +1830,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $95+/mo T-Mix account. No trade-in needed. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1888,7 +1859,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $95+/mo T-Mix account. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1917,7 +1888,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in any phone in any condition on a $45+/mo T-Mix plan, Saver included. No Picks needed.",
    "ends": null,
    "fam": "tmix",
@@ -1948,7 +1919,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1978,7 +1949,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Use 2 Picks on a $75+/mo T-Mix account; no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2031,7 +2002,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Use 3 Picks on a $95+/mo T-Mix account; no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2084,7 +2055,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Use 4 Picks on a $115+/mo T-Mix account (e.g. Standard with 4 lines or More with 2); no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2137,7 +2108,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $155+/mo T-Mix account using 5 Picks; no trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2190,7 +2161,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Use 6 Picks on a $155+/mo T-Mix account (e.g. More with 3 lines); no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2243,7 +2214,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Use 7 Picks on a $180+/mo T-Mix account (e.g. More with 4 lines); no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2296,7 +2267,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -2349,7 +2320,7 @@
    "verified": "2026-12-05"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2376,7 +2347,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2402,7 +2373,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick. Up to $500 over 36 monthly bill credits.",
    "ends": null,
    "fam": "tmix",
@@ -2429,7 +2400,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -2454,7 +2425,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2479,7 +2450,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2505,7 +2476,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2531,7 +2502,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Four new lines on T-Mix Standard with a number transfer. Holds 1 Pick per phone. The plan drops to $25/line ($3.75/mo plan credit per line for 36 months).",
    "ends": null,
    "fam": "tmix",
@@ -2554,7 +2525,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $75+/mo T-Mix account. No trade-in needed. Holds 2 Picks per phone. Shown on the Black Friday deals page.",
    "ends": null,
    "fam": "tmix",
@@ -2629,7 +2600,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "New voice line on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2654,7 +2625,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": false,
+   "dated": true,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
