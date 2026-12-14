@@ -2,18 +2,18 @@
  "meta": {
   "changes": [
    "Morning hand-off not used: its checkedAt (2026-12-12) is not today, so the 6:39 AM research run left no update.",
-   "T-Mobile offer pages (promotional-offer-details, deals hub) returned 403; nothing could be confirmed directly.",
-   "Marked 77 active offers dated (not confirmed today); verified dates unchanged; manual store offers untouched.",
-   "Recent coverage (tmo.report Dec 4 and Dec 9, Macworld Dec 9) shows no new or ended device offers to add; T-Mix yearly upgrade add-on is not a device offer.",
-   "Device prices not checked (not Monday)."
+   "T-Mobile promotional-offer-details page returned 403; nothing could be confirmed directly.",
+   "Active offers stay dated (not confirmed today); verified dates unchanged; manual store offers untouched.",
+   "Recent coverage (Macworld Dec 9, Reviews.org holiday deals) shows no new or ended device offers to add or expire.",
+   "Device prices not checked (Monday check needs T-Mobile's pages, which refused access)."
   ],
-  "checkedAt": "2026-12-13T07:40:00-06:00",
+  "checkedAt": "2026-12-14T07:35:00-06:00",
   "reads": 31,
   "sources": [
-   "https://tmo.report/",
-   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals"
+   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals",
+   "https://www.reviews.org/mobile/t-mobile-holiday-deals-2026/"
   ],
-  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer pages refused access and recent coverage showed no confirmed changes; 78 offers stay active but are marked unconfirmed today."
+  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer pages refused access and recent coverage showed no confirmed changes; 78 offers stay active and remain marked unconfirmed."
  },
  "offers": [
   {
