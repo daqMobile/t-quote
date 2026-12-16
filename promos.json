@@ -2,19 +2,17 @@
  "meta": {
   "changes": [
    "Morning hand-off not used: its checkedAt (2026-12-12) is not today; the 6:39 AM research run has left no new hand-off since Dec 12.",
-   "T-Mobile promotional-offer-details page returned 403; nothing could be confirmed directly.",
-   "Active offers stay dated; verified dates unchanged; manual store offers untouched.",
-   "Recent coverage (Macworld Dec 9, Reviews.org, Tom's Guide holiday deals) shows no new or ended device offers to add or expire.",
-   "Device prices not checked (T-Mobile's pages refused access)."
+   "T-Mobile promotional-offer-details page loaded (158 terms entries): newest start date is Dec 10 (ID261258, ID261259, already matched by tmpx2t and expx1100t); no entry shows an end date.",
+   "No offers added or expired; active offers stay dated with verified dates unchanged; manual store offers untouched.",
+   "Device prices not checked (fallback run)."
   ],
-  "checkedAt": "2026-12-15T07:33:13-06:00",
+  "checkedAt": "2026-12-16T07:33:16-06:00",
   "reads": 31,
   "sources": [
-   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals",
-   "https://www.reviews.org/mobile/t-mobile-holiday-deals-2026/",
-   "https://www.tomsguide.com/phones/dont-pay-full-price-for-a-new-phone-my-favorite-t-mobile-phone-deals-include-a-free-iphone-18-pro-or-galaxy-s26-ultra"
+   "https://www.t-mobile.com/offers/promotional-offer-details",
+   "https://www.t-mobile.com/offers"
   ],
-  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer terms page refused access and recent coverage showed no confirmed changes; 78 offers stay active and remain marked unconfirmed."
+  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer terms page loaded today and shows no new or ended consumer offers since December 10; 78 offers stay active and remain marked unconfirmed."
  },
  "offers": [
   {
