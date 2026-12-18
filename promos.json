@@ -2,16 +2,17 @@
  "meta": {
   "changes": [
    "Morning hand-off not used: its checkedAt (2026-12-12) is not today; the 6:39 AM research run has left no new hand-off since Dec 12.",
-   "T-Mobile promotional-offer-details page loaded: newest start date is still Dec 10 (ID261258, ID261259, already matched by tmpx2t and expx1100t); no entry shows an end date.",
+   "T-Mobile promotional-offer-details page returned 403; web coverage (Macworld Dec 9, Reviews.org, Tom's Guide holiday deals) matches existing offers, nothing new to add or expire.",
    "No offers added or expired; active offers stay dated with verified dates unchanged; manual store offers untouched.",
    "Device prices not checked (fallback run)."
   ],
-  "checkedAt": "2026-12-17T07:40:00-06:00",
+  "checkedAt": "2026-12-18T07:35:00-06:00",
   "reads": 31,
   "sources": [
-   "https://www.t-mobile.com/offers/promotional-offer-details"
+   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals",
+   "https://www.reviews.org/mobile/t-mobile-holiday-deals-2026/"
   ],
-  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer terms page loaded today and shows no new or ended consumer offers since December 10; 78 offers stay active and remain marked unconfirmed."
+  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer terms page refused this environment and recent coverage shows no new or ended consumer offers; 78 offers stay active and remain marked unconfirmed."
  },
  "offers": [
   {
