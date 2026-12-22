@@ -1,17 +1,19 @@
 {
  "meta": {
   "changes": [
-   "Morning hand-off not used: its checkedAt (2026-12-12) is not today; the 6:39 AM research run has left no new hand-off since Dec 12.",
-   "T-Mobile promotional-offer-details page returned 403; web coverage (Macworld Dec 9 deal guide, T-Mobile holiday newsroom post) matches existing offers, nothing new to add or expire.",
-   "No offers added or expired; active offers stay dated with verified dates unchanged; manual store offers untouched.",
-   "Device prices not checked (fallback run)."
+   "Morning hand-off not used: its checkedAt is 2026-12-12; the 6:39 AM research run has left no new hand-off since then.",
+   "Confirmed from a Dec 19 Mashable report (republished by Khanlist): tm3 (iPhone, number transfer, 3 Picks) and tm3t (iPhone trade-in in any condition, 3 Picks).",
+   "T-Mobile's offers, offer terms, iPhone, Samsung, Google, Motorola, Black Friday and newsroom pages all returned 403.",
+   "75 active offers could not be confirmed and stay marked unconfirmed, with their verified dates unchanged. Most in doubt: tmrazf1700n (razr fold $1,700), which was last seen only on the Black Friday page.",
+   "No offers added or expired. Device prices, business and prepaid were not checked."
   ],
-  "checkedAt": "2026-12-21T07:35:00-06:00",
+  "checkedAt": "2026-12-22T07:34:02-06:00",
   "sources": [
-   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals",
-   "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix"
+   "https://khanlist.com/story/t-mobile-is-giving-away-the-iphone-18-pro-for-free-this-978c6c08",
+   "https://shopcellplans.com/t-mobile-deals-existing-customers/",
+   "https://tmo.report/"
   ],
-  "summary": "Morning hand-off was stale, so this is a fallback check. T-Mobile's offer terms page refused this environment and recent coverage shows no new or ended consumer offers; 78 offers stay active and remain marked unconfirmed."
+  "summary": "Morning hand-off was stale (last one Dec 12), so this is a fallback check. 78 offers stay active; only the two iPhone 3-Pick offers were confirmed, and 75 remain unconfirmed because T-Mobile's own pages refused access."
  },
  "offers": [
   {
@@ -1553,7 +1555,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on a $95+/mo T-Mix account. Holds 3 Picks per phone for 36 months.",
    "ends": null,
    "fam": "tmix",
@@ -1572,15 +1574,15 @@
     "more",
     "loaded"
    ],
-   "source": "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix",
+   "source": "https://khanlist.com/story/t-mobile-is-giving-away-the-iphone-18-pro-for-free-this-978c6c08",
    "starts": null,
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-22"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone in any condition on a $95+/mo T-Mix account. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1602,12 +1604,12 @@
     "more",
     "loaded"
    ],
-   "source": "https://www.t-mobile.com/offers/promotional-offer-details",
+   "source": "https://khanlist.com/story/t-mobile-is-giving-away-the-iphone-18-pro-for-free-this-978c6c08",
    "starts": "2026-11-05",
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-22"
   },
   {
    "dated": true,
