@@ -3,16 +3,16 @@
   "changes": [
    "Morning hand-off not used: its checkedAt is 2026-12-12; the 6:39 AM research run has left no new hand-off since then.",
    "No offers added, changed or expired. 77 active offers could not be confirmed today and are marked unconfirmed, with their verified dates unchanged.",
-   "T-Mobile's offers, offer terms, iPhone, Samsung, Google and Motorola pages all returned 403. The Mobile Report shows no new device promotion since Dec 4, and no page that opened gives an end date.",
-   "Needs checking on T-Mobile's page: a Fox News deals page (Dec 21, earns referral commission) lists iPhone 18 Pro and Galaxy S26+ on Us with 5 Picks, and iPhone 17 on Us with 2 Picks, all with no new line or trade-in. The tool has the 5-Pick offer as new line only (tmpk5n) and the 2-Pick any-phone offer at $310 (tmpk2). Not added: no credit amounts or monthly minimums are given.",
-   "The same page lists Galaxy S26 on Us with 4 Picks and no new line, which is in line with tmpk4.",
-   "Most in doubt: tmrazf1700n (razr fold $1,700), last seen only on the Black Friday page.",
+   "T-Mobile's offers, offer terms, news, iPhone, Samsung, Google and Motorola pages all returned 403. The Mobile Report shows no new device promotion since Dec 4, and no page that opened gives an end date.",
+   "Needs checking on T-Mobile's page: Fox News (Dec 21) and Reviews.org (Dec 4), both paid by referral, list iPhone 18 Pro on Us with 5 Picks and no new line or trade-in. The tool has the 5-Pick offer as new line only (tmpk5n). Fox News also lists iPhone 17 on Us with 2 Picks and no new line; the tool has that at $310 (tmpk2). Not added: no credit amounts or monthly minimums are given.",
+   "Most in doubt: tmrazf1700n (razr fold $1,700), last seen only on the Black Friday page. ShopCellPlans (checked Dec 16) lists the razr fold at $1,100 off with 2 Picks.",
    "Device prices, business and prepaid were not checked."
   ],
-  "checkedAt": "2026-12-24T07:33:53-06:00",
+  "checkedAt": "2026-12-25T07:34:17-06:00",
   "sources": [
    "https://www.foxnews.com/deals/t-mobile-t-mix",
-   "https://www.macworld.com/the-t-mobile-guide-to-iphone-apple-watch-google-pixel-deals",
+   "https://www.reviews.org/mobile/best-cell-phone-deals/",
+   "https://shopcellplans.com/phone-deals/",
    "https://tmo.report/"
   ],
   "summary": "Morning hand-off was stale (last one Dec 12), so this is a fallback check. 78 offers stay active, but 77 could not be confirmed today because T-Mobile's own pages refused access."
