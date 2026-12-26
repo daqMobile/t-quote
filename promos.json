@@ -2,24 +2,35 @@
  "meta": {
   "changes": [
    "Morning hand-off not used: its checkedAt is 2026-12-12; the 6:39 AM research run has left no new hand-off since then.",
-   "No offers added, changed or expired. 77 active offers could not be confirmed today and are marked unconfirmed, with their verified dates unchanged.",
-   "T-Mobile's offers, offer terms, news, iPhone, Samsung, Google and Motorola pages all returned 403. The Mobile Report shows no new device promotion since Dec 4, and no page that opened gives an end date.",
-   "Needs checking on T-Mobile's page: Fox News (Dec 21) and Reviews.org (Dec 4), both paid by referral, list iPhone 18 Pro on Us with 5 Picks and no new line or trade-in. The tool has the 5-Pick offer as new line only (tmpk5n). Fox News also lists iPhone 17 on Us with 2 Picks and no new line; the tool has that at $310 (tmpk2). Not added: no credit amounts or monthly minimums are given.",
-   "Most in doubt: tmrazf1700n (razr fold $1,700), last seen only on the Black Friday page. ShopCellPlans (checked Dec 16) lists the razr fold at $1,100 off with 2 Picks.",
-   "Device prices, business and prepaid were not checked."
+   "Ended tmrazf1700n (razr fold On Us, 2 Picks): T-Mobile's past offers page ends the T-Mix razr fold offer (ID261084 / S138) on Dec 9, and the Motorola page now shows $1,100 off with 2 Picks (tmrazf2n). The Black Friday page still shows the old deal.",
+   "Ended expx900t (Pixel 11 $900 trade-in): it matches ID261046 / S049, $900 with trade-in on most plans, which ran Nov 5 to Dec 2. expx900e ($900, any condition, max 2) and expx500t are still running.",
+   "tmpx2t (Pixel trade-in, 2 Picks, up to $1,100) now also covers Pixel 11 and Pixel 11 Pro Fold, as shown on the Google deals page.",
+   "Device prices: razr (2026) 256GB $769.99 to $899.99; moto g stylus (2026) 128GB $309.99 to $399.99 (phone list and device pages).",
+   "Unconfirmed: tmrazf2t (razr fold trade-in, 2 Picks): the terms page has a $1,100 Motorola trade-in offer (ID261060) but no page names the razr fold. tmraz26t stays at $770: the Motorola page still states Save $770, based on the old $769.99 price.",
+   "ipada16onus (store sheet) unchanged, but T-Mobile's public iPad $600 offer (ID260875 / S143) ended Dec 2.",
+   "Not added: Metro-only offers from Dec 17 (ID261267, ID261270, ID261268), offers for select customers, and offers for devices not in devices (iPad mini, moto watch ultra, Galaxy Tab A11+ 5G, REVVL Tab 2).",
+   "Not checked: business, prepaid, and prices for iPad (A16), SyncUP DRIVE and hotspots (LINKPORT confirmed)."
   ],
-  "checkedAt": "2026-12-25T07:34:17-06:00",
+  "checkedAt": "2026-12-26T07:37:20-06:00",
   "sources": [
-   "https://www.foxnews.com/deals/t-mobile-t-mix",
-   "https://www.reviews.org/mobile/best-cell-phone-deals/",
-   "https://shopcellplans.com/phone-deals/",
-   "https://tmo.report/"
+   "https://www.t-mobile.com/offers/promotional-offer-details",
+   "https://www.t-mobile.com/content/digx/tmobile/us/en/offers/promotionaloffers-2026.html",
+   "https://www.t-mobile.com/offers",
+   "https://www.t-mobile.com/offers/apple-iphone-deals",
+   "https://www.t-mobile.com/offers/samsung-phone-deals",
+   "https://www.t-mobile.com/offers/google-phone-deals",
+   "https://www.t-mobile.com/offers/motorola-phone-deals",
+   "https://www.t-mobile.com/resources/bring-your-own-phone",
+   "https://www.t-mobile.com/devices/family-devices",
+   "https://www.t-mobile.com/cell-phones",
+   "https://www.t-mobile.com/cell-phone/motorola-razr-2026",
+   "https://www.t-mobile.com/cell-phone/motorola-moto-g-stylus-2026"
   ],
-  "summary": "Morning hand-off was stale (last one Dec 12), so this is a fallback check. 78 offers stay active, but 77 could not be confirmed today because T-Mobile's own pages refused access."
+  "summary": "Morning hand-off was stale (last one Dec 12), but T-Mobile's own pages opened today: 74 active offers confirmed, 2 ended, and 2 Motorola prices went up."
  },
  "offers": [
   {
-   "dated": true,
+   "dated": false,
    "detail": "Add a new watch line on a $15+/mo Watch Plan Plus plan with AutoPay. Up to $400.99 off over 36 monthly bill credits.",
    "ends": null,
    "fam": "any",
@@ -36,7 +47,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 400.99,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -60,7 +71,7 @@
    "verified": "2026-11-23"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Add 2 or more new watch lines on a $10+/mo Watch Plan with AutoPay (new customers activate 2 watch lines). Up to $250 off the second Apple Watch of equal or lesser value (one credit per pair of new watch lines), over up to 36 monthly bill credits matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -79,10 +90,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 250,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Add 2 or more new watch lines on a $10+/mo Watch Plan with AutoPay. Up to $300 off the second, lower-priced Apple Watch (one credit per pair of new watch lines), via 24 or 36 monthly bill credits matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -101,10 +112,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 300,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New watch line on a $15+/mo watch plan with AutoPay.",
    "ends": null,
    "fam": "any",
@@ -116,12 +127,12 @@
    "need": "watch15",
    "picks": 0,
    "plans": "any",
-   "source": "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix",
+   "source": "https://www.t-mobile.com/offers",
    "starts": null,
    "status": "active",
    "tag": "onus",
    "upTo": 300,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "byod": true,
@@ -146,7 +157,7 @@
    "verified": "2026-11-25"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on Experience Beyond or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -168,10 +179,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone in any condition on Experience Beyond or Go5G Next.",
    "ends": null,
    "fam": "exp",
@@ -193,10 +204,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Essentials or higher ($60+/mo with AutoPay). No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -225,10 +236,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 350,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone and add a new line on Essentials or higher ($60+/mo with AutoPay).",
    "ends": null,
    "fam": "exp",
@@ -257,10 +268,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 830,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -284,10 +295,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 930,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -311,10 +322,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 930,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on most plans ($60+/mo with AutoPay). No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -335,10 +346,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 300.99,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Experience More, Go5G Plus or higher. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -359,10 +370,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on a $60+/mo plan with AutoPay. No trade-in needed. Max 4 per account.",
    "ends": null,
    "fam": "exp",
@@ -383,10 +394,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -407,10 +418,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Experience Beyond or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -434,10 +445,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on Experience Beyond or Go5G Next.",
    "ends": null,
    "fam": "exp",
@@ -461,10 +472,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on most plans ($60+/mo with AutoPay).",
    "ends": null,
    "fam": "exp",
@@ -490,10 +501,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 300,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on most plans ($60+/mo with AutoPay). No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -519,10 +530,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 600,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on Experience Beyond or Go5G Next ($100+/mo with AutoPay).",
    "ends": null,
    "fam": "exp",
@@ -543,10 +554,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on Experience More or Beyond, Go5G Plus or Go5G Next.",
    "ends": null,
    "fam": "exp",
@@ -569,10 +580,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on most plans ($60+/mo with AutoPay). Up to $500 over 36 monthly bill credits. Max 4 per account.",
    "ends": null,
    "fam": "exp",
@@ -593,10 +604,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 500,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in a phone in any condition on Essentials or higher ($60+/mo with AutoPay). Up to $900 over 36 monthly bill credits. Max 2 per account.",
    "ends": null,
    "fam": "exp",
@@ -618,12 +629,12 @@
    "status": "active",
    "tag": "trade",
    "upTo": 900,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
    "detail": "Trade in an eligible phone on Experience More or Beyond.",
-   "ends": null,
+   "ends": "2026-12-02",
    "fam": "exp",
    "id": "expx900t",
    "label": "Pixel 11 on Us · trade-in",
@@ -638,13 +649,13 @@
    ],
    "source": "https://www.t-mobile.com/offers/promotional-offer-details",
    "starts": "2026-11-05",
-   "status": "active",
+   "status": "expired",
    "tag": "onus",
    "upTo": 900,
    "verified": "2026-12-04"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Experience More or Beyond, Go5G Plus or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -666,10 +677,10 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on Experience More or higher ($85+/mo with AutoPay). Up to $1,100 off an eligible Motorola razr over 36 monthly bill credits.",
    "ends": null,
    "fam": "exp",
@@ -692,7 +703,7 @@
    "status": "active",
    "tag": "trade",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -742,7 +753,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Experience More, Go5G Plus or higher.",
    "ends": null,
    "fam": "exp",
@@ -763,7 +774,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -811,7 +822,7 @@
    "verified": null
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New watch line on a $15+/mo watch plan with AutoPay; the same $430 credit takes Galaxy Watch Ultra2 to $269.99.",
    "ends": null,
    "fam": "any",
@@ -829,7 +840,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 430,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -872,7 +883,7 @@
    "verified": "2026-11-18"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New tablet line on Tablet Unlimited Plus ($20+/mo with AutoPay per T-Mobile's terms, ID 260212). Up to $400.99 in 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -890,7 +901,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 400.99,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -938,7 +949,7 @@
   },
   {
    "byod": true,
-   "dated": true,
+   "dated": false,
    "detail": "New account switching with a Port and keeping their phone. Pays off the old phone's remaining balance (incl. lease buyout), up to $800 per line. Unlock the phone before porting; send proof of balance and 90+ days in good standing within 30 days of the Port. Up to 4 lines.",
    "ends": null,
    "fam": "any",
@@ -956,10 +967,10 @@
    "status": "active",
    "tag": "byod",
    "upTo": 800,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Add a new mobile internet line on a $20+/mo plan with AutoPay. $96 via 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "any",
@@ -977,10 +988,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New hotspot line with a TCL LINKPORT IK511 when the customer has or adds a line on Experience Beyond or Go5G Next ($100+/mo with AutoPay) plus a $5+/mo mobile internet line. $96 via 24 or 36 monthly bill credits, matching the finance term.",
    "ends": null,
    "fam": "exp",
@@ -1001,7 +1012,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -1027,7 +1038,7 @@
    "verified": null
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Experience More or Beyond, Go5G Plus or Go5G Next. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -1049,7 +1060,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -1096,7 +1107,7 @@
    "verified": null
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New watch line on a $15+/mo watch plan with AutoPay.",
    "ends": null,
    "fam": "any",
@@ -1113,7 +1124,7 @@
    "status": "active",
    "tag": "onus",
    "upTo": 500,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -1139,7 +1150,7 @@
    "verified": null
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line on Experience Beyond. No trade-in needed.",
    "ends": null,
    "fam": "exp",
@@ -1158,7 +1169,7 @@
    "status": "active",
    "tag": "newline",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -1232,7 +1243,7 @@
   {
    "acct": true,
    "askNik": true,
-   "dated": true,
+   "dated": false,
    "detail": "New account switching to T-Mix Saver with a Port (BYOD or a phone on EIP/FRP): $15/mo off the plan for 36 months ($540). 1 per account. Credits stop if they cancel or change plans. Applied under Plan discounts. Store sheet (targeted customer version): Nov 5, 2026 – TBA.",
    "ends": null,
    "fam": "tmix",
@@ -1253,10 +1264,10 @@
    "status": "active",
    "tag": "plan",
    "upTo": 540,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New SyncUP DRIVE line on the SyncUP DRIVE Unlimited plan (6GB+ high-speed data). Free via 24 monthly bill credits on a 24-month payment plan. Well-qualified customers; no lines cancelled in the last 90 days.",
    "ends": null,
    "fam": "any",
@@ -1269,15 +1280,15 @@
    "need": "newline",
    "picks": 0,
    "plans": "any",
-   "source": "https://www.t-mobile.com/iot-devices/syncup-drive-connected-car",
+   "source": "https://www.t-mobile.com/offers/promotional-offer-details",
    "starts": null,
    "status": "active",
    "tag": "onus",
    "upTo": 96,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New SyncUP KIDS watch line ($10/mo plan with AutoPay) on an account with a phone line. Free via 24 or 36 monthly bill credits, matching the finance term. Well-qualified customers.",
    "ends": null,
    "fam": "any",
@@ -1296,10 +1307,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 174,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New SyncUP TRACKER line ($5+/mo plan with AutoPay). Free via 24 or 36 monthly bill credits, matching the finance term. Max 12 per account. Tax on the full price due at sale.",
    "ends": null,
    "fam": "any",
@@ -1318,10 +1329,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 54,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Four new lines with number transfers on T-Mix Standard. Holds 1 Pick per phone. The plan drops to $25/line ($3.75/mo plan credit per line for 36 months).",
    "ends": null,
    "fam": "tmix",
@@ -1336,15 +1347,15 @@
    "plans": [
     "standard"
    ],
-   "source": "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix",
+   "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "starts": null,
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1374,10 +1385,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 350,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Switch with 4 new lines on T-Mix Standard and 2 number transfers (4 Picks for the 2 phones). Two iPhone 17s on Us, and the plan drops to $25/line with AutoPay ($3.75/mo plan credit per line for 36 months).",
    "ends": null,
    "fam": "tmix",
@@ -1398,10 +1409,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 930,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1431,10 +1442,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 700,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1464,10 +1475,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone and add a new voice line on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1497,10 +1508,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 830,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on a $75+/mo T-Mix account. Holds 2 Picks per phone for 36 months.",
    "ends": null,
    "fam": "tmix",
@@ -1520,15 +1531,15 @@
     "more",
     "loaded"
    ],
-   "source": "https://www.t-mobile.com/news/offers/t-mobile-brings-more-to-the-holiday-mix",
+   "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "starts": null,
    "status": "active",
    "tag": "picks",
    "upTo": 930,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1554,10 +1565,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 930,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New line with a number transfer on a $95+/mo T-Mix account. Holds 3 Picks per phone for 36 months.",
    "ends": null,
    "fam": "tmix",
@@ -1576,15 +1587,15 @@
     "more",
     "loaded"
    ],
-   "source": "https://khanlist.com/story/t-mobile-is-giving-away-the-iphone-18-pro-for-free-this-978c6c08",
+   "source": "https://www.t-mobile.com/offers/promotional-offer-details",
    "starts": null,
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-22"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone in any condition on a $95+/mo T-Mix account. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1606,15 +1617,15 @@
     "more",
     "loaded"
    ],
-   "source": "https://khanlist.com/story/t-mobile-is-giving-away-the-iphone-18-pro-for-free-this-978c6c08",
+   "source": "https://www.t-mobile.com/offers/promotional-offer-details",
    "starts": "2026-11-05",
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-22"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1638,10 +1649,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300.99,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in any phone in any condition on a $45+/mo T-Mix plan, Saver included. No Picks needed.",
    "ends": null,
    "fam": "tmix",
@@ -1692,10 +1703,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1723,10 +1734,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 600,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line with a number transfer on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1748,10 +1759,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1779,10 +1790,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 300,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $75+/mo T-Mix account. No trade-in needed. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1804,10 +1815,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1829,10 +1840,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $95+/mo T-Mix account. No trade-in needed. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1858,10 +1869,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $95+/mo T-Mix account. Holds 3 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -1887,10 +1898,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1200,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in any phone in any condition on a $45+/mo T-Mix plan, Saver included. No Picks needed.",
    "ends": null,
    "fam": "tmix",
@@ -1918,10 +1929,10 @@
    "status": "active",
    "tag": "trade",
    "upTo": 270,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -1948,10 +1959,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 500,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Use 2 Picks on a $75+/mo T-Mix account; no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2001,10 +2012,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 310,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Use 3 Picks on a $95+/mo T-Mix account; no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2054,10 +2065,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 700,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Use 4 Picks on a $115+/mo T-Mix account (e.g. Standard with 4 lines or More with 2); no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2107,10 +2118,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $155+/mo T-Mix account using 5 Picks; no trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2160,10 +2171,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1400,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Use 6 Picks on a $155+/mo T-Mix account (e.g. More with 3 lines); no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2213,10 +2224,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1900,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Use 7 Picks on a $180+/mo T-Mix account (e.g. More with 4 lines); no new line or trade-in needed, and the Picks stay on the phone for the 36-month term.",
    "ends": null,
    "fam": "tmix",
@@ -2266,10 +2277,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 2100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -2292,7 +2303,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 900,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2322,7 +2333,7 @@
    "verified": "2026-12-05"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2346,10 +2357,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2357,8 +2368,10 @@
    "label": "Pixel 11 Pro trade-in · 2 Picks",
    "minMonthly": 75,
    "models": [
+    "px11",
     "px11p",
-    "px11xl"
+    "px11xl",
+    "px11fold"
    ],
    "need": "trade",
    "picks": 2,
@@ -2372,10 +2385,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $55+/mo T-Mix plan. Holds 1 Pick. Up to $500 over 36 monthly bill credits.",
    "ends": null,
    "fam": "tmix",
@@ -2399,10 +2412,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 500,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $55+/mo T-Mix plan. No trade-in needed. Holds 1 Pick.",
    "ends": null,
    "fam": "tmix",
@@ -2424,10 +2437,10 @@
    "status": "active",
    "tag": "onus",
    "upTo": 900,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2449,10 +2462,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 770,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2475,10 +2488,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1000,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Trade in an eligible phone on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2501,10 +2514,10 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "Four new lines on T-Mix Standard with a number transfer. Holds 1 Pick per phone. The plan drops to $25/line ($3.75/mo plan credit per line for 36 months).",
    "ends": null,
    "fam": "tmix",
@@ -2524,12 +2537,12 @@
    "status": "active",
    "tag": "onus",
    "upTo": 0,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
    "detail": "New voice line on a $75+/mo T-Mix account. No trade-in needed. Holds 2 Picks per phone. Shown on the Black Friday deals page.",
-   "ends": null,
+   "ends": "2026-12-09",
    "fam": "tmix",
    "id": "tmrazf1700n",
    "label": "razr fold on Us · 2 Picks",
@@ -2546,7 +2559,7 @@
    ],
    "source": "https://www.t-mobile.com/offers/black-friday-deals",
    "starts": null,
-   "status": "active",
+   "status": "expired",
    "tag": "onus",
    "upTo": 1700,
    "verified": "2026-12-12"
@@ -2602,7 +2615,7 @@
    "verified": "2026-12-12"
   },
   {
-   "dated": true,
+   "dated": false,
    "detail": "New voice line on a $75+/mo T-Mix account. Holds 2 Picks per phone.",
    "ends": null,
    "fam": "tmix",
@@ -2624,7 +2637,7 @@
    "status": "active",
    "tag": "picks",
    "upTo": 1100,
-   "verified": "2026-12-12"
+   "verified": "2026-12-26"
   },
   {
    "dated": true,
@@ -2654,7 +2667,7 @@
  ],
  "devices": [
   {
-   "dated": true,
+   "dated": false,
    "fam": "16",
    "id": "16-256",
    "mfr": "Apple",
@@ -2663,7 +2676,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-11-23"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2675,10 +2688,10 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-17",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "fam": "17",
    "id": "17-512",
    "mfr": "Apple",
@@ -2687,7 +2700,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-17",
    "status": "active",
    "type": "phone",
-   "verified": "2026-11-30"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2699,7 +2712,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2711,7 +2724,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-17e",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2723,7 +2736,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2735,7 +2748,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2747,7 +2760,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2759,7 +2772,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2771,7 +2784,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2783,7 +2796,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2795,7 +2808,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro-max",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2807,7 +2820,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2819,7 +2832,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro-max",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2831,7 +2844,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-18-pro-max",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2843,7 +2856,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-air",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2855,7 +2868,7 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2868,7 +2881,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-air",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2880,7 +2893,7 @@
    "source": "https://www.t-mobile.com/offers",
    "status": "active",
    "type": "watch",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2892,10 +2905,10 @@
    "source": "https://www.t-mobile.com/offers",
    "status": "active",
    "type": "watch",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "fam": "duo",
    "id": "duo-1tb",
    "mfr": "Apple",
@@ -2904,7 +2917,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-duo",
    "status": "active",
    "type": "phone",
-   "verified": "2026-11-23"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2916,10 +2929,10 @@
    "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "fam": "duo",
    "id": "duo-2tb",
    "mfr": "Apple",
@@ -2928,10 +2941,10 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-duo",
    "status": "active",
    "type": "phone",
-   "verified": "2026-11-23"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "fam": "duo",
    "id": "duo-512",
    "mfr": "Apple",
@@ -2940,7 +2953,7 @@
    "source": "https://www.t-mobile.com/cell-phone/apple-iphone-duo",
    "status": "active",
    "type": "phone",
-   "verified": "2026-11-23"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2952,7 +2965,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2964,7 +2977,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -2976,7 +2989,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3000,7 +3013,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "watch",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3012,7 +3025,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "watch",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3036,7 +3049,7 @@
    "source": "https://www.t-mobile.com/hotspot-iot-connected-devices/tcl-linkport-ik511",
    "status": "active",
    "type": "hotspot",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3060,7 +3073,7 @@
    "source": "https://www.t-mobile.com/offers/black-friday-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3068,11 +3081,11 @@
    "id": "motogstylus26",
    "mfr": "Motorola",
    "name": "moto g stylus (2026) 128GB",
-   "price": 309.99,
+   "price": 399.99,
    "source": "https://www.t-mobile.com/cell-phone/motorola-moto-g-stylus-2026",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3085,7 +3098,7 @@
    "source": "https://www.t-mobile.com/cell-phone/google-pixel-10",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3097,7 +3110,7 @@
    "source": "https://www.t-mobile.com/offers/google-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3109,7 +3122,7 @@
    "source": "https://www.t-mobile.com/offers/google-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3121,7 +3134,7 @@
    "source": "https://www.t-mobile.com/offers/google-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3133,7 +3146,7 @@
    "source": "https://www.t-mobile.com/offers/google-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3145,7 +3158,7 @@
    "source": "https://www.t-mobile.com/offers/google-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3157,7 +3170,7 @@
    "source": "https://www.t-mobile.com/offers/google-phone-deals",
    "status": "active",
    "type": "watch",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3165,14 +3178,14 @@
    "id": "razr26",
    "mfr": "Motorola",
    "name": "razr (2026) 256GB",
-   "price": 769.99,
+   "price": 899.99,
    "source": "https://www.t-mobile.com/cell-phone/motorola-razr-2026",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
-   "dated": true,
+   "dated": false,
    "fam": "razrfold",
    "id": "razrfold",
    "mfr": "Motorola",
@@ -3181,7 +3194,7 @@
    "source": "https://www.t-mobile.com/cell-phone/motorola-razr-fold-2026",
    "status": "active",
    "type": "phone",
-   "verified": "2026-11-30"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3193,7 +3206,7 @@
    "source": "https://www.t-mobile.com/cell-phone/motorola-razr-plus-2026",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3206,7 +3219,7 @@
    "source": "https://www.t-mobile.com/cell-phone/motorola-razr-ultra-2025",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3218,7 +3231,7 @@
    "source": "https://www.t-mobile.com/cell-phone/t-mobile-revvl-8-pro",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3254,7 +3267,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3266,7 +3279,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3278,7 +3291,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3290,7 +3303,7 @@
    "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
    "status": "active",
    "type": "phone",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3314,7 +3327,7 @@
    "source": "https://www.t-mobile.com/devices/family-devices",
    "status": "active",
    "type": "syncKids",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   },
   {
    "dated": false,
@@ -3326,7 +3339,7 @@
    "source": "https://www.t-mobile.com/devices/family-devices",
    "status": "active",
    "type": "syncTracker",
-   "verified": "2026-12-07"
+   "verified": "2026-12-26"
   }
  ],
  "prepaid": {
