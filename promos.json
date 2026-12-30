@@ -3,15 +3,15 @@
   "changes": [
    "Morning hand-off not used: its checkedAt is 2026-12-12; the 6:39 AM research run has left no new hand-off since then.",
    "No offers added, changed or expired. 75 active offers could not be confirmed today and stay marked unconfirmed, with their verified dates unchanged (2026-12-26 for all but tmrazf2t).",
-   "T-Mobile's offers, offer terms, iPhone, Samsung, Google, Motorola, plans and newsroom pages all returned 403. The Mobile Report's front page shows no new device promotion since the Dec 4 Pixel 11 post, and no page that opened gives an end date for a device offer.",
-   "Still open from Dec 28 (not re-read today): Fox News (Dec 21) lists iPhone 18 Pro and Galaxy S26+ on Us with 5 Picks and iPhone 17 on Us with 2 Picks, all with no new line or trade-in. The tool has the 5-Pick offer as new line only (tmpk5n) and the 2-Pick any-phone offer at $310 (tmpk2). Not added.",
+   "T-Mobile's offers, offer terms, iPhone, Samsung, Google, Motorola and newsroom pages all returned 403, and The Mobile Report's front page returned an error. No page that opened gives an end date for a device offer.",
+   "Still open: Fox News (Dec 21, re-read today) lists iPhone 18 Pro and Galaxy S26+ on Us with 5 Picks and iPhone 17 on Us with 2 Picks, all with no new line or trade-in. The tool has the 5-Pick offer as new line only (tmpk5n) and the 2-Pick any-phone offer at $310 (tmpk2). Not added.",
    "Most in doubt: tmrazf2t (razr fold trade-in, 2 Picks), last confirmed 2026-12-12.",
    "Device prices, business and prepaid were not checked."
   ],
-  "checkedAt": "2026-12-29T07:34:01-06:00",
+  "checkedAt": "2026-12-30T07:33:37-06:00",
   "sources": [
-   "https://tmo.report/",
-   "https://www.reviews.org/mobile/t-mobile-holiday-deals-2026/"
+   "https://www.foxnews.com/deals/t-mobile-t-mix",
+   "https://www.cloudspress.com/best-t-mobile-phone-deals-for-new-and-existing-customers-score-the-best-offers/"
   ],
   "summary": "Morning hand-off was stale (last one Dec 12), so this is a fallback check. 76 offers stay active with no changes, but 75 could not be confirmed today because T-Mobile's own pages refused access; almost all were confirmed on those pages on Dec 26."
  },
